@@ -1022,7 +1022,7 @@
   function peekOut() {
     if (!document.body.classList.contains('is-focus')) return;
     clearTimeout(peekT);
-    peekT = setTimeout(closePeek, 220);
+    peekT = setTimeout(closePeek, 160);   /* 第 130 轮：离开后的收回也提前，配合 .16s 的滑动 */
   }
   var inFocus = function () { return document.body.classList.contains('is-focus'); };
   menuBtn.addEventListener('mouseenter', function () { if (inFocus()) openPeek(); });
@@ -5100,6 +5100,31 @@
   if (udRegen) udRegen.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
   var udDone = document.getElementById('udDone');
   if (udDone) udDone.addEventListener('click', function () { location.href = 'cecoder-task.html?id=0'; });
+
+  /* ---------- 第 130 轮：页面类型 → 页面宽度的依赖关系 ----------
+     设计稿的规则：网页端 / 手机端两个勾选框是前置条件，没勾之前后面的「页面宽度」是置灰禁用的。
+     任一勾上 → 启用；两个都取消 → 回到禁用并取消选中。 */
+  (function uiGenreGate() {
+    var box = document.getElementById('uiBlank');
+    if (!box) return;
+    var types = box.querySelectorAll('.ug-cbx input[type="checkbox"]');
+    var widthOpt = document.getElementById('ugWidthOpt');
+    if (!types.length || !widthOpt) return;
+    var radios = widthOpt.querySelectorAll('input[type="radio"]');
+    var sync = function () {
+      var any = [].some.call(types, function (t) { return t.checked; });
+      widthOpt.classList.toggle('is-disabled', !any);
+      widthOpt.setAttribute('aria-disabled', any ? 'false' : 'true');
+      [].forEach.call(radios, function (r) {
+        r.disabled = !any;
+        if (!any) r.checked = false;
+      });
+      if (!any) { /* 全部取消时把默认选项还回去，重新勾上就是 1440 */ }
+      else if (![].some.call(radios, function (r) { return r.checked; })) radios[0].checked = true;
+    };
+    [].forEach.call(types, function (t) { t.addEventListener('change', sync); });
+    sync();
+  })();
 
   var sys = document.getElementById('ugSys');
   if (!sys) return;

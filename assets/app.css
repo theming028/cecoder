@@ -2604,13 +2604,14 @@ body.is-focus .ws-drawer {
   position: absolute; top: 0; left: 0; height: 100%; z-index: 40;
   flex: 0 0 0; width: 0; visibility: hidden;
   box-shadow: none;
-  transition: width .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s var(--cds-motion-ease),
-              visibility 0s linear .22s;
+  /* 第 130 轮：悬停浮层要更跟手，.22s → .16s（常规抽屉仍是 .26s，两套互不影响） */
+  transition: width .16s cubic-bezier(.2, .8, .2, 1), box-shadow .16s var(--cds-motion-ease),
+              visibility 0s linear .16s;
 }
 body.is-focus .ws-drawer.is-peek {
   width: var(--ws-w, 320px); visibility: visible;
   box-shadow: 2px 0 16px rgba(0, 0, 0, .12), 1px 0 0 0 #EBECED;
-  transition: width .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s var(--cds-motion-ease),
+  transition: width .16s cubic-bezier(.2, .8, .2, 1), box-shadow .16s var(--cds-motion-ease),
               visibility 0s;
 }
 /* 进出专注的图标：进 = 四角外扩，出 = 四角内收 */
@@ -4417,6 +4418,9 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 
 /* 主卡 1024×478：白底 + 1px #E5E5E5 */
 .ug-card { margin-top: 20px; background: #FFFFFF; border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5; }
+/* 第 130 轮：页面类型（网页端 / 手机端）没勾任何一项时，后面的「页面宽度」整组置灰禁用 */
+.ug-opt.is-disabled { opacity: .45; }
+.ug-opt.is-disabled label { cursor: not-allowed; }
 .ug-ch {
   height: 78px; box-sizing: border-box; padding: 16px 20px; border-radius: 4px 4px 0 0;
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
