@@ -2586,7 +2586,33 @@ body.is-focus .task-steps { height: 0; opacity: 0; pointer-events: none; }
 body.is-focus[data-page="task"] .task-tabs { top: 0; }
 body.is-focus[data-page="task"] .stage.is-chat { top: 40px; }
 /* 专注态左栏本来就收起了，菜单键不该冒出来抢位 */
-body.is-focus .menu-btn { display: none; }
+/* 第 129 轮：专注模式下不再把 menu-btn 藏掉 —— 它挪到 task-tabs 的下沿（40 + 8），
+   悬停就把整个任务栏以「浮层」滑出来，专注中不切页面也能换任务卡 */
+body.is-focus .menu-btn { display: inline-flex; }
+body.is-focus[data-page="task"] .menu-btn,
+body.is-focus[data-page="ui"] .menu-btn { top: 48px; left: 12px; }
+/* 第 129 轮：浮层左缘对齐 panel-main 之后会盖住这颗按钮，按钮按常规逻辑淡出即可 ——
+   鼠标落点随即转移到浮层，浮层的 mouseenter 兜住了收起定时器，不会抖。 */
+
+/* 专注态的侧栏「peek」：绝对定位浮在画布之上，左缘与 panel-main 对齐（= .cds-frame 的 gutter 8），
+   宽度走 .22s，比常规抽屉的 .26s 稍快，悬停反馈更跟手；不挤压内容列。
+   展开时会盖住那颗 menu-btn（按钮按常规逻辑淡出），鼠标随之落到浮层上，
+   浮层的 mouseenter 会清掉收起定时器，所以不会出现「盖住 → 收回 → 露出」的抖动。 */
+body.is-focus .ws-drawer {
+  /* 它的定位祖先是 .panel（本身已含 8px 内距、起点正好是 panel-main 的左缘），
+     所以这里写 0 而不是 8 —— 写 8 会再叠一层内距，右偏 8px */
+  position: absolute; top: 0; left: 0; height: 100%; z-index: 40;
+  flex: 0 0 0; width: 0; visibility: hidden;
+  box-shadow: none;
+  transition: width .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s var(--cds-motion-ease),
+              visibility 0s linear .22s;
+}
+body.is-focus .ws-drawer.is-peek {
+  width: var(--ws-w, 320px); visibility: visible;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, .12), 1px 0 0 0 #EBECED;
+  transition: width .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s var(--cds-motion-ease),
+              visibility 0s;
+}
 /* 进出专注的图标：进 = 四角外扩，出 = 四角内收 */
 .tk-fm-out { display: none; }
 /* 第 46 轮：稿里「专注模式」是图标 + 文字（80×28：3 + 14 + 4 + 56 + 3），不再是纯图标 */

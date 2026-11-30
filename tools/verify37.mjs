@@ -119,7 +119,8 @@ const S = p => p.evaluate(() => {
   d = await T(p);
   ok('C3 进入专注：左栏收起、body.is-focus、按钮变退出态', d.bodyFocus === true && d.drawerOpen === false && d.focus.pressed === 'true' && d.focus.tip === '退出专注模式' && d.focus.inD === 'none' && d.focus.outD !== 'none', JSON.stringify([d.bodyFocus, d.drawerOpen, d.focus.pressed, d.focus.tip]));
   ok('C4 专注下 task-top / task-steps 收平（0 高）', d.topH === 0 && d.stepsH === 0, d.topH + ' / ' + d.stepsH);
-  ok('C5 专注下页签条顶到 0、内容区 40、菜单键藏起来', d.tabs.y === 0 && d.stage.y === 40 && d.menu.dis === 'none', JSON.stringify([d.tabs.y, d.stage.y, d.menu.dis]));
+  /* 第 129 轮：专注态不再藏掉菜单键，而是挪到页签条下沿当「悬停看任务栏」的入口 */
+  ok('C5 专注下页签条顶到 0、内容区 40、菜单键露出在下方', d.tabs.y === 0 && d.stage.y === 40 && d.menu.dis !== 'none', JSON.stringify([d.tabs.y, d.stage.y, d.menu.dis]));
   ok('C6 专注下左栏宽度归 0（真的收走，不是被盖住）', d.drawerW === 0, String(d.drawerW));
   /* 专注态页签仍可点（它是唯一剩下的栏） */
   await p.evaluate(() => document.querySelectorAll('.tk-tab')[1].click());

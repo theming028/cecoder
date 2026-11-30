@@ -1002,8 +1002,42 @@
   }
   syncFpTip();
 
+  /* ============ 第 129 轮：专注模式下的「悬停看任务栏」 ============
+     专注态左栏是 zero-width 的 flex 子项；这里改成浮层（CSS 里 .is-focus .ws-drawer），
+     悬停 menu-btn 或侧栏本身就把 is-peek 挂上（宽度滑出），离开 220ms 后收回。
+     点按钮则锁开/关一次，键盘与触屏也能用。 */
+  var peekT = null;
+  function openPeek() {
+    clearTimeout(peekT);
+    drawer.classList.add('is-peek');
+    drawer.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closePeek() {
+    clearTimeout(peekT);
+    drawer.classList.remove('is-peek');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  function peekOut() {
+    if (!document.body.classList.contains('is-focus')) return;
+    clearTimeout(peekT);
+    peekT = setTimeout(closePeek, 220);
+  }
+  var inFocus = function () { return document.body.classList.contains('is-focus'); };
+  menuBtn.addEventListener('mouseenter', function () { if (inFocus()) openPeek(); });
+  menuBtn.addEventListener('focus', function () { if (inFocus()) openPeek(); });
+  menuBtn.addEventListener('mouseleave', peekOut);
+  drawer.addEventListener('mouseenter', function () { clearTimeout(peekT); });
+  drawer.addEventListener('mouseleave', peekOut);
+
   menuBtn.addEventListener('click', function (e) {
     e.stopPropagation();
+    /* 专注态走浮层：锁开 / 锁收，不触发挤压式开合 */
+    if (inFocus()) {
+      if (drawer.classList.contains('is-peek')) closePeek(); else openPeek();
+      return;
+    }
     if (drawer.classList.contains('is-open')) closeDrawer(true); else openDrawer();
   });
   drawer.querySelectorAll('[data-drawer-close]').forEach(function (b) {
@@ -2059,6 +2093,9 @@
     }
 
     function show(el) {
+      /* 第 129 轮：专注态的 menu-btn 悬停就直接滑出任务栏了，再弹一个「展开任务列表」
+         反而压在浮层上面碍事 —— 这条提示在专注态静默 */
+      if (el.classList && el.classList.contains('menu-btn') && document.body.classList.contains('is-focus')) return;
       var txt = el.getAttribute('data-tip');
       if (!txt) return;
       cur = el;
@@ -3104,6 +3141,10 @@
         b.classList.add('is-focus');
       } else {
         b.classList.remove('is-focus');
+        /* 第 129 轮：专注态的浮层就地收掉，避免残留 is-peek 把左栏卡成 320 宽 */
+        drawer.classList.remove('is-peek');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
         if (focusWas && focusWas.ws) openDrawer();
         if (focusWas && focusWas.rs && rsBtn) rsBtn.click();
         focusWas = null;
