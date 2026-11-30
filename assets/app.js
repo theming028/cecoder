@@ -5110,12 +5110,14 @@
     [].forEach.call(res.querySelectorAll('.ug-res-row'), function (row) {
       var cb = row.querySelector('.ug-cbx input');
       if (!cb) return;
-      var radios = row.querySelectorAll('.ug-rd input');
+      var radios = row.querySelectorAll('.cg-radio input');   /* 第 132 轮：单选改用 .cg-radio 组件 */
+      var labels = row.querySelectorAll('.cg-radio');
       var sync = function () {
         var on = cb.checked;
         row.classList.toggle('is-off', !on);
         row.setAttribute('aria-disabled', on ? 'false' : 'true');
         [].forEach.call(radios, function (r) { r.disabled = !on; });
+        [].forEach.call(labels, function (l) { l.classList.toggle('is-dis', !on); });
         /* 刚勾上且还没有选中值时，落到第一个选项（手机端默认不预选，避免置灰行里出现蓝点） */
         if (on && radios.length && !Array.prototype.some.call(radios, function (r) { return r.checked; })) radios[0].checked = true;
       };

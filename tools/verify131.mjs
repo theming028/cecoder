@@ -47,7 +47,8 @@ const A = await h.evaluate(() => {
       box: [Math.round(r.width), Math.round(r.height)],
       bg: st.backgroundColor, sh: st.boxShadow,
       bars: [...c.querySelectorAll('.ug-sico i')].map(i => Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height)).join(','),
-      barColors: [...c.querySelectorAll('.ug-sico i')].map(i => cs(i).backgroundColor).join('|')
+      barColors: [...c.querySelectorAll('.ug-sico i')].map(i => cs(i).backgroundColor).join('|'),
+      icoSh: cs(c.querySelector('.ug-sico')).boxShadow, icoR: cs(c.querySelector('.ug-sico')).borderRadius
     };
   });
   return {
@@ -61,8 +62,9 @@ const A = await h.evaluate(() => {
   };
 });
 ok('A1 主卡 1024 宽、卡头 78 高 #F7F7F7', A.cardW === 1024 && A.chH === 78 && A.chBg === 'rgb(247, 247, 247)', JSON.stringify([A.cardW, A.chH, A.chBg]));
-ok('A2 卡头标题「第一步：页面基础设置」24/24·500', A.ctTxt === '第一步：页面基础设置' && A.ctFs === '24px/24px/500', A.ctTxt + ' ' + A.ctFs);
-ok('A3 卡头副标题「确认设计系统、生成终端与网页宽度。」20/20·#6B6B6B', A.csTxt === '确认设计系统、生成终端与网页宽度。' && A.csFs === '20px/20px' && A.csCol === 'rgb(107, 107, 107)', A.csTxt + ' ' + A.csFs + ' ' + A.csCol);
+/* 第 132 轮：卡头字号回到稿面 —— 标题 16/24·500（稿里 160×24），副标题 12/20 */
+ok('A2 卡头标题「第一步：页面基础设置」16/24·500', A.ctTxt === '第一步：页面基础设置' && A.ctFs === '16px/24px/500', A.ctTxt + ' ' + A.ctFs);
+ok('A3 卡头副标题「确认设计系统、生成终端与网页宽度。」12/20·#6B6B6B', A.csTxt === '确认设计系统、生成终端与网页宽度。' && A.csFs === '12px/20px' && A.csCol === 'rgb(107, 107, 107)', A.csTxt + ' ' + A.csFs + ' ' + A.csCol);
 ok('A4 卡头不再有「第 1 / 2 步」药丸', A.stepGone === true);
 
 /* ---------- B 页面分辨率 ---------- */
@@ -79,13 +81,17 @@ const read = () => h.evaluate(() => {
       h: Math.round(r.getBoundingClientRect().height),
       cb: r.querySelector('.ug-cbx input').checked,
       cbW: Math.round(r.querySelector('.ug-box').getBoundingClientRect().width),
-      labels: [...r.querySelectorAll('.ug-rd .ug-txt')].map(x => x.textContent.trim()),
-      checked: [...r.querySelectorAll('.ug-rd input')].map(i => i.checked),
-      dis: [...r.querySelectorAll('.ug-rd input')].map(i => i.disabled),
-      dotW: Math.round(r.querySelector('.ug-dot').getBoundingClientRect().width),
-      dotSh: getComputedStyle(r.querySelector('.ug-dot')).boxShadow,
+      labels: [...r.querySelectorAll('.cg-radio')].map(x => x.textContent.trim()),
+      checked: [...r.querySelectorAll('.cg-radio input')].map(i => i.checked),
+      dis: [...r.querySelectorAll('.cg-radio input')].map(i => i.disabled),
+      dotW: Math.round(r.querySelector('.cg-dot').getBoundingClientRect().width),
+      dotSh: getComputedStyle(r.querySelector('.cg-dot')).boxShadow,
       lCol: getComputedStyle(r.querySelector('.ug-res-l')).color,
-      tCol: getComputedStyle(r.querySelector('.ug-rd .ug-txt')).color
+      tCol: getComputedStyle(r.querySelector('.cg-radio')).color,
+      /* 第 132 轮：复选框的「手机端」按稿始终是正文色，置灰只落在分辨率上 */
+      cbCol: getComputedStyle(r.querySelector('.ug-cbx .ug-txt')).color,
+      vsep: (() => { const v = r.querySelector('.ug-vsep'); if (!v) return null; const c = getComputedStyle(v); return [Math.round(v.getBoundingClientRect().width), Math.round(v.getBoundingClientRect().height), c.backgroundColor]; })(),
+      subCol: (() => { const sb = r.querySelector('.ug-rd-sub'); return sb ? getComputedStyle(sb).color : null; })()
     })),
     sep: (() => { const s = document.querySelector('.ug-sep'); const c = getComputedStyle(s); return [Math.round(s.getBoundingClientRect().height), c.backgroundColor]; })()
   };
@@ -99,11 +105,17 @@ ok('B2 两行：网页端 3 个分辨率、手机端 2 个，行高 22', B0.rows
 ok('B3 网页端选项 = 1280px / 1440px / 1920px，默认 1440 选中', JSON.stringify(B0.rows[0].labels) === JSON.stringify(['1280px', '1440px', '1920px']) && B0.rows[0].checked.join() === 'false,true,false', JSON.stringify(B0.rows[0]));
 ok('B4 手机端选项 = 440x956 (适配 iPhone) / 412x915 (适配 Android)', JSON.stringify(B0.rows[1].labels) === JSON.stringify(['440x956 (适配 iPhone)', '412x915 (适配 Android)']), JSON.stringify(B0.rows[1].labels));
 ok('B5 默认：网页端勾选、1440 可选', B0.rows[0].cb === true && !B0.rows[0].off && B0.rows[0].dis.every(d => d === false), JSON.stringify(B0.rows[0]));
-ok('B6 默认：手机端未勾、整行置灰（字 #A9A9A9、圈 #F2F2F2）且 disabled',
-  B0.rows[1].cb === false && B0.rows[1].off && B0.rows[1].lCol === 'rgb(169, 169, 169)' && B0.rows[1].tCol === 'rgb(169, 169, 169)' && /rgb\(242, 242, 242\)/.test(B0.rows[1].dotSh) && B0.rows[1].dis.every(Boolean),
+ok('B6 默认：手机端未勾、分辨率区置灰（字 #A9A9A9、圈 #F2F2F2）且 disabled，但「手机端」仍是正文色',
+  B0.rows[1].cb === false && B0.rows[1].off && B0.rows[1].lCol === 'rgb(169, 169, 169)' && B0.rows[1].tCol === 'rgb(169, 169, 169)' && /rgb\(242, 242, 242\)/.test(B0.rows[1].dotSh) && B0.rows[1].dis.every(Boolean) && B0.rows[1].cbCol === 'rgb(31, 31, 31)',
   JSON.stringify(B0.rows[1]));
 ok('B7 勾选框 / 单选框都是 14×14', B0.rows.every(r => r.cbW === 14) && B0.rows[0].dotW === 14, JSON.stringify(B0.rows.map(r => [r.cbW, r.dotW])));
 ok('B8 分隔线 1px #EEEEEE 在分辨率区与设计系统区之间', B0.sep[0] === 1 && B0.sep[1] === 'rgb(238, 238, 238)', JSON.stringify(B0.sep));
+/* 第 132 轮：复选框与「分辨率：」之间补 1×16 的竖线（稿 直线 114/116 · @color-border-2 #E5E5E5） */
+ok('B8b 两行都在复选框后补了 1×16 的竖线 #E5E5E5', B0.rows.every(r => r.vsep && r.vsep[0] === 1 && r.vsep[1] === 16 && r.vsep[2] === 'rgb(229, 229, 229)'), JSON.stringify(B0.rows.map(r => r.vsep)));
+/* 第 132 轮：括号里的适配说明淡一档（@color-text-4 #A9A9A9） */
+ok('B8c「(适配 iPhone) / (适配 Android)」比尺寸本身淡（#A9A9A9）', B0.rows[1].subCol === 'rgb(169, 169, 169)', String(B0.rows[1].subCol));
+/* 第 132 轮：单选改用 .cg-radio 组件（14px 圆点 + 组件自身的 hover/选中/禁用态） */
+ok('B8d 分辨率用的是 .cg-radio 组件（不是自造的 .ug-rd）', await h.evaluate(() => document.querySelectorAll('.ug-res-opts .cg-radio').length) === 5 && await h.evaluate(() => document.querySelectorAll('.ug-rd, .ug-dot').length) === 0);
 
 /* 勾手机端 → 解禁并自动落到第一个选项 */
 await h.evaluate(() => { const i = document.querySelectorAll('.ug-res-row')[1].querySelector('.ug-cbx input'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); });
@@ -133,6 +145,8 @@ ok('C4 只有 Cecoder 是选中态', on && on.sys === 'cecoder' && A.cards.filte
 ok('C5 选中卡：#F5F8FF 底 + 1.6px 主色描边', on.bg === 'rgb(245, 248, 255)' && /rgb\(55, 112, 247\) 0px 0px 0px 1.6px inset/.test(on.sh), on.bg + ' ' + on.sh);
 ok('C6 未选中卡：白底 1px #EEEEEE', off.bg === 'rgb(255, 255, 255)' && /rgb\(238, 238, 238\) 0px 0px 0px 1px inset/.test(off.sh), off.bg + ' ' + off.sh);
 ok('C7 卡片 logo = 4 条 10×40 色块', A.cards.every(c => /^(10x40,){3}10x40$/.test(c.bars)), JSON.stringify(A.cards.map(c => c.bars)));
+/* 第 132 轮：色条容器补 1px 外描边 #E5E5E5（稿 容器 2483 · strokeAlign=outside） */
+ok('C7b 色条容器有 1px 外描边 #E5E5E5（4px 圆角）', A.cards.every(c => /rgb\(229, 229, 229\) 0px 0px 0px 1px/.test(c.icoSh) && c.icoR === '4px'), JSON.stringify(A.cards.map(c => [c.icoSh, c.icoR])));
 ok('C8 Cecoder 色块 = 白 / #D9DEE7 / #111111 / #1578FF',
   A.cards[0].barColors === 'rgb(255, 255, 255)|rgb(217, 222, 231)|rgb(17, 17, 17)|rgb(21, 120, 255)',
   A.cards[0].barColors);

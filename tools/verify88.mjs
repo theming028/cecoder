@@ -42,7 +42,7 @@ const g = await p.evaluate(() => {
     };
   });
   const sep = q('.ug-sep');
-  const cbx = [...document.querySelectorAll('.ug-cbx')], rd = [...document.querySelectorAll('.ug-rd')];
+  const cbx = [...document.querySelectorAll('.ug-cbx')], rd = [...document.querySelectorAll('.cg-radio')];
   const foot = q('.tp-foot'), prim = q('#ugNext');
   const cbb = cb, ftb = foot.getBoundingClientRect();
   return {
@@ -57,11 +57,11 @@ const g = await p.evaluate(() => {
     resRows: [...document.querySelectorAll('.ug-res-row')].map(x => ({
       off: x.classList.contains('is-off'),
       h: Math.round(x.getBoundingClientRect().height),
-      n: x.querySelectorAll('.ug-rd').length,
-      dis: [...x.querySelectorAll('.ug-rd input')].map(i => i.disabled)
+      n: x.querySelectorAll('.cg-radio').length,
+      dis: [...x.querySelectorAll('.cg-radio input')].map(i => i.disabled)
     })),
     cbx: cbx.map(l => ({ on: l.querySelector('input').checked, box: Math.round(l.querySelector('.ug-box').getBoundingClientRect().width), w: Math.round(l.getBoundingClientRect().width) })),
-    rd: rd.map(l => ({ on: l.querySelector('input').checked, dot: Math.round(l.querySelector('.ug-dot').getBoundingClientRect().width), w: Math.round(l.getBoundingClientRect().width), dis: l.querySelector('input').disabled })),
+    rd: rd.map(l => ({ on: l.querySelector('input').checked, dot: Math.round(l.querySelector('.cg-dot').getBoundingClientRect().width), w: Math.round(l.getBoundingClientRect().width), dis: l.querySelector('input').disabled })),
     foot: [Math.round(ftb.height), Math.round(ftb.y), Math.round(ftb.width), cs(foot).boxShadow, cs(foot).backgroundColor],
     footBefore: (() => { const b = getComputedStyle(foot, '::before'); return b.left + '/' + b.right + '/' + b.height + '/' + b.backgroundColor; })(),
     prim: { t: prim.textContent.trim(), h: Math.round(prim.getBoundingClientRect().height), bg: cs(prim).backgroundColor, w: Math.round(prim.getBoundingClientRect().width), cx: Math.round(prim.getBoundingClientRect().x + prim.getBoundingClientRect().width / 2), footCx: Math.round(ftb.x + ftb.width / 2) },
@@ -76,7 +76,8 @@ ok('A3 「退出引导，返回一页式」172×32、白底 1px #E5E5E5', g.exit
 /* 第 131 轮：内容变多，卡高不再固定 478（自适应，实测 ~700） */
 ok('A4 主卡 1024 宽、白底 1px #E5E5E5', g.card[2] === 1024 && g.card[3] >= 500, JSON.stringify(g.card));
 ok('A5 卡头 78 高、#F7F7F7 底、左右上与底边各 1px #E5E5E5（稿矩形 569 自带三边描边）', g.ch[3] === 78 && g.chBg === 'rgb(247, 247, 247)' && /rgb\(229, 229, 229\) 1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) -1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px 1px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px -1px 0px 0px inset/.test(g.chSh), g.ch[3] + ' ' + g.chBg + ' ' + g.chSh);
-ok('A6 卡头标题 24/500、副标题 20/400 #6B6B6B（第 131 轮按稿放大）', g.ct === '24px/500' && g.cs_ === '20px/rgb(107, 107, 107)', g.ct + ' ' + g.cs_);
+/* 第 132 轮：卡头字号按稿校正为 16/24 + 12/20（131 轮误把 lineHeight 当成了 size） */
+ok('A6 卡头标题 16/500、副标题 12/400 #6B6B6B', g.ct === '16px/500' && g.cs_ === '12px/rgb(107, 107, 107)', g.ct + ' ' + g.cs_);
 ok('A7 卡头不再有「第 1 / 2 步」药丸（第 131 轮按稿去掉）', g.stepGone === true);
 
 /* ---------- B 设计系统卡 ---------- */
@@ -119,9 +120,9 @@ await wait(200);
 const e1 = await p.evaluate(() => [...document.querySelectorAll('.ug-scard')].map(c => c.classList.contains('is-on') + ':' + c.querySelector('[data-pick]').textContent.trim()));
 ok('E1 点 Arco「选用」→ 单选迁移，按钮文案互换（已选/选用）', e1[1] === 'true:已选' && e1[0] === 'false:选用', JSON.stringify(e1));
 await p.evaluate(() => document.querySelectorAll('.ug-cbx')[1].click());
-await p.evaluate(() => document.querySelectorAll('.ug-rd')[1].click());
+await p.evaluate(() => document.querySelectorAll('.cg-radio')[1].click());
 await wait(150);
-const e2 = await p.evaluate(() => ({ cb: [...document.querySelectorAll('.ug-cbx input')].map(i => i.checked), rd: [...document.querySelectorAll('.ug-rd input')].map(i => i.disabled) }));
+const e2 = await p.evaluate(() => ({ cb: [...document.querySelectorAll('.ug-cbx input')].map(i => i.checked), rd: [...document.querySelectorAll('.cg-radio input')].map(i => i.disabled) }));
 ok('E2 勾「手机端」后该行两个分辨率解禁', e2.cb[1] === true && e2.rd[3] === false && e2.rd[4] === false, JSON.stringify(e2));
 await p.click('#ugNext'); await wait(700);
 const e3 = p.url().split('/').pop();

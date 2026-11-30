@@ -4430,9 +4430,10 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
               inset 0 1px 0 0 #E5E5E5, inset 0 -1px 0 0 #E5E5E5;
 }
 .ug-chl { min-width: 0; }
-/* 第 131 轮：卡头按稿放大 —— 标题 24/24、副标题 20/20（原来 16/24 + 12/20） */
-.ug-ct { margin: 0; font-size: 24px; line-height: 24px; font-weight: 500; color: #1F1F1F; }
-.ug-cs { margin: 2px 0 0; font-size: 20px; line-height: 20px; color: #6B6B6B; }
+/* 第 132 轮：卡头字号按稿校正 —— 标题 16/24·500（容器 2411 里 160×24），副标题 12/20·400（204×20）。
+   第 131 轮改成的 24/20 是把 DSL 的 lineHeight 当成了 size，实际稿里两行都是 12~16 档。 */
+.ug-ct { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #1F1F1F; }
+.ug-cs { margin: 2px 0 0; font-size: 12px; line-height: 20px; color: #6B6B6B; }
 /* 「第 1 / 2 步」90×28 药丸（白底 1px #E5E5E5，12/400），垂直居中于 78 卡头 */
 .ug-step {
   flex: 0 0 auto; height: 28px; min-width: 90px; margin-top: 9px; padding: 0 16px; border-radius: 32px;
@@ -4458,9 +4459,12 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 /* 未选中卡 hover 浅灰底（全站次级 hover 统一 #FAFAFA） */
 .ug-scard:not(.is-on):hover { background: #FAFAFA; }
 /* 第 131 轮：稿里 logo 是 4 条 10×40 的色块拼成的 40×40（左端 4px 圆角），不再用单色底 + 图标 */
+/* 稿：容器 2483 · 1px 外描边 #E5E5E5（strokeAlign=outside，线条 token @color-border-2）——
+   用 0 0 0 1px 的 box-shadow 画在外沿，不占 40×40 的布局尺寸 */
 .ug-sico {
   position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; border-radius: 4px;
   display: flex; overflow: hidden;
+  box-shadow: 0 0 0 1px #E5E5E5;
 }
 .ug-sico i { display: block; width: 10px; height: 40px; }
 .ug-sbody { position: absolute; left: 68px; top: 16px; right: 16px; }
@@ -4495,18 +4499,23 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 
 .ug-res-row { display: flex; align-items: center; height: 22px; }
 .ug-res-row + .ug-res-row { margin-top: 8px; }
-.ug-res-l { margin-left: 24px; font-size: 14px; line-height: 22px; color: #6B6B6B; white-space: nowrap; }
-.ug-res-opts { display: flex; align-items: center; margin-left: 4px; }
-/* 没勾选的那一行整行置灰：字 #A9A9A9、radio 圈 #F2F2F2（稿里手机端默认就是这个状态） */
-.ug-res-row.is-off .ug-txt,
+/* 第 132 轮：稿里复选框与「分辨率：」之间有一根 1×16 的竖线（PATH 直线 114/116，@color-border-2）：
+   复选框右边 8px → 线 → 15px → 文字，合计仍是 24，标签位置不变 */
+.ug-vsep { flex: 0 0 auto; width: 1px; height: 16px; margin-left: 8px; background: #E5E5E5; }
+.ug-res-l { margin-left: 15px; font-size: 14px; line-height: 22px; color: #6B6B6B; white-space: nowrap; }
+.ug-res-opts { display: flex; align-items: center; margin-left: 8px; }
+/* 第 132 轮：单选改用组件 .cg-radio（同「代码生成方式」那一处），这里只补本区块的间距与置灰配色。
+   置灰只落在「分辨率：」和单选上 —— 复选框的「网页端 / 手机端」按稿仍是正文色 #1F1F1F。 */
+.ug-res-opts .cg-radio + .cg-radio { margin-left: 12px; }
 .ug-res-row.is-off .ug-res-l { color: #A9A9A9; }
-.ug-res-row.is-off .ug-dot { box-shadow: inset 0 0 0 1px #F2F2F2; }
-.ug-res-row.is-off .ug-rd { cursor: not-allowed; }
+.ug-res-row.is-off .cg-radio { color: #A9A9A9; cursor: not-allowed; }
+.ug-res-row.is-off .cg-dot { box-shadow: inset 0 0 0 1px #F2F2F2; background: #FFFFFF; }
+/* 括号里的适配说明比尺寸本身淡一档（稿：@color-text-4 #A9A9A9） */
+.ug-rd-sub { color: #A9A9A9; }
+.ug-res-row.is-off .ug-rd-sub { color: #A9A9A9; }
 
-.ug-cbx, .ug-rd { display: inline-flex; align-items: center; gap: 6px; height: 22px; cursor: pointer; }
-.ug-rd { gap: 8px; margin-left: 12px; }
-.ug-res-opts > .ug-rd:first-child { margin-left: 0; }
-.ug-cbx input, .ug-rd input { position: absolute; width: 0; height: 0; opacity: 0; }
+.ug-cbx { display: inline-flex; align-items: center; gap: 6px; height: 22px; cursor: pointer; }
+.ug-cbx input { position: absolute; width: 0; height: 0; opacity: 0; }
 /* 第 131 轮：勾选框 / 单选框按稿收到 14×14（原来 16） */
 .ug-box {
   position: relative; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 2px;
@@ -4518,16 +4527,7 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
   content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
   border: 1.5px solid #FFFFFF; border-top: 0; border-left: 0; transform: rotate(42deg);
 }
-.ug-dot {
-  position: relative; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%;
-  background: #FFFFFF; box-shadow: inset 0 0 0 1px #C4C7C9;
-  transition: box-shadow var(--cds-motion-duration) var(--cds-motion-ease);
-}
-.ug-rd input:checked + .ug-dot { box-shadow: inset 0 0 0 1.5px var(--cds-color-primary); }
-.ug-rd input:checked + .ug-dot::after {
-  content: ''; position: absolute; left: 3.5px; top: 3.5px; width: 7px; height: 7px;
-  border-radius: 50%; background: var(--cds-color-primary);
-}
+/* 第 132 轮：单选框本体交给 .cg-radio / .cg-dot 组件，这里不再重复实现圆点 */
 .ug-txt { font-size: 14px; line-height: 22px; color: #1F1F1F; white-space: nowrap; }
 
 /* 中栏被左右栏挤压时（1152 / 1280 下带 AI 栏约 380~510）：标题不再硬撑一行 */
