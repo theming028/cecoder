@@ -5101,29 +5101,27 @@
   var udDone = document.getElementById('udDone');
   if (udDone) udDone.addEventListener('click', function () { location.href = 'cecoder-task.html?id=0'; });
 
-  /* ---------- 第 130 轮：页面类型 → 页面宽度的依赖关系 ----------
-     设计稿的规则：网页端 / 手机端两个勾选框是前置条件，没勾之前后面的「页面宽度」是置灰禁用的。
-     任一勾上 → 启用；两个都取消 → 回到禁用并取消选中。 */
-  (function uiGenreGate() {
-    var box = document.getElementById('uiBlank');
-    if (!box) return;
-    var types = box.querySelectorAll('.ug-cbx input[type="checkbox"]');
-    var widthOpt = document.getElementById('ugWidthOpt');
-    if (!types.length || !widthOpt) return;
-    var radios = widthOpt.querySelectorAll('input[type="radio"]');
-    var sync = function () {
-      var any = [].some.call(types, function (t) { return t.checked; });
-      widthOpt.classList.toggle('is-disabled', !any);
-      widthOpt.setAttribute('aria-disabled', any ? 'false' : 'true');
-      [].forEach.call(radios, function (r) {
-        r.disabled = !any;
-        if (!any) r.checked = false;
-      });
-      if (!any) { /* 全部取消时把默认选项还回去，重新勾上就是 1440 */ }
-      else if (![].some.call(radios, function (r) { return r.checked; })) radios[0].checked = true;
-    };
-    [].forEach.call(types, function (t) { t.addEventListener('change', sync); });
-    sync();
+  /* ---------- 第 131 轮：页面分辨率两行各自独立 ----------
+     勾「网页端」才启用网页端那行的 1280/1440/1920；勾「手机端」才启用 440x956 / 412x915。
+     没勾的行整行置灰（.is-off：文字 #A9A9A9、radio 圈 #F2F2F2）且 radio 真正 disabled。 */
+  (function uiResGate() {
+    var res = document.getElementById('ugRes');
+    if (!res) return;
+    [].forEach.call(res.querySelectorAll('.ug-res-row'), function (row) {
+      var cb = row.querySelector('.ug-cbx input');
+      if (!cb) return;
+      var radios = row.querySelectorAll('.ug-rd input');
+      var sync = function () {
+        var on = cb.checked;
+        row.classList.toggle('is-off', !on);
+        row.setAttribute('aria-disabled', on ? 'false' : 'true');
+        [].forEach.call(radios, function (r) { r.disabled = !on; });
+        /* 刚勾上且还没有选中值时，落到第一个选项（手机端默认不预选，避免置灰行里出现蓝点） */
+        if (on && radios.length && !Array.prototype.some.call(radios, function (r) { return r.checked; })) radios[0].checked = true;
+      };
+      cb.addEventListener('change', sync);
+      sync();
+    });
   })();
 
   var sys = document.getElementById('ugSys');
@@ -5188,8 +5186,14 @@
     dsd.style.setProperty('--dsd-c1', dsdTint(d.c, .1));
 
     var icoEl = document.getElementById('dsdIco');
-    var src = card && card.querySelector('.ug-sico svg');
-    if (icoEl) icoEl.innerHTML = src ? src.outerHTML : '';
+    /* 第 131 轮：卡片 logo 改成 4 条色块后就没有 svg 了，这里改成把色块复制成 20×20 的缩略条 */
+    var srcCard = card && card.querySelector('.ug-sico');
+    if (icoEl) {
+      icoEl.innerHTML = '';
+      var srcSvg = srcCard && srcCard.querySelector('svg');
+      if (srcSvg) icoEl.innerHTML = srcSvg.outerHTML;
+      else if (srcCard) [].forEach.call(srcCard.querySelectorAll('i'), function (bar) { icoEl.appendChild(bar.cloneNode(true)); });
+    }
     var nameEl = document.getElementById('dsdName');
     if (nameEl) nameEl.textContent = d.name;
     var descEl = document.getElementById('dsdDesc');

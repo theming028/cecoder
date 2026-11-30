@@ -133,7 +133,7 @@ const C = await q.evaluate(() => {
     desc: document.getElementById('dsdDesc').textContent.length,
     badge: d.querySelector('.dsd-badge').textContent,
     headH: Math.round(d.querySelector('.dsd-head').getBoundingClientRect().height),
-    icoSvg: !!d.querySelector('#dsdIco svg'),
+    icoSvg: !!(d.querySelector('#dsdIco svg') || d.querySelector('#dsdIco i')),
     facts: [...d.querySelectorAll('.dsd-fact')].map(e => e.textContent.trim()),
     colors: d.querySelectorAll('.dsd-sw').length,
     color1: cs(d.querySelector('.dsd-sw-c')).backgroundColor,
@@ -154,7 +154,7 @@ ok('C4 抽屉贴窗口右侧', C.rightGap === 0 && C.topGap === 0, C.rightGap + 
 ok('C5 抽屉满高（1000 - 48 顶栏）', C.h === 952, C.h);
 ok('C6 头部 56', C.headH === 56, C.headH);
 ok('C7 标题 = Cecoder 设计系统', C.name === 'Cecoder 设计系统', C.name);
-ok('C8 头部图标取卡片矢量', C.icoSvg === true);
+ok('C8 头部图标取卡片 logo（第 131 轮：色块缩略条）', C.icoSvg === true);
 ok('C9 「设计系统」标签', C.badge === '设计系统', C.badge);
 ok('C10 简介有内容', C.desc > 20, C.desc);
 ok('C11 概览 4 项', C.facts.length === 4, JSON.stringify(C.facts));

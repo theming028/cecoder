@@ -1,6 +1,8 @@
-/* 第 88 轮验收：UI 设计工序 · 第 1 / 2 步（稿 4138:56968）
-   页签下方内容区：顶部标题行 / 主卡 1024×478（卡头 78 + 5 张 234×112 设计系统卡 + 生成设置）
-   底栏 tp-foot（复用）主键「下一步，输入设计资产」 */
+/* 第 88 轮验收：UI 设计工序的第一步（稿 4138:56968 → 第 131 轮按稿 3395:68542 / 4241:14373 重排）
+   页签下方内容区：顶部标题行 / 主卡 1024 宽（卡头 78 +「页面分辨率」两行 + 分隔线 +
+   5 张 234×112 设计系统卡）/ 底栏 tp-foot 主键「下一步，输入设计资产」
+   第 131 轮变更：卡头标题 24/20（原 16/12）、去掉「第 1 / 2 步」药丸、生成设置换成页面分辨率两行、
+   卡片顺序改为 Cecoder / Arco / Ant / TDesign / Semi、logo 由单色底 + 图标改成 10×40 四色块 */
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
 
@@ -35,11 +37,12 @@ const g = await p.evaluate(() => {
       nCol: cs(c.querySelector('.ug-sname')).color, nFw: cs(c.querySelector('.ug-sname')).fontWeight, nFs: cs(c.querySelector('.ug-sname')).fontSize,
       dCol: cs(c.querySelector('.ug-sdesc')).color, dFs: cs(c.querySelector('.ug-sdesc')).fontSize + '/' + cs(c.querySelector('.ug-sdesc')).lineHeight,
       ico: box(c.querySelector('.ug-sico')).slice(2), icoBg: cs(c.querySelector('.ug-sico')).backgroundColor, icoR: cs(c.querySelector('.ug-sico')).borderRadius,
+      icoBars: [...c.querySelectorAll('.ug-sico i')].map(i => Math.round(i.getBoundingClientRect().width)).join('/'),
       acts: [...c.querySelectorAll('.ug-sbtn')].map(x => ({ t: x.textContent.trim(), w: Math.round(x.getBoundingClientRect().width), h: Math.round(x.getBoundingClientRect().height), sh: cs(x).boxShadow, col: cs(x).color })),
     };
   });
-  const sep = q('.ug-sep'), set = q('.ug-set'), opts = q('.ug-opts');
-  const optL = q('.ug-opt-l'), cbx = [...document.querySelectorAll('.ug-cbx')], rd = [...document.querySelectorAll('.ug-rd')];
+  const sep = q('.ug-sep');
+  const cbx = [...document.querySelectorAll('.ug-cbx')], rd = [...document.querySelectorAll('.ug-rd')];
   const foot = q('.tp-foot'), prim = q('#ugNext');
   const cbb = cb, ftb = foot.getBoundingClientRect();
   return {
@@ -48,14 +51,17 @@ const g = await p.evaluate(() => {
     exit: box(q('.ug-exit')), exitSh: cs(q('.ug-exit')).boxShadow,
     card: box(card), ch: box(ch), chBg: cs(ch).backgroundColor, chSh: cs(ch).boxShadow,
     ct: cs(q('.ug-ct')).fontSize + '/' + cs(q('.ug-ct')).fontWeight, cs_: cs(q('.ug-cs')).fontSize + '/' + cs(q('.ug-cs')).color,
-    step: box(q('.ug-step')), stepR: cs(q('.ug-step')).borderRadius, stepBg: cs(q('.ug-step')).backgroundColor,
+    stepGone: !q('.ug-step'),
     cards,
-    sep: [box(sep)[3], box(sep)[1] - box(card)[1], cs(sep).backgroundColor],
-    set: [box(set)[1] - box(card)[1], cs(set).fontSize + '/' + cs(set).fontWeight],
-    opts: [box(opts)[1] - box(card)[1], box(opts)[3]],
-    optLx: Math.round(optL.getBoundingClientRect().x - cb.x),
-    cbx: cbx.map(l => ({ on: l.querySelector('input').checked, boxBg: cs(l.querySelector('.ug-box')).backgroundColor, w: Math.round(l.getBoundingClientRect().width) })),
-    rd: rd.map(l => ({ on: l.querySelector('input').checked, sh: cs(l.querySelector('.ug-dot')).boxShadow, w: Math.round(l.getBoundingClientRect().width) })),
+    sep: sep ? [Math.round(sep.getBoundingClientRect().height), cs(sep).backgroundColor] : null,
+    resRows: [...document.querySelectorAll('.ug-res-row')].map(x => ({
+      off: x.classList.contains('is-off'),
+      h: Math.round(x.getBoundingClientRect().height),
+      n: x.querySelectorAll('.ug-rd').length,
+      dis: [...x.querySelectorAll('.ug-rd input')].map(i => i.disabled)
+    })),
+    cbx: cbx.map(l => ({ on: l.querySelector('input').checked, box: Math.round(l.querySelector('.ug-box').getBoundingClientRect().width), w: Math.round(l.getBoundingClientRect().width) })),
+    rd: rd.map(l => ({ on: l.querySelector('input').checked, dot: Math.round(l.querySelector('.ug-dot').getBoundingClientRect().width), w: Math.round(l.getBoundingClientRect().width), dis: l.querySelector('input').disabled })),
     foot: [Math.round(ftb.height), Math.round(ftb.y), Math.round(ftb.width), cs(foot).boxShadow, cs(foot).backgroundColor],
     footBefore: (() => { const b = getComputedStyle(foot, '::before'); return b.left + '/' + b.right + '/' + b.height + '/' + b.backgroundColor; })(),
     prim: { t: prim.textContent.trim(), h: Math.round(prim.getBoundingClientRect().height), bg: cs(prim).backgroundColor, w: Math.round(prim.getBoundingClientRect().width), cx: Math.round(prim.getBoundingClientRect().x + prim.getBoundingClientRect().width / 2), footCx: Math.round(ftb.x + ftb.width / 2) },
@@ -67,22 +73,24 @@ const g = await p.evaluate(() => {
 ok('A1 中栏 1134 时内容列宽 1024（稿面宽）', g.colW === 1024, g.colW);
 ok('A2 顶部行 640×32 靠右、标题 20/500/28', g.top[2] === 640 && g.top[3] === 32 && g.titleFs === '20px/500/28px' && Math.abs((g.colX + 1024) - (g.top[0] + 640)) < 1, JSON.stringify(g.top) + ' ' + g.titleFs);
 ok('A3 「退出引导，返回一页式」172×32、白底 1px #E5E5E5', g.exit[2] === 172 && g.exit[3] === 32 && /rgb\(229, 229, 229\) 0px 0px 0px 1px inset/.test(g.exitSh), JSON.stringify(g.exit) + ' ' + g.exitSh);
-ok('A4 主卡 1024×478、白底 1px #E5E5E5', g.card[2] === 1024 && g.card[3] === 478, JSON.stringify(g.card));
+/* 第 131 轮：内容变多，卡高不再固定 478（自适应，实测 ~700） */
+ok('A4 主卡 1024 宽、白底 1px #E5E5E5', g.card[2] === 1024 && g.card[3] >= 500, JSON.stringify(g.card));
 ok('A5 卡头 78 高、#F7F7F7 底、左右上与底边各 1px #E5E5E5（稿矩形 569 自带三边描边）', g.ch[3] === 78 && g.chBg === 'rgb(247, 247, 247)' && /rgb\(229, 229, 229\) 1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) -1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px 1px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px -1px 0px 0px inset/.test(g.chSh), g.ch[3] + ' ' + g.chBg + ' ' + g.chSh);
-ok('A6 卡头标题 16/500、副标题 12/400 #6B6B6B', g.ct === '16px/500' && g.cs_ === '12px/rgb(107, 107, 107)', g.ct + ' ' + g.cs_);
-ok('A7 「第 1 / 2 步」90×28 药丸（radius 32、白底 1px #E5E5E5）', g.step[2] === 90 && g.step[3] === 28 && g.stepR === '32px' && g.stepBg === 'rgb(255, 255, 255)', JSON.stringify(g.step) + ' ' + g.stepR);
+ok('A6 卡头标题 24/500、副标题 20/400 #6B6B6B（第 131 轮按稿放大）', g.ct === '24px/500' && g.cs_ === '20px/rgb(107, 107, 107)', g.ct + ' ' + g.cs_);
+ok('A7 卡头不再有「第 1 / 2 步」药丸（第 131 轮按稿去掉）', g.stepGone === true);
 
 /* ---------- B 设计系统卡 ---------- */
 ok('B1 五张卡 234×112，位置 (0,0)(250,0)(500,0)(750,0)(0,128)', g.cards.length === 5 && g.cards.every(c => c.box[0] === 234 && c.box[1] === 112) && JSON.stringify(g.cards.map(c => c.rel)) === JSON.stringify([[0, 0], [250, 0], [500, 0], [750, 0], [0, 128]]), JSON.stringify(g.cards.map(c => c.rel)));
-ok('B2 卡片顺序 Cecoder / Arco / Ant / TDesign / Semi（稿面第 2 行只放 Semi）', JSON.stringify(g.cards.map(c => c.name)) === JSON.stringify(['Cecoder 设计系统', 'Arco Design', 'Ant Design', 'TDesign', 'Semi Design']), JSON.stringify(g.cards.map(c => c.name)));
+ok('B2 卡片顺序 Cecoder / Arco / Ant / TDesign / Semi（第 2 行只放 Semi）', JSON.stringify(g.cards.map(c => c.name)) === JSON.stringify(['Cecoder 设计系统', 'Arco Design', 'Ant Design', 'TDesign', 'Semi Design']), JSON.stringify(g.cards.map(c => c.name)));
 const on = g.cards[0], off = g.cards[1];
 ok('B3 选中卡：#F5F8FF 底 + 1.6px 主色 #3770F7 描边（稿矩形 581），名称主色、描述 #1F1F1F', on.on && on.bg === 'rgb(245, 248, 255)' && /rgb\(55, 112, 247\) 0px 0px 0px 1.6px inset/.test(on.sh) && on.nCol === 'rgb(55, 112, 247)' && on.dCol === 'rgb(31, 31, 31)', on.bg + ' ' + on.sh);
 ok('B4 未选中卡：白底 1px #EEEEEE、名称 #1F1F1F、描述 #868686 12/16', !off.on && off.bg === 'rgb(255, 255, 255)' && /rgb\(238, 238, 238\) 0px 0px 0px 1px inset/.test(off.sh) && off.nCol === 'rgb(31, 31, 31)' && off.dCol === 'rgb(134, 134, 134)' && off.dFs === '12px/16px', off.sh);
 ok('B5 选中卡按钮「已选」68×28 蓝字 + 1px #DAE4FE、「预览」50×28', on.acts[0].t.replace(/\s/g, '') === '已选' && on.acts[0].w === 68 && on.acts[0].h === 28 && on.acts[0].col === 'rgb(55, 112, 247)' && /rgb\(218, 228, 254\)/.test(on.acts[0].sh) && on.acts[1].t === '预览' && on.acts[1].w === 50, JSON.stringify(on.acts));
 ok('B6 未选中卡「选用」50×28 + 1px #E5E5E5', off.acts[0].t === '选用' && off.acts[0].w === 50 && /rgb\(229, 229, 229\)/.test(off.acts[0].sh), JSON.stringify(off.acts));
-ok('B7 图标 40×40 radius 4，五张底色 白/#F1EAFF/#F7EDD9/#D6EBFF/#D5F7DB',
-  JSON.stringify(g.cards.map(c => c.icoBg)) === JSON.stringify(['rgb(255, 255, 255)', 'rgb(241, 234, 255)', 'rgb(214, 235, 255)', 'rgb(213, 247, 219)', 'rgb(247, 237, 217)']) && g.cards.every(c => c.ico[0] === 40 && c.ico[1] === 40 && c.icoR === '4px'),
-  JSON.stringify(g.cards.map(c => c.icoBg)));
+/* 第 131 轮：logo 由「单色底 + 20×20 图标」改成 4 条 10×40 色块拼成的 40×40 */
+ok('B7 logo 40×40 radius 4、内含 4 条 10×40 色块',
+  g.cards.every(c => c.ico[0] === 40 && c.ico[1] === 40 && c.icoR === '4px' && c.icoBars === '10/10/10/10'),
+  JSON.stringify(g.cards.map(c => c.ico + ' ' + c.icoBars)));
 
 await p.hover('.ug-scard:nth-child(2)');
 await wait(320);
@@ -94,11 +102,12 @@ ok('B8 未选中卡 hover 浅灰底 #FAFAFA（选中卡不受影响）', !hov.on
 await p.mouse.move(0, 0); await wait(200);
 
 /* ---------- C 生成设置 ---------- */
-ok('C1 分隔线 1px #EEEEEE 位于卡体 362', g.sep[0] === 1 && g.sep[1] === 362 && g.sep[2] === 'rgb(238, 238, 238)', JSON.stringify(g.sep));
-ok('C2 「生成设置」16/500，位于卡体 386', g.set[0] === 386 && g.set[1] === '16px/500', JSON.stringify(g.set));
-ok('C3 设置行位于卡体 422、高 24', g.opts[0] === 422 && g.opts[1] === 24, JSON.stringify(g.opts));
-ok('C4 复选框「网页端」选中（蓝底）、「手机端」未选（白底），各 62 宽', g.cbx[0].on && g.cbx[0].boxBg === 'rgb(55, 112, 247)' && !g.cbx[1].on && g.cbx[1].boxBg === 'rgb(255, 255, 255)' && g.cbx[0].w === 62 && g.cbx[1].w === 62, JSON.stringify(g.cbx));
-ok('C5 单选「1440px」选中（蓝圈）、「1920px」未选（文字完整，宽 60~70）', g.rd[0].on && /rgb\(55, 112, 247\)/.test(g.rd[0].sh) && !g.rd[1].on && g.rd[0].w >= 60 && g.rd[0].w <= 70, JSON.stringify(g.rd));
+/* ---------- C 页面分辨率（第 131 轮取代原来的「生成设置」） ---------- */
+ok('C1 分隔线 1px #EEEEEE', g.sep && g.sep[0] === 1 && g.sep[1] === 'rgb(238, 238, 238)', JSON.stringify(g.sep));
+ok('C2 两行分辨率：网页端 3 个选项、手机端 2 个，行高各 22', g.resRows.length === 2 && g.resRows[0].n === 3 && g.resRows[1].n === 2 && g.resRows.every(r => r.h === 22), JSON.stringify(g.resRows));
+ok('C3 手机端默认未勾：整行置灰且两个 radio 禁用', g.resRows[1].off === true && g.resRows[1].dis.every(Boolean), JSON.stringify(g.resRows[1]));
+ok('C4 勾选框 14×14：「网页端」选中、「手机端」未选', g.cbx[0].on && !g.cbx[1].on && g.cbx[0].box === 14 && g.cbx[1].box === 14, JSON.stringify(g.cbx));
+ok('C5 单选 14×14：网页端 1440px 选中、手机端两个禁用', g.rd[1].on && g.rd[1].dot === 14 && g.rd[3].dis && g.rd[4].dis, JSON.stringify(g.rd));
 
 /* ---------- D 底栏 tp-foot ---------- */
 ok('D1 tp-foot 56 高、白底、左侧 1px #EBECED；顶线两端断开左右各留 20', g.foot[0] === 56 && g.foot[2] === 1134 && g.foot[4] === 'rgb(255, 255, 255)' && /rgb\(235, 236, 237\) 1px 0px 0px 0px inset/.test(g.foot[3]) && g.footBefore === '20px/20px/1px/rgb(235, 236, 237)', JSON.stringify(g.foot) + ' ' + g.footBefore);
@@ -112,8 +121,8 @@ ok('E1 点 Arco「选用」→ 单选迁移，按钮文案互换（已选/选用
 await p.evaluate(() => document.querySelectorAll('.ug-cbx')[1].click());
 await p.evaluate(() => document.querySelectorAll('.ug-rd')[1].click());
 await wait(150);
-const e2 = await p.evaluate(() => ({ cb: [...document.querySelectorAll('.ug-cbx input')].map(i => i.checked), rd: [...document.querySelectorAll('.ug-rd input')].map(i => i.checked) }));
-ok('E2 复选「手机端」与单选「1920px」可切换', e2.cb[1] === true && e2.rd[1] === true && e2.rd[0] === false, JSON.stringify(e2));
+const e2 = await p.evaluate(() => ({ cb: [...document.querySelectorAll('.ug-cbx input')].map(i => i.checked), rd: [...document.querySelectorAll('.ug-rd input')].map(i => i.disabled) }));
+ok('E2 勾「手机端」后该行两个分辨率解禁', e2.cb[1] === true && e2.rd[3] === false && e2.rd[4] === false, JSON.stringify(e2));
 await p.click('#ugNext'); await wait(700);
 const e3 = p.url().split('/').pop();
 ok('E3 点「下一步，输入设计资产」跳转到独立页 cecoder-uigen.html（第 90 轮）', /cecoder-uigen\.html/.test(e3), e3);

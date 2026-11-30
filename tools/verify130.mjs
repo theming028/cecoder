@@ -42,47 +42,9 @@ await wait(420);
 ok('A5 离开后 420ms 内收回（延迟 160 + 滑动 160）',
   (await h.evaluate(() => Math.round(document.getElementById('wsDrawer').getBoundingClientRect().width))) === 0);
 
-/* ---------- B ug-card 的页面类型 → 页面宽度依赖 ---------- */
-await h.goto('file:///' + BASE + '/cecoder-ui.html?id=0', { waitUntil: 'load' });
-await wait(1200);
-
-const read = () => h.evaluate(() => {
-  const w = document.getElementById('ugWidthOpt');
-  const types = [...document.querySelectorAll('#uiBlank .ug-cbx input')].map(i => i.checked);
-  const rs = [...w.querySelectorAll('input[type=radio]')].map(r => ({ d: r.disabled, c: r.checked }));
-  return { types, off: w.classList.contains('is-disabled'), aria: w.getAttribute('aria-disabled'), op: +getComputedStyle(w).opacity, rs };
-});
-const setType = (i, v) => h.evaluate(([i, v]) => {
-  const el = document.querySelectorAll('#uiBlank .ug-cbx input')[i];
-  el.checked = v; el.dispatchEvent(new Event('change', { bubbles: true }));
-}, [i, v]);
-
-const B0 = await read();
-ok('B1 初始（网页端勾选）宽度组是启用的', B0.types[0] === true && !B0.off && B0.op === 1, JSON.stringify(B0));
-ok('B2 初始默认选中 1440', B0.rs[0].c === true && B0.rs[1].c === false && B0.rs.every(r => !r.d), JSON.stringify(B0.rs));
-
-await setType(0, false);
-await wait(200);
-const B1 = await read();
-ok('B3 两个都取消后整组置灰（is-disabled + opacity .45）', B1.off && B1.op === 0.45, JSON.stringify([B1.off, B1.op]));
-ok('B4 置灰时 radio 真正 disabled 且无选中', B1.rs.every(r => r.d && !r.c), JSON.stringify(B1.rs));
-ok('B5 无障碍标记跟着走（aria-disabled=true）', B1.aria === 'true', B1.aria);
-
-await setType(1, true);
-await wait(200);
-const B2 = await read();
-ok('B6 只勾手机端也恢复启用', !B2.off && B2.aria === 'false' && B2.op === 1, JSON.stringify([B2.off, B2.aria, B2.op]));
-ok('B7 恢复时补回默认宽度（1440）', B2.rs[0].c === true && B2.rs.every(r => !r.d), JSON.stringify(B2.rs));
-
-await setType(1, false);
-await wait(200);
-const B3 = await read();
-ok('B8 再全部取消又回到置灰', B3.off && B3.rs.every(r => r.d), JSON.stringify(B3));
-
-await setType(0, true);
-await wait(200);
-const B4 = await read();
-ok('B9 重新勾网页端再次启用', !B4.off && B4.rs.every(r => !r.d) && B4.rs[0].c, JSON.stringify(B4));
+/* ---------- B 已移交 ----------
+   第 130 轮曾在这里校验「页面类型 → 页面宽度」的依赖；第 131 轮按新稿把「生成设置」整块换成了
+   「页面分辨率」两行（每行自带 checkbox + 分辨率），相关断言已迁到 verify131 的 B 组。 */
 
 ok('E1 全程无 JS 报错', errs.length === 0, JSON.stringify(errs.slice(0, 3)));
 
