@@ -460,6 +460,11 @@ M24,20C21.799999,20,20,21.7999992,20,24C20,26.200000799999998,21.799999,28,24,28
 
   <!-- ===== 右侧内容区：抽屉展开时被挤压并重新居中 ===== -->
   <div class="panel-main" id="panelMain">
+    <!-- 第 134 轮：工序条「收起/展开」是记忆态（cecoder.stepsOff）。以前要等 body 末尾的 app.js
+         才补 .is-steps-off —— 首帧先按展开态排好，随后再收起，task-tabs / ui-tabs 每次换页
+         都往上滑 87px，看着就是闪动。这里在 panel-main 刚解析出来时就落类，首帧即终态。 -->
+    <script>try { if (localStorage.getItem('cecoder.stepsOff') === '1') document.currentScript.parentNode.classList.add('is-steps-off'); } catch (e) {}</script>
+
     <!-- 第 117 轮：首页背景改成参考站（deepseek.com）原版两层 canvas ——
          ① #pmMist：WebGL2 片元着色器 pattern（蓝白 checks + 域扭曲 + 漩涡），30fps；
          ② #pmGrid：他们那张静态 90px 网格（线 10% / 点 4%），只画一次。

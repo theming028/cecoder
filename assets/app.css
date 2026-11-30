@@ -5829,3 +5829,118 @@ body[data-page="home"] .scene[data-state="idle"]:focus-within {
   outline: 2px solid var(--cds-color-primary);
   outline-offset: 2px;
 }
+
+/* ============================================================
+   第 134 轮：第二步「确认输入资产」的六处修正（稿 4205:39291 / 4241:14362）
+   ① ua-url 焦点：全局 :focus-visible 的 2px 蓝框画在 input 自己的盒子上，
+      一直被「添加」键盖住半边 —— 撤掉 input 的轮廓，焦点环交给容器；
+   ② 「手动补充」是标准次要按钮（Button 60×32 / 白底 / 1px #E5E5E5 / r4），
+      之前只有 .ua-foot .ua-btn 一条规则，这颗键没穿衣服；
+      文本域字体是 mono —— textarea 不继承 font-family，得显式 inherit；
+   ③ 点「智能检索输入资产」先原地换成检查中（364×70：蓝底浅蓝边按钮 + 转圈）；
+   ⑤ 文件行图标按类型着色（html #3491FA / fig 五色 / mg #2978FF / 链接 主色）；
+   ⑥ 「输入检索结果」下面的说明是两条无序列表（稿里两个 󰀠 前缀项）。
+   ============================================================ */
+
+/* ① URL 输入框：容器用一层 ::after 画描边（盖在「添加」键之上，右端才封得住），
+   input 自身不再画轮廓（否则那圈 2px 会顶到「添加」键的左边） */
+.ua-url { box-shadow: none; }
+.ua-url::after {
+  content: ""; position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #E5E5E5;
+  transition: box-shadow var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-url:focus-within::after { box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
+/* 「添加」键只留左侧那道分隔（顶/右/底交给容器描边，否则焦点态会压出一截灰边） */
+.ua-url .ua-add { box-shadow: none; border-left: 1px solid #E5E5E5; }
+.ua-url input { outline: none; }
+.ua-url input:focus,
+.ua-url input:focus-visible { outline: none; box-shadow: none; }
+
+/* ② 次要按钮基础样式（底栏三键原本各自写了，这里补一颗通用件给「手动补充」） */
+.ua-btn {
+  height: 32px; padding: 0 16px; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E5E5;
+  font-size: 14px; line-height: 22px; color: #1F1F1F; white-space: nowrap;
+  transition: background var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-btn:hover { background: var(--cds-surface-subtle); }
+
+/* 文本域：字体跟正文一致（14/22），焦点同样用主色 1px 内描边 */
+.ua-ta textarea { font-family: inherit; }
+.ua-ta textarea:focus,
+.ua-ta textarea:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
+
+/* ③ 检查中态：稿里这块只有 364 宽（26 个全角字正好一行），按钮蓝底浅蓝边 */
+.ua-empty.is-loading {
+  width: auto; max-width: none;
+  display: flex; flex-direction: column; align-items: center;
+}
+.ua-empty.is-loading .ua-empty-t { max-width: none; white-space: nowrap; text-align: center; }
+.ua-frbtn.is-loading {
+  background: #F5F8FF; box-shadow: inset 0 0 0 1px #DAE4FE;
+  color: var(--cds-color-primary); cursor: default;
+}
+.ua-spin {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid var(--cds-color-primary); border-right-color: transparent;
+  animation: uaSpin .8s linear infinite;
+}
+@keyframes uaSpin { to { transform: rotate(360deg); } }
+
+/* ⑥ 检索结果说明：无序列表，圆点 4px，正文缩进 14（折行与首行文字对齐） */
+.ua-result-t { margin: 16px 0 0; padding: 0; list-style: none; }
+.ua-result-t li { position: relative; padding-left: 14px; }
+.ua-result-t li::before {
+  content: ""; position: absolute; left: 4px; top: 9px;
+  width: 4px; height: 4px; border-radius: 50%; background: #1F1F1F;
+}
+
+/* ⑤ 类型图标：颜色全在 SVG 里，链接那一枚是 48 网格，外层只管 14×14 */
+.ua-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ua-file-link .ico svg { display: block; }
+/* 稿里文件名是 Link 组件的静态态（decoration=none）—— 不画下划线，hover 才提示可点 */
+.ua-file-link { text-decoration: none; }
+.ua-file-link:hover { text-decoration: underline; }
+
+/* ============================================================
+   第 135 轮
+   ① ua-file-note 两种提示色按稿（4241:14362）校正：
+      「此格式不能解读正文…」= 危险红 #F53F3F（paint_7:2422 / @colorDanger-6）
+      「链接已记录，正文待采集」= 三级文本灰 #868686（paint_1204:23117），不是橙色
+   ② 「退出引导，返回一页式」换成稿 4068:70698 的线框按钮：
+      #F5F8FF 底 + 1px #DAE4FE 边 + 主色字，172×32（10 字×14 + 左右 16）
+   ③ 一页式（稿 4241:15117 / 整页 4205:45073）：两张 1024 卡同屏，中栏整体滚动，
+      顶栏「先读输入，再开始设计」居中 + 右上「按引导步骤完成 UI 设计」，底栏沿用第二步那条
+   ============================================================ */
+.ua-file-note { color: #F53F3F; }
+.ua-file-note.is-warn { color: #868686; }
+
+.ug-exit { background: #F5F8FF; box-shadow: inset 0 0 0 1px #DAE4FE; color: #3770F7; }
+.ug-exit:hover { background: #EDF3FF; box-shadow: inset 0 0 0 1px #C9D9FD; }
+.ug-exit:active { background: #E3EDFF; }
+.ug-exit:focus-visible { outline: 2px solid var(--cds-color-primary); outline-offset: 1px; }
+
+/* 一页式顶栏：标题压在 1024 栏正中，按钮靠右；窄栏（中栏被右栏挤窄）改两端对齐 */
+.op-top { position: relative; height: 32px; display: flex; align-items: center; justify-content: flex-end; }
+.op-title {
+  position: absolute; left: 50%; transform: translateX(-50%); margin: 0;
+  font-size: 20px; line-height: 28px; font-weight: 500; color: #1F1F1F; white-space: nowrap;
+}
+
+/* 一页式主体：滚动条交给 .ui-blank，两张卡按 0 + 20 间距竖排 */
+.ui-blank.is-op { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.ui-blank.is-op::-webkit-scrollbar { width: 8px; }
+.ui-blank.is-op::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .16); border-radius: 4px; }
+.ui-blank.is-op > .ug-wrap { flex: 0 0 auto; display: block; overflow: visible; }
+.ui-blank.is-op > #ugStep1 { padding: 20px 20px 0; }
+.ui-blank.is-op > #ugStep2 { padding: 0 20px 24px; }
+.ui-blank.is-op .ug-col { margin: 0 auto; }
+.ui-blank.is-op .ug-top { display: none; }
+.ui-blank.is-op .ug-step-no { display: none; }
+/* 中栏窄到 600 以下时，居中的标题会压到右上按钮：改两端对齐 + 省号截断 */
+@container (max-width: 600px) {
+  .op-title { position: static; transform: none; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .op-top { justify-content: space-between; gap: 16px; }
+}

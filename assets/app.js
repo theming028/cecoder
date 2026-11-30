@@ -3891,21 +3891,53 @@
   var ugFoot1 = document.getElementById('ugFoot1');
   var ugFoot2 = document.getElementById('ugFoot2');
 
-  function uiShowStep2(on) {
-    if (!ugStep2) return;
-    ugStep1.hidden = on;
-    ugFoot1.hidden = on;
-    ugStep2.hidden = !on;
-    ugFoot2.hidden = !on;
-    (on ? ugStep2 : ugStep1).scrollTop = 0;
+  /* ============ 第 135 轮：引导式 / 一页式 双模式 ============
+     引导式 = 原来那套：第一步卡 ↔ 第二步卡同页切换，底栏各一条。
+     一页式 = 把两步合并：两张 1024 卡上下同屏（间隔 20），顶部换成
+              「先读输入，再开始设计」+ 右上「按引导步骤完成 UI 设计」，
+              底栏只留一条（上一步 / 跳过准备 / 开始生成），中栏整体滚动。
+     两模式共用同一份 DOM，勾选/填写状态切来切去不会丢。 */
+  var uiBlank = document.getElementById('uiBlank');
+  var opTop = document.getElementById('opTop');
+  var opGuided = document.getElementById('opGuided');
+  var uiStep = 1;
+  var uiOnepage = false;
+
+  function uiRender() {
+    if (!ugStep1 || !ugStep2) return;
+    var op = uiOnepage;
+    if (uiBlank) uiBlank.classList.toggle('is-op', op);
+    if (opTop) opTop.hidden = !op;
+    ugStep1.hidden = !op && uiStep !== 1;
+    ugStep2.hidden = !op && uiStep !== 2;
+    ugFoot1.hidden = op || uiStep !== 1;
+    ugFoot2.hidden = !op && uiStep !== 2;
+    if (op) { if (uiBlank) uiBlank.scrollTop = 0; }
+    else { var cur = uiStep === 2 ? ugStep2 : ugStep1; if (cur) cur.scrollTop = 0; }
   }
+
+  function uiSetMode(onepage, step) {
+    uiOnepage = !!onepage;
+    if (typeof step === 'number') uiStep = step;
+    uiRender();
+  }
+  function uiShowStep2(on) { uiOnepage = false; uiStep = on ? 2 : 1; uiRender(); }
   if (next) next.addEventListener('click', function () { uiShowStep2(true); });
 
   var uaBack = document.getElementById('uaBack');
+  /* 一页式里没有「第二步」可回，这条键退回引导式第一步 */
   if (uaBack) uaBack.addEventListener('click', function () { uiShowStep2(false); });
 
+  /* 「退出引导，返回一页式」→ 两张卡同屏 */
   var uaExit = document.getElementById('uaExit');
-  if (uaExit) uaExit.addEventListener('click', function () { tip('退出引导，返回一页式'); });
+  [document.getElementById('ugExit'), uaExit].forEach(function (b) {
+    if (b) b.addEventListener('click', function () { uiSetMode(true); });
+  });
+  /* 一页式右上「按引导步骤完成 UI 设计」→ 回到引导式第一步 */
+  if (opGuided) opGuided.addEventListener('click', function () { uiShowStep2(false); });
+
+  window.uiSetMode = uiSetMode;
+  uiRender();
 
   var uaSkip = document.getElementById('uaSkip');
   if (uaSkip) uaSkip.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
@@ -3929,10 +3961,18 @@
     uaManual.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  /* 第 134 轮：检查中态（稿 4205:39291）——按钮换成「正在检索设计文件」+ 转圈，
+     说明文案换成「正在按工序定义检查输入，完成后将在下方为你展示结果。」 */
+  var uaLoading = document.getElementById('uaLoading');
+  var uaBusy = false;
+  var UA_CHECK_MS = 1500;
+
   function uaFill(withManual) {
     if (uaFilled || !uaEmpty) return;
     uaFilled = true;
+    uaBusy = false;
     uaEmpty.hidden = true;
+    if (uaLoading) uaLoading.hidden = true;
     uaResult.hidden = false;
     uaFiles.hidden = false;
     uaFilesEmpty.hidden = true;
@@ -3940,8 +3980,21 @@
     uaSetManual(!!withManual);      /* 稿里的有内容态是「手动补充」已展开的样子 */
   }
 
+  /* 检索有过程：先落「检查中」，1.5s 后再把结果与文件行挂出来，
+     期间重复点击无效（按钮已 disabled + 这里再挡一层） */
+  function uaCheck() {
+    if (uaFilled || uaBusy) return;
+    uaBusy = true;
+    uaEmpty.hidden = true;
+    if (uaLoading) uaLoading.hidden = false;
+    setTimeout(function () {
+      if (!uaBusy) return;
+      uaFill(true);
+    }, UA_CHECK_MS);
+  }
+
   var uaSearch = document.getElementById('uaSearch');
-  if (uaSearch) uaSearch.addEventListener('click', function () { uaFill(true); });
+  if (uaSearch) uaSearch.addEventListener('click', uaCheck);
 
   if (uaManual) uaManual.addEventListener('click', function () { uaSetManual(uaTa.hidden); });
 
@@ -5359,8 +5412,6 @@
     pickCard(e.target.closest('.ug-scard'));
   });
 
-  var exit = document.getElementById('ugExit');
-  if (exit) exit.addEventListener('click', function () { tip('退出引导，返回一页式'); });
 })();
 
 /* 第 117 轮：首页云雾层（pmMist 的 2D canvas 版）整体下线 ——
