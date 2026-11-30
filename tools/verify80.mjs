@@ -20,7 +20,7 @@ async function mk(url, w = 1920, h = 1200) {
 
 /* ============ A 顶栏：tab 间距 2px / 研发工作台回首页 / 流光只一轮 ============ */
 {
-  const p = await mk('cecoder-home.html');
+  const p = await mk('index.html');
   const a = await p.evaluate(() => {
     const seg = document.querySelector('.tb-seg');
     const items = [...seg.querySelectorAll('.seg-item')];
@@ -45,7 +45,7 @@ async function mk(url, w = 1920, h = 1200) {
 
   const q = await mk('cecoder-task.html?id=0');
   await q.tap('.seg-item[data-seg="研发工作台"]'); await wait(900);
-  ok('A5 点顶栏「研发工作台」→ 回首页', /cecoder-home\.html/.test(q.url()), q.url());
+  ok('A5 点顶栏「研发工作台」→ 回首页', /index\.html/.test(q.url()), q.url());
   await q.close();
 }
 

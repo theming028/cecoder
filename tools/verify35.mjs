@@ -39,7 +39,7 @@ function arrowGeom(d) {
 
 /* ========== A 两个收起图标的箭头 ========== */
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BB%BB%E5%8A%A1');
+  const p = await mk('index.html?tab=%E4%BB%BB%E5%8A%A1');
   const g = await p.evaluate(() => {
     const pick = s => { const e = document.querySelector(s); const sv = e && e.querySelector('svg'); return sv ? { d: sv.querySelector('path').getAttribute('d'), rect: sv.querySelector('rect').getAttribute('x'), vb: sv.getAttribute('viewBox') } : null; };
     return { wd: pick('.wd-collapse') };

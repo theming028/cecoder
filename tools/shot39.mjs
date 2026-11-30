@@ -6,7 +6,7 @@ const p = await b.newPage();
 const errs = []; p.on('pageerror', e => errs.push('pageerror ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()); });
 await p.setViewport({ width: 1440, height: 900 });
-await p.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await p.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await p.evaluate(() => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false })); localStorage.setItem('cecoder.wdTab', '任务'); localStorage.removeItem('cecoder.rsDrawer'); });
 await p.reload({ waitUntil: 'load' });
 await new Promise(r => setTimeout(r, 700));

@@ -3,7 +3,7 @@ const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import fs from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
-const FILE = 'file:///' + BASE + '/cecoder-home.html';
+const FILE = 'file:///' + BASE + '/index.html';
 const browser = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'), headless: 'new', args: ['--force-device-scale-factor=1'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });

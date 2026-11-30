@@ -32,7 +32,7 @@ async function drag(p, sel, dx, dy = 0) {
 }
 
 /* ============ A 浮标：圆角 8 + 尖角有橙色描边 ============ */
-let p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
+let p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
 await p.click('.wd-collapse');
 await wait(1500);
 const fp = await p.evaluate(() => {
@@ -115,7 +115,7 @@ ok('D2 右栏宽度 = 面板宽 - 左栏 - 400（正好卡住）', Math.abs(d1.r
 await p.close();
 
 /* ============ E 首页（非 chat）：下限仍是 320，不误伤 ============ */
-p = await mk('cecoder-home.html', () => {
+p = await mk('index.html', () => {
   localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true }));
 }, 1000, 800);
 await drag(p, '.ws-resizer', 700);

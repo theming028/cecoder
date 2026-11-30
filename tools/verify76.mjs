@@ -220,7 +220,7 @@ async function mk(url, w = 1920, h = 1200) {
 
   const p4 = await mk('cecoder-summary.html?id=0');
   await p4.tap('.tb-home'); await wait(600);
-  ok('E4 顶栏左上「首页」→ 首页', /cecoder-home\.html/.test(p4.url()), p4.url());
+  ok('E4 顶栏左上「首页」→ 首页', /index\.html/.test(p4.url()), p4.url());
   await p4.close(); await p3.close(); await p2.close();
 }
 

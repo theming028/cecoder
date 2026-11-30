@@ -2,7 +2,7 @@
 
 ## 概览
 - 设计稿来源：MasterGo `file=193158744355579&page_id=2868:50016&layer_id=2868:50017`，顶层 Frame「首页 - 1」= 1440×900。
-- 目标产物（第 30 轮起）：三个独立页面 `cecoder-home.html`（落地首页）/ `cecoder-session.html`（会话页）/ `cecoder-task.html`（任务执行页）+ 共享 `assets/tokens.css`、`assets/app.css`、`assets/app.js`（浏览器直开，无外部依赖）。
+- 目标产物（第 30 轮起）：三个独立页面 `index.html`（落地首页）/ `cecoder-session.html`（会话页）/ `cecoder-task.html`（任务执行页）+ 共享 `assets/tokens.css`、`assets/app.css`、`assets/app.js`（浏览器直开，无外部依赖）。
 - 框架/样式：原生 HTML + CSS。**无框架**；构建只做拼装 —— 源码是 `src/*.html` 部件，由 `.mg-d2c/build-pages.mjs` 按页组装。稿件是 1440×900 的桌面应用画框，但落地为**自适应窗口**（见下）。
 - Token 体系：沿用仓库内 Cecoder Design System（`semi-*` 原值 → `--cds-*` 语义层），页面级补充 7 个稿件专属灰阶。
 - 响应式范围：**宽高自适应**。画框 `100% × 100vh`（min 960×700）；面板四边贴 `8/48/8/0`；内容列 860 水平居中，窄窗收缩为 `100vw-120px`；Hero 顶部 `clamp(150px,22vh,240px)`；工具栏/输入区/版本号锚定底部，中间由弹簧吸收高度差。1440×900 下所有坐标与稿件逐像素一致。
@@ -302,7 +302,7 @@
 
 校验：新增 `verify23.mjs` 27/27（铺满 panel-main、40 高返回条、标题/序号映射、iframe 内只显示 pane、标签栏 5 个、pane 有内容、无横向溢出、token 对齐、换卡换内容、返回/Esc/页签三条退出、悬浮球让位、层级与展开按钮可点）；回归 `verify22` 26、`verify21` 37、`verify20` 34、`verify19` 38、`verify18` 39、`verify17` 44、`verify16` 42、`verify15` 34、`verify14` 43、`verify13` 41、`verify12` 50、`verify12b` 36、`verify11` 50、`verify10` 20、`verify9` 54、`verify8` 37、`verify7` 28（补「点卡后先退出详情」）、`verify6` 35、`wd-verify`/`verify-bars` ALL OK、`smoke9` 五档无报错。
 
-产物：`cecoder-home.html`（375KB）+ `prd/pane.html`（1.2MB，**必须同目录一起发布**）。
+产物：`index.html`（375KB）+ `prd/pane.html`（1.2MB，**必须同目录一起发布**）。
 
 ## 第 24 轮（会话默认选中 / 对话页精简 / 移除任务详情 / 设置弹窗）
 
@@ -355,10 +355,10 @@
 
 | 模块 | 状态 |
 |---|---|
-| 143 页面拆分 | 原来是单文件 401KB（首页 + 会话流 + 任务详情全在一个 `panel-main` 里）。现在拆成三个独立页面：`cecoder-home.html`（工作台首页）/ `cecoder-session.html`（会话详情）/ `cecoder-task.html`（任务详情），各自 121–153KB |
+| 143 页面拆分 | 原来是单文件 401KB（首页 + 会话流 + 任务详情全在一个 `panel-main` 里）。现在拆成三个独立页面：`index.html`（工作台首页）/ `cecoder-session.html`（会话详情）/ `cecoder-task.html`（任务详情），各自 121–153KB |
 | 144 共享资源 | `assets/tokens.css`（设计 token + 颜色覆盖，47KB）、`assets/app.css`（页面样式 + 任务页新增样式，97KB）、`assets/app.js`（全部交互，76KB）。三个页面都 `<link>`/`<script src>` 同一套，改一次全站生效，不再复制样式 |
 | 145 构建管线 | 新增 `.mg-d2c/build-pages.mjs`：源码拆成 `src/*.html` 部件（top / drawer / panelmain / chathead / rightpanel / stageopen / homeA / chat / homeB / composer / closemain / floats / tail），按页拼装。**旧的 `page.part.html` + `build-page.mjs` 已退役**（保留仅作历史），后续改动请改 `src/` 与 `assets/` |
-| 146 链接 | 首页点任务卡 → `cecoder-task.html?tab=任务&id=N`；点会话卡 → `cecoder-session.html?tab=会话&id=N`；任务页「返回」→ `cecoder-home.html?tab=任务`；会话页 Esc → `cecoder-home.html?tab=会话&sel=N`（回列表保留刚才那条的选中）。会话页内点另一条会话 = 原地切换（不重载，`replaceState` 同步 id）。首页输入框发送 → 带这句话跳会话页，落为第一条消息（`sessionStorage` 传话） |
+| 146 链接 | 首页点任务卡 → `cecoder-task.html?tab=任务&id=N`；点会话卡 → `cecoder-session.html?tab=会话&id=N`；任务页「返回」→ `index.html?tab=任务`；会话页 Esc → `index.html?tab=会话&sel=N`（回列表保留刚才那条的选中）。会话页内点另一条会话 = 原地切换（不重载，`replaceState` 同步 id）。首页输入框发送 → 带这句话跳会话页，落为第一条消息（`sessionStorage` 传话） |
 | 147 页面类型判断 | `body[data-page]` = home / session / task。会话页与任务页复用 `is-chat` 那套「单卡输入区」样式；任务页新增 `.task-head`（52 高：返回 + 标题 + 状态 chip + 进度）与 `.task-body`（任务概览四行 + 占位区） |
 | 148 home-only 逻辑加守卫 | `#scene` 场景卡、chat 相关（`chatView` / `chat-tab`）在非首页不存在，原脚本是单个 IIFE，一处 null 会中断全脚本 —— 已给场景卡、对话页签加空值守卫，三页均 0 报错 |
 
@@ -370,8 +370,8 @@
 
 | 模块 | 状态 |
 |---|---|
-| 149 页面定名（按用途） | 三个页面按用途命名并统一到文档与标题：`cecoder-home.html` = **落地首页**（`data-page="home"`）、`cecoder-session.html` = **会话页**（`session`）、`cecoder-task.html` = **任务执行页**（`task`，原「任务详情」）。文件名/URL 不动（`cecoder-task.html` 早已是按用途命名，改名只会打断链接），只改语义与界面文案：`<title>` → 「Cecoder · 任务执行」、`#tkTitle` 兜底 → 「任务执行」、占位文案 → 「任务执行页已独立…」 |
-| 150 新建任务回落地 | 所有 `[data-action="新建任务"]`（抽屉头部 `wd-link`、各空分组里的 `wd-newtask`、新增工作目录空态）在任何页面都跳 `cecoder-home.html`（不带参数），并把 `cecoder.wsDrawer.open` 置 false —— 回到最初那张 hero 首屏，而不是带着侧栏的挤压态 |
+| 149 页面定名（按用途） | 三个页面按用途命名并统一到文档与标题：`index.html` = **落地首页**（`data-page="home"`）、`cecoder-session.html` = **会话页**（`session`）、`cecoder-task.html` = **任务执行页**（`task`，原「任务详情」）。文件名/URL 不动（`cecoder-task.html` 早已是按用途命名，改名只会打断链接），只改语义与界面文案：`<title>` → 「Cecoder · 任务执行」、`#tkTitle` 兜底 → 「任务执行」、占位文案 → 「任务执行页已独立…」 |
+| 150 新建任务回落地 | 所有 `[data-action="新建任务"]`（抽屉头部 `wd-link`、各空分组里的 `wd-newtask`、新增工作目录空态）在任何页面都跳 `index.html`（不带参数），并把 `cecoder.wsDrawer.open` 置 false —— 回到最初那张 hero 首屏，而不是带着侧栏的挤压态 |
 | 151 chat-tabs 左间距 24 | `.chat-head` 左内边距分两态：抽屉展开（菜单键淡出）时 **24px**（稿件真值），抽屉收起时 44px 让开 left:7 的 28px 菜单键，否则按钮会压住「对话」两个字。切换带 260ms 同缓动过渡（`.ws-drawer.is-open ~ .panel-main .chat-head`） |
 | 152 会话页右栏 | `.chat-head` 右端新增 `.chat-more` 开关（14px 图标：面板框 + 竖分隔 + 箭头，展开后箭头旋转 180°）；`src/rightpanel.html` = `.rs-drawer`（panel 内最后一个 flex 子项，宽度 0 → `--rs-w` 挤压内容，左缘 5px 把手拖宽 280–480 默认 320，`localStorage['cecoder.rsDrawer']` 记展开态与宽度，解析期由内联脚本还原避免闪动）。内容：44 头部（上下文 + 收起键）、40 页签（变更 3 / 文件）、改动列表（+18/−4 等）与目录列表；Esc 先收右栏、再按才回列表 |
 | 153 页签记忆 | `localStorage['cecoder.wdTab']` 记「任务/会话」；首页无 `?tab=` 时按记忆还原（首次仍是任务）。会话页固定 会话、任务页固定 任务（顺带修掉「直接开 `cecoder-session.html` 时抽屉还停在任务列表」的错位） |
@@ -390,7 +390,7 @@
 | 157 会话分组归属 | 会话页里 **普通会话 / 数字分身会话 / 工作台会话** 是内置分组（系统托管），没有「更多」；**Nutstore / AI Native Factory** 等用户自建分组与任务分组同款，带「更多」。动态「添加工作目录」新建的分组也自动带「更多」（结构从静态头克隆，含 `.wd-grp-act`） |
 | 158 右栏默认宽度 | `.rs-drawer` 默认宽 = **panel-main 的一半**（= panel 内容宽 − 已展开的左栏，再 /2），上限 280–720（原 480）。基线在解析期内联脚本里算一次避免闪动；未手动拖过时随窗口 resize、左栏开合（`rsFollow()`）重新对半，拖过之后以 `localStorage['cecoder.rsDrawer'].w` 为准 |
 | 159 右栏开关图标 | 换成 14×14「面板 + 右列」图标：圆角外框 + 竖分隔 + 右侧列填充（`.rs-fill`，收起 16% / 展开 55%），去掉原先的箭头与 180° 旋转 |
-| 160 新建会话回首页形态 | 所有 `[data-action="新建会话"]`（会话分组的虚线按钮、空态里的「新建会话」）→ 把 `cecoder.wsDrawer.open` 置 true 后跳 `cecoder-home.html?tab=会话&new=1`：左侧保持会话列表展开、右侧切回首页 hero + 输入卡；`new=1` 时**不预选任何会话**（`SUPPRESS_TAB_SEL`），光标自动落在输入框、内容列滚回顶部 |
+| 160 新建会话回首页形态 | 所有 `[data-action="新建会话"]`（会话分组的虚线按钮、空态里的「新建会话」）→ 把 `cecoder.wsDrawer.open` 置 true 后跳 `index.html?tab=会话&new=1`：左侧保持会话列表展开、右侧切回首页 hero + 输入卡；`new=1` 时**不预选任何会话**（`SUPPRESS_TAB_SEL`），光标自动落在输入框、内容列滚回顶部 |
 
 校验：新增 `verify32.mjs` 30/30（任务页 5 个分组都有更多且默认 0 宽、hover 到 20、菜单 4 项 + 1 分隔线、点更多不折叠分组、Esc 关闭、置顶换位 + toast、移除分组消失；会话页内置 3 组无按钮 / 自建 2 组有；右栏默认 = 一半、左栏收起后跟随、拖拽记忆、新图标存在；新建会话落首页 + 抽屉展开 + 会话页签 + 零选中 + 焦点在输入框；键盘 Enter/Space 折叠）。
 回归：`verify6` 35、`verify7` 28、`verify8` 37、`verify9` 54、`verify10` 20、`verify11` 50、`verify12` 50、`verify13` 41、`verify14` 43、`verify15` 34、`verify16` 42、`verify17` 44、`verify18` 39、`verify19` 38、`verify20` 14、`verify21` 17、`verify22` 25、`verify24` 28、`verify25` 37、`verify31` 36、`wd-verify` / `verify-bars` ALL OK、`smoke9` 五档 no-err。
@@ -581,7 +581,7 @@
 | # | 模块 | 实现 |
 |---|---|---|
 | 227 | 新独立页 | `src/summaryview.html` + `cecoder-summary.html`（`body[data-page="summary"]`），沿用 `panel-main.is-chat` 骨架；`build-pages.mjs` 增第 4 个页面与 `chrome(..., extra)` 槽位 |
-| 228 | 顶栏出口 | `.task-top` 复用：左「首页」（`.tt-home` → cecoder-home）+ 标题，右「任务执行」（`.sum-back` → cecoder-task）+ 自动执行 |
+| 228 | 顶栏出口 | `.task-top` 复用：左「首页」（`.tt-home` → index.html）+ 标题，右「任务执行」（`.sum-back` → cecoder-task）+ 自动执行 |
 | 229 | 工序条 43 | `.sum-steps`（top 44 / 43 高）+ `.ss-track` 1024 列内排布：块宽 **88 / 152 / 152 / 180 / 152 / 152**、间距 8、每块前置 56 连线（首块无）；图标 24 圆 —— 已完成 `#F5F8FF`+`#DAE4FE`+蓝勾、当前 **`#3BB346` 实心白勾**、待开始名称 400/`#6B6B6B`；面板 < 980 时 `@container` 收线长与间距，1280 一屏放得下 |
 | 230 | 标题条 | `.sum-h` 28 高：20/500「任务总结」+ 两侧各 456 横线（稿 3337:55158） |
 | 231 | 任务智能派发卡 | `.sum-dp` 1024×96：底 `#F7F7F7` + `inset 0 0 0 1px #EEEEEE` + `0 1px 2px`；图标 40×40 @16 / 标题 14-500 / 描述 12-20 限宽 700（两行）/ 右侧「打开任务派发」134×32 |
@@ -653,7 +653,7 @@
 | # | 需求 | 实现 |
 |---|---|---|
 | 259 | 首页外圈流光只跑一轮 | `.c-wave::before` 迭代数改 `1 forwards`，整层 2050ms 后 `c-beam-off` 淡出并 `visibility:hidden` |
-| 260 | 点顶栏「研发工作台」回首页 | `seg-item` 点击：`data-seg="研发工作台"` 且在非首页 → `location.href='cecoder-home.html'` |
+| 260 | 点顶栏「研发工作台」回首页 | `seg-item` 点击：`data-seg="研发工作台"` 且在非首页 → `location.href='index.html'` |
 | 261 | 专注模式旁去掉「任务总结」 | 任务页 `.tk-tabs-r` 删 `a.tk-sum-link` + 其前竖线（入口收敛到工序条第 9 道） |
 | 262 | 程序设计 → UI设计 + 专属空页 | 首页推荐工序 / 任务页工序条 / 总结页工序条与资产行 / 派发弹窗全量改名；新增 `src/uiview.html` → `cecoder-ui.html`（顶栏 44 + 工序条 87，中栏 `.ui-blank` 留空），第 3 道在任务页与总结页都链到它 |
 | 263 | AI 栏蒙层大图效果差 | 预览图由固定 `348px` 改按原尺寸 1:1（696–720 宽，上限 86vw/78vh）；去掉白底与方框阴影，改 `drop-shadow` 跟随像素轮廓 |

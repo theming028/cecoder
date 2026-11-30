@@ -1,7 +1,7 @@
 /* 交付版：路径改为运行时推断（在项目根目录执行 node tools/xxx.mjs 即可） */
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
-const F = 'file:///' + BASE + '/cecoder-home.html';
+const F = 'file:///' + BASE + '/index.html';
 const b = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'), headless: 'new' });
 const p = await b.newPage();
 const errs = [];
@@ -118,7 +118,7 @@ const sel2 = await p.evaluate(() => [...document.querySelectorAll('.wd-card')].m
 ok('卡片单选（换卡只留一个）', sel2.filter(Boolean).length === 1 && sel2[1] === true, JSON.stringify(sel2));
 
 /* 第 30 轮：点卡片会进入任务详情页，回首页再继续后面的断言 */
-if (!p.url().endsWith('cecoder-home.html')) {
+if (!p.url().endsWith('index.html')) {
   await p.goBack({ waitUntil: 'load' });
   await new Promise(r => setTimeout(r, 550));
   if (!(await p.evaluate(() => document.getElementById('wsDrawer').classList.contains('is-open')))) {

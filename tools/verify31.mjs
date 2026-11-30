@@ -22,7 +22,7 @@ const geo=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s); if(!e) retu
 let p=await mk('cecoder-session.html?tab=%E4%BC%9A%E8%AF%9D&id=1');
 await p.evaluate(()=>document.querySelector('.wd-link[data-action="新建任务"]').click());
 await wait(700);
-ok('A1 会话页点新建任务 → 回首页', p.url().endsWith('cecoder-home.html'), p.url());
+ok('A1 会话页点新建任务 → 回首页', p.url().endsWith('index.html'), p.url());
 ok('A2 首页无 query（原始态）', !p.url().includes('?'), p.url());
 ok('A3 首页 body data-page=home', await p.evaluate(()=>document.body.dataset.page)==='home');
 ok('A4 落地时任务列表展开（第 41 轮：首页永远展开）', await p.evaluate(()=>document.getElementById('wsDrawer').classList.contains('is-open')));
@@ -32,11 +32,11 @@ await p.close();
 p=await mk('cecoder-task.html?tab=%E4%BB%BB%E5%8A%A1&id=0');
 await p.evaluate(()=>document.querySelector('.wd-newtask[data-action="新建任务"]').click());
 await wait(700);
-ok('B1 任务页点新建任务 → 回首页', p.url().endsWith('cecoder-home.html'), p.url());
+ok('B1 任务页点新建任务 → 回首页', p.url().endsWith('index.html'), p.url());
 await p.close();
 
 /* C 页签记忆 */
-p=await mk('cecoder-home.html');
+p=await mk('index.html');
 await p.evaluate(()=>localStorage.removeItem('cecoder.wdTab'));
 await p.reload({waitUntil:'load'}); await wait(500);
 ok('C1 首次进入默认「会话」', await p.evaluate(()=>document.querySelector('.wd-tab.is-active').dataset.wdTab)==='会话');
@@ -104,11 +104,11 @@ ok('E8 重载后按钮态同步', (await p.$eval('#rsToggle',e=>e.getAttribute('
 await p.keyboard.press('Escape'); await wait(400);
 ok('E9 Esc 先收右栏（不跳页）', p.url().includes('cecoder-session') && (await geo(p,'#rsDrawer')).w===0, p.url());
 await p.keyboard.press('Escape'); await wait(600);
-ok('E10 再按 Esc 回首页列表', p.url().includes('cecoder-home') && p.url().includes('sel='), p.url());
+ok('E10 再按 Esc 回首页列表', p.url().includes('index.html') && p.url().includes('sel='), p.url());
 await p.close();
 
 /* F 标签联动 */
-p=await mk('cecoder-home.html');
+p=await mk('index.html');
 await p.evaluate(()=>{localStorage.removeItem('cecoder.wdTab')});
 await p.reload({waitUntil:'load'}); await wait(500);
 ok('F1 初始无标签', await p.evaluate(()=>document.getElementById('cTags').hidden));

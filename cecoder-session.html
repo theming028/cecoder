@@ -28,7 +28,7 @@
         </ul>
       </div>
 
-      <a class="tb-home" href="cecoder-home.html" aria-label="回到首页"><span class="ico ico14"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3861 2.21065C11.7472 1.92978 12.2528 1.92978 12.6139 2.21065L21.6139 9.21065C21.8575 9.4001 22 9.69141 22 10V21C22 21.5523 21.5523 22 21 22H15C14.4477 22 14 21.5523 14 21V14H10V21C10 21.5523 9.55228 22 9 22H3C2.44772 22 2 21.5523 2 21V10C2 9.69141 2.14247 9.4001 2.38606 9.21065L11.3861 2.21065ZM4 10.4891V20H8V13C8 12.4477 8.44772 12 9 12H15C15.5523 12 16 12.4477 16 13V20H20V10.4891L12 4.26686L4 10.4891Z"/></svg></span>首页</a>
+      <a class="tb-home" href="index.html" aria-label="回到首页"><span class="ico ico14"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.3861 2.21065C11.7472 1.92978 12.2528 1.92978 12.6139 2.21065L21.6139 9.21065C21.8575 9.4001 22 9.69141 22 10V21C22 21.5523 21.5523 22 21 22H15C14.4477 22 14 21.5523 14 21V14H10V21C10 21.5523 9.55228 22 9 22H3C2.44772 22 2 21.5523 2 21V10C2 9.69141 2.14247 9.4001 2.38606 9.21065L11.3861 2.21065ZM4 10.4891V20H8V13C8 12.4477 8.44772 12 9 12H15C15.5523 12 16 12.4477 16 13V20H20V10.4891L12 4.26686L4 10.4891Z"/></svg></span>首页</a>
     </div>
 
     <nav class="tb-seg" role="tablist" aria-label="工作台视图">
@@ -445,7 +445,7 @@ M24,20C21.799999,20,20,21.7999992,20,24C20,26.200000799999998,21.799999,28,24,28
     var w = Math.min(720, Math.max(300, st.w || 320));
     var d = document.getElementById('wsDrawer');
     if (st.w) d.style.setProperty('--ws-w', w + 'px');
-    /* 第 39 轮：**只有落地首页**默认展开（用户原话「我说的是 cecoder-home.html」）；
+    /* 第 39 轮：**只有落地首页**默认展开（用户原话「我说的是 index.html」）；
        会话页 / 任务页仍按老规矩由 bootPages 自动展开。
        第 41 轮：首页改成「永远展开」—— 之前 honor 了 localStorage 里的 open:false，
        而「新建任务」回首页那条路径会显式写 open:false，于是首页一进来就是收起的。 */
@@ -643,7 +643,7 @@ M24,20C21.799999,20,20,21.7999992,20,24C20,26.200000799999998,21.799999,28,24,28
           </button>
           <button class="rs-row" type="button">
             <span class="ico ico14"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.6 1.9h4.1l2.7 2.7v7.5H3.6z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M7.7 2.2v2.6h2.6" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></span>
-            <span class="rs-name">cecoder-home.html</span>
+            <span class="rs-name">index.html</span>
           </button>
         </div>
       </div>

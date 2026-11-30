@@ -29,7 +29,7 @@ const tabOrder = p => p.evaluate(() => {
 const activeTab = p => p.evaluate(() => { const t = document.querySelector('.wd-tab.is-active'); return t ? t.dataset.wdTab : null; });
 
 /* ============ A 左栏默认展开 ============ */
-let p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); });
+let p = await mk('index.html', 1440, 900, () => { localStorage.clear(); });
 ok('A1 首次进入（空 localStorage）左栏展开', await drawerOpen(p));
 ok('A2 aria-hidden=false', await p.evaluate(() => document.getElementById('wsDrawer').getAttribute('aria-hidden')) === 'false');
 ok('A3 菜单键 aria-expanded=true', await p.evaluate(() => document.querySelector('.menu-btn').getAttribute('aria-expanded')) === 'true');
@@ -48,7 +48,7 @@ ok('A9 任务页默认展开', await drawerOpen(p));
 await p.close();
 
 /* ============ B 手动收起后记忆不被覆盖 ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); });
 await p.evaluate(() => document.querySelector('.wd-collapse').click());
 await wait(400);
 ok('B1 点收起键 → 收起', !(await drawerOpen(p)));
@@ -66,12 +66,12 @@ await p.close();
 p = await mk('cecoder-session.html?tab=%E4%BC%9A%E8%AF%9D&id=1', 1440, 900, () => { localStorage.clear(); });
 await p.evaluate(() => document.querySelector('.wd-link[data-action="新建任务"]').click());
 await wait(750);
-ok('C1 回首页', p.url().endsWith('cecoder-home.html'), p.url());
+ok('C1 回首页', p.url().endsWith('index.html'), p.url());
 ok('C2 落地首页左栏展开（第 41 轮：首页永远展开）', await drawerOpen(p), p.url());
 await p.close();
 
 /* ============ D 页签顺序互换 ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); });
 const order = await tabOrder(p);
 ok('D1 会话在前、任务在后', order[0].startsWith('会话') && order[1].startsWith('任务'), order.join(' / '));
 ok('D2 会话 x=16 / 任务 x=160（两段各 144 均分）', /@16$/.test(order[0]) && /@160$/.test(order[1]), order.join(' / '));
@@ -97,7 +97,7 @@ ok('D12 无脚本报错', p.__e.length === 0, p.__e.join(' | '));
 await p.close();
 
 /* ============ E 页签记忆 + 子页面强制 ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wdTab', '会话'); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wdTab', '会话'); });
 ok('E1 记忆为会话 → 首页停在会话', (await activeTab(p)) === '会话');
 await p.close();
 p = await mk('cecoder-session.html?id=0', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wdTab', '任务'); });
@@ -109,7 +109,7 @@ ok('E4 任务页左栏展开', await drawerOpen(p));
 await p.close();
 
 /* ============ F 截图 ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); });
 await wait(500);
 await p.screenshot({ path: 'ref38-home-open.png' });
 await p.evaluate(() => document.querySelector('[data-wd-tab="任务"]').click());

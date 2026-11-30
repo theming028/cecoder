@@ -32,7 +32,7 @@ h.on('pageerror', e => errs.push(e.message));
 h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(1000);
 
 /* ---------- A 工作台 chip：图标常显 ---------- */

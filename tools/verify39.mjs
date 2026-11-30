@@ -22,11 +22,11 @@ const cs = (p, s, prop) => p.evaluate((s, pr) => { const e = document.querySelec
 const rect = (p, s) => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) }; }, s);
 
 /* ============ A 默认展开只作用于首页 ============ */
-let p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); });
+let p = await mk('index.html', 1440, 900, () => { localStorage.clear(); });
 ok('A1 首页空 localStorage → 左栏展开', await drawerOpen(p));
 await p.close();
 
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false })); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false })); });
 ok('A2 首页存着 open:false 也照样展开（第 41 轮：首页永远展开）', await drawerOpen(p));
 await p.close();
 
@@ -40,7 +40,7 @@ ok('A5 任务页仍自动展开', await drawerOpen(p));
 await p.close();
 
 /* ============ B 两个页签的工具行完全一致 ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wdTab', '会话'); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wdTab', '会话'); });
 const geoSession = await p.evaluate(() => {
   const d = document.getElementById('wsDrawer').getBoundingClientRect();
   const pick = s => [...document.querySelectorAll(s)].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x - d.x), Math.round(r.width), Math.round(r.height)]; });
@@ -93,7 +93,7 @@ const stageBox = p => p.evaluate(() => {
   return { stage: Math.round(sr.width), main: Math.round(mr.width), scrollW: s.scrollWidth, clientW: s.clientWidth };
 });
 
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
 /* 第 41 轮：首页不再认 open:false，折叠态基线改成加载后点一次收起 */
 await p.evaluate(() => document.querySelector('.menu-btn').click());
 await wait(520);
@@ -128,7 +128,7 @@ ok('C9 右栏展开 → 无横向溢出', after.scrollW <= after.clientW + 1, JS
 await p.close();
 
 /* ============ D 稿面视觉（渐变 / panel 无边框 / 顶栏磨砂） ============ */
-p = await mk('cecoder-home.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false })); localStorage.setItem('cecoder.wdTab', '任务'); });
+p = await mk('index.html', 1440, 900, () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false })); localStorage.setItem('cecoder.wdTab', '任务'); });
 const vis = await p.evaluate(() => {
   const g = (s, props) => { const e = document.querySelector(s); if (!e) return null; const c = getComputedStyle(e); const o = {}; props.forEach(k => o[k] = c[k]); return o; };
   const f = document.querySelector('.cds-frame');

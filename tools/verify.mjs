@@ -2,7 +2,7 @@
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
 const EXE = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const URL = 'file:///' + BASE + '/cecoder-home.html';
+const URL = 'file:///' + BASE + '/index.html';
 
 // [selector, index, expected left, top, width, height] —— 取自 MasterGo DSL 绝对坐标（1440x900）
 const cases = [

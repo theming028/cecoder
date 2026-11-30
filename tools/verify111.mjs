@@ -14,7 +14,7 @@ const errs = [];
 p.on('pageerror', e => errs.push(e.message));
 await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
 await installGlSampler(p);   /* 第 117 轮：背景是 WebGL2，像素只能同帧 readPixels */
-await p.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await p.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(1400);
 
 /* ---------- A 背景：去网格 + 参考站原版色 ---------- */

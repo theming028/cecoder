@@ -77,8 +77,8 @@ const chrome = (pm, pre, stage, main, side, extra) =>
    第 79 轮两处首页独有（远端只改在产物 html 上，重建会丢）：顶栏「首页」带 aria-current、
    输入卡外圈彩色流光 .c-beam 挂在 c-card 与 c-foot 之间 */
 const homeBody = chrome(P.panelmain, '', P.stageopen, [P.homeA, P.homeB].join('\n'))
-  .replace('<a class="tb-home" href="cecoder-home.html" aria-label="回到首页">',
-           '<a class="tb-home" href="cecoder-home.html" aria-label="回到首页" aria-current="page">')
+  .replace('<a class="tb-home" href="index.html" aria-label="回到首页">',
+           '<a class="tb-home" href="index.html" aria-label="回到首页" aria-current="page">')
   .replace('      <div class="c-foot">',
            '      <!-- 第 79 轮：卡外圈的彩色流光（装饰层，纯 CSS 动画，不吃事件） -->\n'
            + '      <span class="c-beam" aria-hidden="true"><span class="c-wave"></span><span class="c-wave c-wave--sharp"></span></span>\n\n'
@@ -149,7 +149,7 @@ const codegen = wrap({
 });
 
 for (const [name, html] of [
-  ['cecoder-home.html', home],
+  ['index.html', home],
   ['cecoder-session.html', session],
   ['cecoder-task.html', task],
   ['cecoder-ui.html', ui],

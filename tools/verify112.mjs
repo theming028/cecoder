@@ -14,7 +14,7 @@ const h = await b.newPage();
 const errs = [];
 h.on('pageerror', e => errs.push('home: ' + e.message));
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(700);
 const A = await h.evaluate(() => {
   const cs = getComputedStyle(document.querySelector('.c-card'));

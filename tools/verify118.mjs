@@ -37,7 +37,7 @@ const geo = async (height) => {
 };
 
 await installGlSampler(h);
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(900);
 const A900 = await geo(900);
 const A700 = await geo(700);

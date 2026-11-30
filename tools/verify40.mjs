@@ -39,7 +39,7 @@ const read = (p, sel) => p.evaluate(sel => [...document.querySelectorAll(sel)].m
 }), sel);
 
 /* ============ A 任务页签静止态：折叠=文件夹，展开=向下箭头 ============ */
-let p = await mk('cecoder-home.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+let p = await mk('index.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
 let rows = await read(p, '#wdViewTask .wd-grp-head');
 ok('A1 每个分组头都同时有文件夹与箭头两层', rows.every(r => r.dual));
 ok('A2 折叠行：文件夹可见、箭头透明', rows.filter(r => !r.open).every(r => r.fOp === 1 && r.cOp === 0), JSON.stringify(rows.map(r => [r.open, r.fOp, r.cOp])));

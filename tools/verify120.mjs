@@ -23,7 +23,7 @@ h.on('pageerror', e => errs.push(e.message));
 h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(1400);
 
 /* ---------- A 标题配色 ---------- */
@@ -131,7 +131,7 @@ ok('C3 点第一条卡落到 cecoder-ui.html?id=0', /cecoder-ui\.html\?id=0$/.te
 ok('C4 落到的确实是「UI设计」页', U.page === 'ui' && /UI设计/.test(U.title), JSON.stringify([U.page, U.title]));
 
 /* 第二条卡仍走任务详情 */
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(900);
 await h.click('[data-wd-tab="任务"]');
 await wait(400);

@@ -26,7 +26,7 @@ const g = await p.evaluate(() => {
   const cs = e => getComputedStyle(e);
   const rel = e => { const r = e.getBoundingClientRect(), pr = q('.panel-main').getBoundingClientRect(); return [Math.round(r.x - pr.x), Math.round(r.y - pr.y)]; };
   const bar = q('.ud-bar'), tabs = q('.ud-tabs');
-  const sel = qa('.ud-sel'), zoom = q('.ud-zoom'), title = q('.ud-title');
+  const sel = qa('.ud-sel'), zoom = q('.ud-zoom');
   const tools = qa('.ud-tool'), link = q('.ud-link');
   const tab = qa('.ud-tabs .tk-tab');
   return {
@@ -43,7 +43,6 @@ const g = await p.evaluate(() => {
     zval: [box(q('.ud-zval')), q('.ud-zval').textContent.trim(), cs(q('.ud-zval')).fontSize],
     minus: q('#udZoomOut').querySelector('path').getAttribute('fill'),
     plus: q('#udZoomIn').querySelector('path').getAttribute('fill'),
-    titleBox: box(title), titleRel: rel(title), titleF: cs(title).fontSize + '/' + cs(title).fontWeight + '/' + cs(title).lineHeight, titleC: cs(title).color,
     rightRel: rel(q('.ud-right')), rightW: Math.round(q('.ud-right').getBoundingClientRect().width),
     tools: tools.map(box), toolsGap: Math.round(tools[1].getBoundingClientRect().x - tools[0].getBoundingClientRect().right),
     vsep: [box(q('.ud-vsep')), cs(q('.ud-vsep')).backgroundColor],
@@ -70,7 +69,7 @@ ok('B3 版本下拉 129×28：白底 + 1px #E5E5E5、内距 8、13/22', g.sels[0
 ok('B4「版本：」#6B6B6B +「当前设计」#1F1F1F', g.selsk === 'rgb(107, 107, 107)' && g.selv === 'rgb(31, 31, 31)', g.selsk + ' / ' + g.selv);
 ok('B5 分辨率下拉 134×28（14 图标 + 4 + 文字 + 8 + 14 箭头）', g.sels[1][0][2] === 134 && g.sels[1][0][3] === 28, JSON.stringify(g.sels[1][0]));
 ok('B6 缩放组 107×28：20 减 / 43 数值 / 20 加，图标 14', g.zoom[0][2] === 107 && g.zoom[0][3] === 28 && g.zval[0][2] === 43, JSON.stringify(g.zoom[0]) + ' ' + JSON.stringify(g.zval));
-ok('B7 画板名「智能客服管理系统 · 默认」高 20、13/500/20、水平居中于工具条', g.titleBox[2] > 52 && g.titleBox[3] === 20 && g.titleF === '13px/500/20px' && Math.abs((g.titleBox[0] + g.titleBox[2] / 2) - (g.bar[0] + g.bar[2] / 2)) <= 1, JSON.stringify(g.titleBox) + ' ' + g.titleF);
+ok('B7 工具条不再显示画板名（.ud-title 已按用户要求移除）', await p.evaluate(() => document.querySelector('.ud-title') === null), 'DOM');
 ok('B8 右侧 5 个 28×28 工具键、间距 4', g.tools.length === 5 && g.tools.every(t => t[2] === 28 && t[3] === 28) && g.toolsGap === 4, JSON.stringify(g.tools) + ' gap=' + g.toolsGap);
 ok('B9 竖线 1×16 #E5E5E5 +「批注 (2)」63×28、内距 8、13/22', g.vsep[0][2] === 1 && g.vsep[0][3] === 16 && g.vsep[1] === 'rgb(229, 229, 229)' && g.link[0][2] === 63 && g.link[0][3] === 28 && g.link[1] === '批注 (2)' && g.link[2] === '8px' && g.link[3] === '13px/22px', JSON.stringify(g.vsep) + ' ' + JSON.stringify(g.link));
 ok('B10 右侧组靠右（右内距 20）', Math.abs((g.bar[2] - 20) - (g.rightRel[0] + g.rightW)) <= 1, g.rightRel[0] + '+' + g.rightW + ' vs ' + (g.bar[2] - 20));
@@ -112,13 +111,11 @@ for (const w of sizes) {
     const bar = document.querySelector('.ud-bar');
     const right = document.querySelector('.ud-right').getBoundingClientRect();
     const left = document.querySelector('.ud-left').getBoundingClientRect();
-    const titleVis = getComputedStyle(document.querySelector('.ud-title')).display !== 'none';
     return {
       over: document.documentElement.scrollWidth - innerWidth,
       pm: Math.round(pr.width),
       barOver: Math.round(bar.scrollWidth - bar.clientWidth),
       noOverlap: Math.round(right.x - left.right) >= 0,
-      titleVis,
       linkVis: getComputedStyle(document.querySelector('.ud-link')).display !== 'none',
       toolsVis: [...document.querySelectorAll('.ud-tools > *')].filter(e => getComputedStyle(e).display !== 'none').length,
     };
@@ -126,7 +123,7 @@ for (const w of sizes) {
   await q.close();
 }
 ok('D1 1152~1920 四档：无横向溢出、左右两组不重叠、工具条自身不溢出', resp.every(r => r.over <= 0 && r.barOver <= 0 && r.noOverlap), JSON.stringify(resp));
-ok('D2 窄档分级让位：1133 显标题与批注 / 654 收标题留批注 / 更窄收批注与次要键', resp[3].titleVis && resp[3].linkVis && !resp[2].titleVis && resp[2].linkVis && resp[2].toolsVis === 5 && resp[0].linkVis === false && resp[0].toolsVis === 3, JSON.stringify(resp.map(r => [r.pm, r.titleVis, r.linkVis, r.toolsVis])));
+ok('D2 窄档分级让位：1133 留批注 / 654 仍留批注 / 更窄收批注与次要键', resp[3].linkVis && resp[2].linkVis && resp[2].toolsVis === 5 && resp[0].linkVis === false && resp[0].toolsVis === 3, JSON.stringify(resp.map(r => [r.pm, r.linkVis, r.toolsVis])));
 
 ok('E1 无 console / pageerror', p.__e.length === 0, JSON.stringify(p.__e));
 

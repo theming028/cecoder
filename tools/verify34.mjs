@@ -25,7 +25,7 @@ async function mk(url, w = 1440, h = 900, seed = OPEN) {
 
 /* ========== A 图标与「排序」同尺寸 ========== */
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BB%BB%E5%8A%A1');
+  const p = await mk('index.html?tab=%E4%BB%BB%E5%8A%A1');
   const d = await p.evaluate(() => {
     const g = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
     const sort = document.querySelector('#wdSortBtn .ico');
