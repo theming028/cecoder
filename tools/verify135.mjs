@@ -60,9 +60,10 @@ ok('A4 第二步的「退出引导，返回一页式」同款线框按钮',
 /* ---------- B 从第二步点退出 → 一页式 ---------- */
 await h.click('#uaExit');
 await wait(350);
-/* 鼠标挪开：退出键与新按钮位置重叠，不移开会量到 hover 底色 */
+/* 鼠标挪开：退出键与新按钮位置重叠，不移开会量到 hover 底色（挪两次 + 多等一会儿，机器负载高时单击 move 偶发不生效） */
 await h.mouse.move(4, 4);
-await wait(220);
+await h.mouse.move(6, 6);
+await wait(380);
 const B = await h.evaluate(() => {
   const q = s => document.querySelector(s);
   const box = e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(r.x), Math.round(r.y)]; };

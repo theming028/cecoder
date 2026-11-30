@@ -76,7 +76,7 @@ const D1 = await state();
 ok('B4 直接刷新任务页：解析阶段就已带 is-focus（不是脚本跑完才补）', D0 === true && D1.focus === true, JSON.stringify([D0, D1.focus]));
 
 /* ---------- C 记忆只对 task / ui 生效 ---------- */
-await p.goto(url('cecoder-home.html'), { waitUntil: 'load' });
+await p.goto(url('index.html'), { waitUntil: 'load' });
 await wait(400);
 const E1 = await state();
 ok('C1 记忆=1 时进首页：不套专注态（首页没有这个模式）', E1.focus === false && E1.store === '1', JSON.stringify(E1));

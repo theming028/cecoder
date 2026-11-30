@@ -35,7 +35,19 @@ const R0 = await p.evaluate(() => ({
 }));
 ok('E0 初始：下拉收起、aria-expanded=false', R0.hidden === true && R0.expanded === 'false', JSON.stringify(R0));
 
-await p.click('#udRes'); await wait(260);
+await p.click('#udRes');
+/* 开合带动画：等 transform 落到单位矩阵再量，否则会量到半路位置（机器负载高时 topGap 差几像素） */
+await p.evaluate(() => new Promise(res => {
+  const pop = document.getElementById('udResPop');
+  const t0 = performance.now();
+  const tick = () => {
+    const t = getComputedStyle(pop).transform;
+    if (t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)' || performance.now() - t0 > 1200) return res();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}));
+await wait(80);
 const R1 = await p.evaluate(() => {
   const pop = document.getElementById('udResPop'), btn = document.getElementById('udRes');
   const cs = getComputedStyle(pop), r = pop.getBoundingClientRect(), br = btn.getBoundingClientRect();
