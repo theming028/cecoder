@@ -4499,10 +4499,10 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 
 .ug-res-row { display: flex; align-items: center; height: 22px; }
 .ug-res-row + .ug-res-row { margin-top: 8px; }
-/* 第 132 轮：稿里复选框与「分辨率：」之间有一根 1×16 的竖线（PATH 直线 114/116，@color-border-2）：
-   复选框右边 8px → 线 → 15px → 文字，合计仍是 24，标签位置不变 */
-.ug-vsep { flex: 0 0 auto; width: 1px; height: 16px; margin-left: 8px; background: #E5E5E5; }
-.ug-res-l { margin-left: 15px; font-size: 14px; line-height: 22px; color: #6B6B6B; white-space: nowrap; }
+/* 第 132 轮：稿里复选框与「分辨率：」之间有一根 1×16 的竖线（PATH 直线 114/116，@color-border-2）
+   第 136 轮：竖线左右间距等距 12px —— 复选框 →12 线 12← 「分辨率：」 */
+.ug-vsep { flex: 0 0 auto; width: 1px; height: 16px; margin-left: 12px; background: #E5E5E5; }
+.ug-res-l { margin-left: 12px; font-size: 14px; line-height: 22px; color: #6B6B6B; white-space: nowrap; }
 .ug-res-opts { display: flex; align-items: center; margin-left: 8px; }
 /* 第 132 轮：单选改用组件 .cg-radio（同「代码生成方式」那一处），这里只补本区块的间距与置灰配色。
    置灰只落在「分辨率：」和单选上 —— 复选框的「网页端 / 手机端」按稿仍是正文色 #1F1F1F。 */
@@ -4598,7 +4598,7 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 .ua-file-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ua-file-link {
   display: inline-flex; align-items: center; gap: 4px; min-width: 0;
-  font-size: 14px; line-height: 22px; color: #1F1F1F;
+  font-size: 14px; line-height: 22px; font-weight: 500; color: #1F1F1F;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .ua-file-link .ico { color: #1F1F1F; }
@@ -5617,24 +5617,22 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
   animation: udResIn 140ms var(--cds-motion-ease);
 }
 @keyframes udResIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* 第 136 轮：内容换稿 4205:22937（256×258）——「网页端」3 条 +「手机端」2 条，
+   行内只有一条 Link（图标 14 + 8 → 尺寸文字），手机端行尾再跟 12px 的「适配 …」说明 */
 .ud-res-h { height: 20px; margin: 0 8px 8px; font-size: 12px; line-height: 20px; font-weight: 500; color: #1F1F1F; }
 .ud-res-grp { margin-top: 16px; }
 .ud-res-g { display: block; height: 20px; margin: 0 8px 8px; font-size: 12px; line-height: 20px; color: #6B6B6B; }
 .ud-res-row {
-  display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px;
-  border-radius: 4px; cursor: pointer; color: #6B6B6B;
+  display: flex; align-items: center; height: 32px; padding: 0 12px;
+  border-radius: 4px; cursor: pointer; color: #1F1F1F;
 }
 .ud-res-row + .ud-res-row { margin-top: 2px; }
 .ud-res-row:hover { background: #F2F2F2; }
-.ud-res-ico { flex: 0 0 auto; width: 14px; height: 14px; }
-.ud-res-k {
-  flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 22px; color: #1F1F1F;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.ud-res-v { flex: 0 0 auto; font-size: 12px; line-height: 20px; color: #868686; }
+.ud-res-lk { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ud-res-ico { flex: 0 0 auto; display: block; width: 14px; height: 14px; color: inherit; }
+.ud-res-k { font-size: 14px; line-height: 22px; color: inherit; white-space: nowrap; }
+.ud-res-sub { flex: 0 0 auto; margin-left: 12px; font-size: 12px; line-height: 20px; color: #868686; white-space: nowrap; }
 .ud-res-row.is-on { background: #F5F8FF; box-shadow: inset 0 0 0 1px #DAE4FE; color: var(--cds-color-primary); }
-.ud-res-row.is-on .ud-res-k { color: var(--cds-color-primary); }
-.ud-res-row.is-on .ud-res-v { color: #6B6B6B; }
 
 /* ============================================================
    第 107 轮：页签三视图（画板 / 页面关系 / 页面预览）
@@ -5900,9 +5898,9 @@ body[data-page="home"] .scene[data-state="idle"]:focus-within {
 /* ⑤ 类型图标：颜色全在 SVG 里，链接那一枚是 48 网格，外层只管 14×14 */
 .ua-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ua-file-link .ico svg { display: block; }
-/* 稿里文件名是 Link 组件的静态态（decoration=none）—— 不画下划线，hover 才提示可点 */
-.ua-file-link { text-decoration: none; }
-.ua-file-link:hover { text-decoration: underline; }
+/* 稿里文件名是 Link 组件的静态态（decoration=none）—— 任何状态都不画下划线（第 136 轮：hover 只变色） */
+.ua-file-link,
+.ua-file-link:hover { text-decoration: none; }
 
 /* ============================================================
    第 135 轮

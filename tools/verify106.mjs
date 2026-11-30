@@ -71,7 +71,7 @@ const pick = async (i) => {
   await rows[i].click(); await wait(480);
   return geo();
 };
-const B1 = await pick(3);     /* MacBook Air 1280x832 */
+const B1 = await pick(2);     /* 1920 x 1080 */
 const B1s = await p.evaluate(() => ({
   label: document.querySelector('#udRes .ud-sel-v').textContent,
   onK: document.querySelector('#udResPop .ud-res-row.is-on .ud-res-k').textContent,
@@ -79,14 +79,14 @@ const B1s = await p.evaluate(() => ({
   hidden: document.getElementById('udResPop').hidden,
   exp: document.getElementById('udRes').getAttribute('aria-expanded')
 }));
-ok('B1 点「MacBook Air」：触发器回填 1280x832、下拉自动收起', B1s.label === '1280x832' && B1s.hidden && B1s.exp === 'false', JSON.stringify(B1s));
-ok('B2 选中行同步到那条预设（is-on）', B1s.onK === 'MacBook Air', B1s.onK);
-ok('B3 画板宽高 = 1280×832（尺寸联动）', B1.w === '1280px' && B1.h === '832px', JSON.stringify([B1.w, B1.h]));
+ok('B1 点「1920 x 1080」：触发器回填 1920x1080、下拉自动收起', B1s.label === '1920x1080' && B1s.hidden && B1s.exp === 'false', JSON.stringify(B1s));
+ok('B2 选中行同步到那条预设（is-on）', B1s.onK === '1920 x 1080', B1s.onK);
+ok('B3 画板宽高 = 1920×1080（尺寸联动）', B1.w === '1920px' && B1.h === '1080px', JSON.stringify([B1.w, B1.h]));
 ok('B4 缩放回到自适应：视觉宽 = 1280 × s（±1）',
-  Math.abs(B1.board[2] - 1280 * parseFloat(B1.s)) <= 1 && Math.abs(B1.board[3] - 832 * parseFloat(B1.s)) <= 1,
+  Math.abs(B1.board[2] - 1920 * parseFloat(B1.s)) <= 1 && Math.abs(B1.board[3] - 1080 * parseFloat(B1.s)) <= 1,
   JSON.stringify([B1.board, B1.s, B1.zoom]));
 
-const B5 = await pick(12);    /* iPhone 8 Plus 414x736（最小） */
+const B5 = await pick(4);     /* 412 x 915（手机端最小） */
 const B5s = await p.evaluate(() => ({
   label: document.querySelector('#udRes .ud-sel-v').textContent,
   list: getComputedStyle(document.querySelector('.kb-list')).display,
@@ -94,20 +94,20 @@ const B5s = await p.evaluate(() => ({
   rail: Math.round(document.querySelector('.kb-rail').getBoundingClientRect().width / parseFloat(document.getElementById('udBoardWrap').style.getPropertyValue('--ud-s'))),
   docW: Math.round(document.querySelector('.ud-board-doc').getBoundingClientRect().width / parseFloat(document.getElementById('udBoardWrap').style.getPropertyValue('--ud-s')))
 }));
-ok('B6 点「iPhone 8 Plus」：画板 414×736', B5.w === '414px' && B5.h === '736px' && B5s.label === '414x736', JSON.stringify([B5.w, B5.h, B5s.label]));
+ok('B6 点「412 x 915」：画板 412×915', B5.w === '412px' && B5.h === '915px' && B5s.label === '412x915', JSON.stringify([B5.w, B5.h, B5s.label]));
 ok('B7 窄画板重排：is-w-xs 生效（客户栏 / 会话列表收起，导航 48）',
   /is-w-xs/.test(B5.cls) && /is-w-sm/.test(B5.cls) && B5s.list === 'none' && B5s.side === 'none' && B5s.rail === 48,
   JSON.stringify([B5.cls, B5s.list, B5s.side, B5s.rail]));
-ok('B8 生成的页面跟着画板宽度铺满（414）', B5s.docW === 414, B5s.docW);
+ok('B8 生成的页面跟着画板宽度铺满（412）', B5s.docW === 412, B5s.docW);
 
-const B9 = await pick(0);     /* 自定义 1440x900 */
+const B9 = await pick(1);     /* 1440 x 900 */
 const B9s = await p.evaluate(() => ({
   label: document.querySelector('#udRes .ud-sel-v').textContent,
   list: getComputedStyle(document.querySelector('.kb-list')).display,
   side: getComputedStyle(document.querySelector('.kb-side')).display
 }));
-ok('B9 选回「自定义分辨率」：画板回 1440×900、四栏复原',
-  B9.w === '1440px' && B9.h === '900px' && B9s.label === '自定义分辨率' && !/is-w-sm|is-w-xs/.test(B9.cls) && B9s.list !== 'none' && B9s.side !== 'none',
+ok('B9 选回「1440 x 900」：画板回 1440×900、四栏复原',
+  B9.w === '1440px' && B9.h === '900px' && B9s.label === '1440x900' && !/is-w-sm|is-w-xs/.test(B9.cls) && B9s.list !== 'none' && B9s.side !== 'none',
   JSON.stringify([B9.w, B9.h, B9s, B9.cls]));
 
 /* ============================================================

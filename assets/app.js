@@ -594,7 +594,12 @@
     var list = taskCards(); if (!list.length) return;
     var i = clampId(id, list.length);
     markSel(list, list[i]);
-    if (PAGE === 'task') { applyTask(i); replaceUrl('cecoder-task', { tab: '任务', id: i }); }
+    if (PAGE === 'task') {
+      applyTask(i);
+      replaceUrl('cecoder-task', { tab: '任务', id: i });
+      /* 第 136 轮：专注态下从左栏浮层换卡，换完把浮层收回，专注态本身不动 */
+      if (document.body.classList.contains('is-focus')) closePeek();
+    }
     else { location.href = pageUrl('cecoder-task', { tab: '任务', id: i }); }
   }
   function selectFirstSession() {
@@ -3125,20 +3130,38 @@
        出：把进来前的左右栏开合状态还原（Esc 也能出） ---------- */
     var focusBtn = document.getElementById('tkFocus');
     var focusWas = null;
+    /* 第 136 轮：专注态要跨页保留 —— 专注态下从左栏切任务卡会整页跳转，跳过去还得在专注态里。
+       状态存 localStorage（focus / focus.ws / focus.rs）；页面骨架里已在首帧补上 is-focus，
+       这里只负责对齐按钮文案，以及退出专注时按记忆还原左右栏。 */
+    var focusLS = {
+      get: function (k) { try { return localStorage.getItem('cecoder.' + k) === '1'; } catch (e) { return false; } },
+      set: function (k, v) { try { localStorage.setItem('cecoder.' + k, v ? '1' : '0'); } catch (e) {} }
+    };
+    function syncFocusUI(on) {
+      if (!focusBtn) return;
+      focusBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      focusBtn.setAttribute('aria-label', on ? '退出专注模式' : '专注模式');
+      focusBtn.setAttribute('data-tip', on ? '退出专注模式' : '专注模式');
+      var ft = focusBtn.querySelector('.tk-focus-txt');
+      if (ft) ft.textContent = on ? '退出专注模式' : '专注模式';
+    }
 
     function setFocus(on) {
       if (!focusBtn) return;
       var b = document.body;
-      if (on === b.classList.contains('is-focus')) return;
+      if (on === b.classList.contains('is-focus')) { syncFocusUI(on); return; }
       var rsBtn = document.getElementById('rsToggle');
       if (on) {
         focusWas = {
           ws: !!(drawer && drawer.classList.contains('is-open')),
           rs: !!(rsDrawer && rsDrawer.classList.contains('is-open')),
         };
+        focusLS.set('focus.ws', focusWas.ws);
+        focusLS.set('focus.rs', focusWas.rs);
         if (focusWas.ws) closeDrawer(false);
         if (focusWas.rs && rsBtn) rsBtn.click();
         b.classList.add('is-focus');
+        focusLS.set('focus', true);
       } else {
         b.classList.remove('is-focus');
         /* 第 129 轮：专注态的浮层就地收掉，避免残留 is-peek 把左栏卡成 320 宽 */
@@ -3148,16 +3171,17 @@
         if (focusWas && focusWas.ws) openDrawer();
         if (focusWas && focusWas.rs && rsBtn) rsBtn.click();
         focusWas = null;
+        focusLS.set('focus', false);
       }
-      focusBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      focusBtn.setAttribute('aria-label', on ? '退出专注模式' : '专注模式');
-      focusBtn.setAttribute('data-tip', on ? '退出专注模式' : '专注模式');
-      /* 第 47 轮：文字跟着状态走 —— 专注模式 ⇄ 退出专注模式 */
-      var ft = focusBtn.querySelector('.tk-focus-txt');
-      if (ft) ft.textContent = on ? '退出专注模式' : '专注模式';
+      syncFocusUI(on);
       if (!on) requestAnimationFrame(layoutSteps);
     }
     if (focusBtn) {
+      /* 第 136 轮：带着专注态从别的页面跳进来 —— 文案对齐，并记下退出时要还原的左栏开合 */
+      if (document.body.classList.contains('is-focus')) {
+        focusWas = { ws: focusLS.get('focus.ws'), rs: focusLS.get('focus.rs') };
+        syncFocusUI(true);
+      }
       focusBtn.addEventListener('click', function () {
         setFocus(!document.body.classList.contains('is-focus'));
       });
@@ -4952,10 +4976,10 @@
         var vw = parseInt(dim[0], 10) || 1440;
         var vh = parseInt(dim[1], 10) || 900;
         var kv = rowEl.querySelector('.ud-res-k');
-        var isCustom = rowEl.parentNode === udResPop;   /* 分组行都在 .ud-res-grp 里 */
         var labelEl = udRes.querySelector('.ud-sel-v');
-        if (labelEl) labelEl.textContent = isCustom ? '自定义分辨率' : vw + 'x' + vh;
-        udRes.setAttribute('title', (kv ? kv.textContent : '') + ' · ' + vw + '×' + vh);
+        /* 第 136 轮：新稿（4205:22937）里没有「自定义」这一行，触发器标签直接回填所选尺寸 */
+        if (labelEl) labelEl.textContent = vw + 'x' + vh;
+        udRes.setAttribute('title', kv ? kv.textContent : vw + '×' + vh);
         udSetRes(vw, vh);
         udResSet(false);
       });

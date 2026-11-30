@@ -51,23 +51,23 @@ const R1 = await p.evaluate(() => {
     n: rows.length, rowH: Math.round(rows[0].getBoundingClientRect().height),
     groups: [...pop.querySelectorAll('.ud-res-g')].map(e => e.textContent),
     title: pop.querySelector('.ud-res-h').textContent,
-    onText: on.querySelector('.ud-res-k').textContent, onVal: on.querySelector('.ud-res-v').textContent,
+    onText: on.querySelector('.ud-res-k').textContent,
     onBg: onCS.backgroundColor, onShadow: onCS.boxShadow,
     onColor: getComputedStyle(on.querySelector('.ud-res-k')).color,
     onRadius: onCS.borderRadius
   };
 });
-ok('E1 点开：菜单 256×614（稿 4168:56988）', R1.hidden === false && R1.w === 256 && R1.h === 614, JSON.stringify([R1.w, R1.h]));
+ok('E1 点开：菜单 256×258（稿 4205:22937）', R1.hidden === false && R1.w === 256 && R1.h === 258, JSON.stringify([R1.w, R1.h]));
 ok('E2 右对齐触发器、距触发器 6px', R1.rightGap <= 1 && R1.topGap === 6, JSON.stringify([R1.rightGap, R1.topGap]));
 ok('E3 白 90% + blur15 + r8 + 0/8/32 投影', /rgba\(255, 255, 255, 0\.9\)/.test(R1.bg) && /blur\(15px\)/.test(R1.blur) && R1.radius === '8px' && /rgba\(0, 0, 0, 0\.12\) 0px 8px 32px/.test(R1.shadow), JSON.stringify([R1.bg, R1.blur, R1.radius]));
 ok('E4 内距 12/8/8', R1.pad === '12px 8px 8px', R1.pad);
-ok('E5 13 条预设（1 自定义 + 桌面 2 + 笔记本 5 + 手机 5）、行高 32、三个分组、标题「自定义」', R1.n === 13 && R1.rowH === 32 && R1.groups.join(',') === '桌面,笔记本,手机' && R1.title === '自定义', JSON.stringify([R1.n, R1.rowH, R1.groups, R1.title]));
-ok('E6 默认选中「自定义分辨率 1440x900」：#F5F8FF + inset 1px #DAE4FE + 主色字 + r4', R1.onText === '自定义分辨率' && R1.onVal === '1440x900'
+ok('E5 5 条预设（网页端 3 + 手机端 2）、行高 32、一个分组「手机端」、标题「网页端」', R1.n === 5 && R1.rowH === 32 && R1.groups.join(',') === '手机端' && R1.title === '网页端', JSON.stringify([R1.n, R1.rowH, R1.groups, R1.title]));
+ok('E6 默认选中「1440 x 900」：#F5F8FF + inset 1px #DAE4FE + 主色字 + r4', R1.onText === '1440 x 900'
   && /rgb\(245, 248, 255\)/.test(R1.onBg) && /rgb\(218, 228, 254\) 0px 0px 0px 1px inset/.test(R1.onShadow)
-  && /rgb\(55, 112, 247\)/.test(R1.onColor) && R1.onRadius === '4px', JSON.stringify([R1.onText, R1.onVal, R1.onBg, R1.onColor]));
+  && /rgb\(55, 112, 247\)/.test(R1.onColor) && R1.onRadius === '4px', JSON.stringify([R1.onText, R1.onBg, R1.onColor]));
 
 /* 换选一条 */
-const rowIdx = await p.evaluate(() => [...document.querySelectorAll('#udResPop .ud-res-row')].findIndex(e => e.querySelector('.ud-res-k').textContent === 'MacBook Air'));
+const rowIdx = await p.evaluate(() => [...document.querySelectorAll('#udResPop .ud-res-row')].findIndex(e => e.querySelector('.ud-res-k').textContent === '1920 x 1080'));
 const rb = await p.evaluate(i => { const r = document.querySelectorAll('#udResPop .ud-res-row')[i].getBoundingClientRect(); return { x: r.x + 60, y: r.y + r.height / 2 }; }, rowIdx);
 await p.mouse.click(rb.x, rb.y); await wait(220);
 const R2 = await p.evaluate(() => {
@@ -77,7 +77,7 @@ const R2 = await p.evaluate(() => {
     color: on[0] ? getComputedStyle(on[0].querySelector('.ud-res-k')).color : '',
     expanded: document.getElementById('udRes').getAttribute('aria-expanded') };
 });
-ok('E7 点某行 → 选中转移、菜单收起', R2.hidden === true && R2.n === 1 && R2.name === 'MacBook Air' && /rgb\(55, 112, 247\)/.test(R2.color) && R2.expanded === 'false', JSON.stringify(R2));
+ok('E7 点某行 → 选中转移、菜单收起', R2.hidden === true && R2.n === 1 && R2.name === '1920 x 1080' && /rgb\(55, 112, 247\)/.test(R2.color) && R2.expanded === 'false', JSON.stringify(R2));
 
 /* Esc 关闭 / 点外部关闭 */
 await p.click('#udRes'); await wait(200);

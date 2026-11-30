@@ -54,6 +54,9 @@ function wrap({ title, page, body, scripts = '' }) {
 <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body data-page="${page}">
+<script>/* 第 136 轮：专注态跨页保留 —— 左栏切任务卡是整页跳转，首帧就把类补上，避免闪一下再收 */
+(function(){try{if(/^(task|ui)$/.test(document.body.getAttribute('data-page'))&&localStorage.getItem('cecoder.focus')==='1')document.body.classList.add('is-focus');}catch(e){}})();
+</script>
 ${body}
 <script src="assets/app.js"></script>
 ${scripts}
