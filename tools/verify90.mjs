@@ -20,11 +20,15 @@ await p.goto('file:///' + BASE + '/cecoder-ui.html', { waitUntil: 'load' });
 await wait(300);
 const menu = await p.$('.menu-btn');
 if (menu) { await menu.click(); await wait(450); }
+/* 第 133 轮：下一步先进第二步「确认输入资产」，再点「开始生成 UI 页面」才到生成页 */
 const urlBefore = p.url();
 await p.click('#ugNext');
+await wait(400);
+const step2 = await p.evaluate(() => !document.getElementById('ugStep2').hidden);
+await p.click('#uaStart');
 await wait(700);
-const nav = { from: urlBefore.split('/').pop(), to: p.url().split('/').pop() };
-ok('A1 点「下一步，输入设计资产」跳转到独立页 cecoder-uigen.html', /cecoder-uigen\.html/.test(nav.to), JSON.stringify(nav));
+const nav = { from: urlBefore.split('/').pop(), to: p.url().split('/').pop(), step2 };
+ok('A1 下一步 → 第二步 →「开始生成 UI 页面」跳转 cecoder-uigen.html（第 133 轮）', step2 && /cecoder-uigen\.html/.test(nav.to), JSON.stringify(nav));
 
 /* ---------- B 生成中页面骨架 ---------- */
 const g = await p.evaluate(() => {

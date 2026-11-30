@@ -3881,9 +3881,86 @@
 
   var CHECK = '<span class="ico ico12" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2 4.8 8.8 9.8 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
-  /* 第 90 轮：底栏「下一步，输入设计资产」→ 独立的「UI 生成中」页（cecoder-uigen.html） */
+  /* ============ 第 133 轮：第二步「确认输入资产」 ============
+     第 90 轮时「下一步」直接跳生成页；现在中间插了一步 —— 同页切到 #ugStep2，
+     底栏换成 上一步 / 跳过准备 / 开始生成 UI 页面，后两个才跳 cecoder-uigen.html。
+     第二步自身有两态：空状态（只有「智能检索输入资产」）与有内容（检索结果 + 文件行）。 */
   var next = document.getElementById('ugNext');
-  if (next) next.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+  var ugStep1 = document.getElementById('ugStep1');
+  var ugStep2 = document.getElementById('ugStep2');
+  var ugFoot1 = document.getElementById('ugFoot1');
+  var ugFoot2 = document.getElementById('ugFoot2');
+
+  function uiShowStep2(on) {
+    if (!ugStep2) return;
+    ugStep1.hidden = on;
+    ugFoot1.hidden = on;
+    ugStep2.hidden = !on;
+    ugFoot2.hidden = !on;
+    (on ? ugStep2 : ugStep1).scrollTop = 0;
+  }
+  if (next) next.addEventListener('click', function () { uiShowStep2(true); });
+
+  var uaBack = document.getElementById('uaBack');
+  if (uaBack) uaBack.addEventListener('click', function () { uiShowStep2(false); });
+
+  var uaExit = document.getElementById('uaExit');
+  if (uaExit) uaExit.addEventListener('click', function () { tip('退出引导，返回一页式'); });
+
+  var uaSkip = document.getElementById('uaSkip');
+  if (uaSkip) uaSkip.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+  var uaStart = document.getElementById('uaStart');
+  if (uaStart) uaStart.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+
+  /* 空状态 → 有内容：真实产品里是走一遍智能检索，原型直接把检索结果与文件行挂出来 */
+  var uaEmpty = document.getElementById('uaEmpty');
+  var uaResult = document.getElementById('uaResult');
+  var uaFiles = document.getElementById('uaFiles');
+  var uaFilesEmpty = document.getElementById('uaFilesEmpty');
+  var uaReqFiles = document.getElementById('uaReqFiles');
+  var uaTa = document.getElementById('uaTa');
+  var uaManual = document.getElementById('uaManual');
+  var uaFilled = false;
+
+  function uaSetManual(open) {
+    if (!uaTa || !uaManual) return;
+    uaTa.hidden = !open;
+    uaManual.textContent = open ? '收起' : '手动补充';
+    uaManual.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function uaFill(withManual) {
+    if (uaFilled || !uaEmpty) return;
+    uaFilled = true;
+    uaEmpty.hidden = true;
+    uaResult.hidden = false;
+    uaFiles.hidden = false;
+    uaFilesEmpty.hidden = true;
+    uaReqFiles.hidden = false;
+    uaSetManual(!!withManual);      /* 稿里的有内容态是「手动补充」已展开的样子 */
+  }
+
+  var uaSearch = document.getElementById('uaSearch');
+  if (uaSearch) uaSearch.addEventListener('click', function () { uaFill(true); });
+
+  if (uaManual) uaManual.addEventListener('click', function () { uaSetManual(uaTa.hidden); });
+
+  /* 文件行的操作：移除删行（设计文件删空回到「暂无设计文件」），上传落到有内容态 */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-ua]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-ua');
+    if (act === 'upload') { uaFill(false); return; }
+    if (act !== 'remove') return;
+    var row = btn.closest('.ua-file');
+    if (!row) return;
+    var list = row.parentNode;
+    row.remove();
+    if (list && !list.children.length) {
+      list.hidden = true;
+      if (list.id === 'uaFiles' && uaFilesEmpty) uaFilesEmpty.hidden = false;
+    }
+  });
 
   /* 生成中页：底栏「停止生成」回上一页；停留 10s 后自动进入独立的生成完成页
      bfcache / 前进后退恢复时定时器状态会被带回，导致进来就是空的（看着像“偶发消失”），

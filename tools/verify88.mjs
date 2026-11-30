@@ -124,12 +124,18 @@ await p.evaluate(() => document.querySelectorAll('.cg-radio')[1].click());
 await wait(150);
 const e2 = await p.evaluate(() => ({ cb: [...document.querySelectorAll('.ug-cbx input')].map(i => i.checked), rd: [...document.querySelectorAll('.cg-radio input')].map(i => i.disabled) }));
 ok('E2 勾「手机端」后该行两个分辨率解禁', e2.cb[1] === true && e2.rd[3] === false && e2.rd[4] === false, JSON.stringify(e2));
-await p.click('#ugNext'); await wait(700);
-const e3 = p.url().split('/').pop();
-ok('E3 点「下一步，输入设计资产」跳转到独立页 cecoder-uigen.html（第 90 轮）', /cecoder-uigen\.html/.test(e3), e3);
-await p.goBack({ waitUntil: 'load' }); await wait(500);
+/* 第 133 轮：中间插了第二步「确认输入资产」，下一步先切到第二步、不再直接跳生成页 */
+await p.click('#ugNext'); await wait(400);
+const e3 = await p.evaluate(() => ({
+  step2: !document.getElementById('ugStep2').hidden,
+  foot2: !document.getElementById('ugFoot2').hidden,
+  step1: document.getElementById('ugStep1').hidden
+}));
+ok('E3 点「下一步，输入设计资产」切到第二步（同页，第 133 轮）', e3.step2 && e3.foot2 && e3.step1, JSON.stringify(e3));
+await p.click('#uaBack'); await wait(400);
 const e4 = await p.evaluate(() => [...document.querySelectorAll('.ug-scard')].map(c => c.classList.contains('is-on') + ':' + c.querySelector('[data-pick]').textContent.trim()));
-ok('E4 返回后仍是「Cecoder 已选」单选态，无重复选中', e4[0] === 'true:已选' && e4.filter(v => v.indexOf('true') === 0).length === 1, JSON.stringify(e4));
+/* 第 133 轮：不再整页跳转/返回，上一步是同页切换 —— 之前选的 Arco 应当保留，且仍然只有一个选中 */
+ok('E4 从第二步上一步回来后，仍只有一个选中（Arco）', e4[1] === 'true:已选' && e4.filter(v => v.indexOf('true') === 0).length === 1, JSON.stringify(e4));
 
 /* ---------- F 响应式 ---------- */
 const resp = [];

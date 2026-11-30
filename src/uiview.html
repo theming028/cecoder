@@ -93,7 +93,7 @@
          底栏 56：tp-foot（原样复用）主键「下一步，输入设计资产」
          ============================================================ -->
     <div class="ui-blank" id="uiBlank" aria-label="UI设计工序内容区">
-      <div class="ug-wrap">
+      <div class="ug-wrap" id="ugStep1">
         <div class="ug-col">
           <div class="ug-top">
             <h2 class="ug-title">让我们来一步步完成 UI 设计</h2>
@@ -210,7 +210,169 @@
         </div>
       </div>
 
-      <div class="tp-foot">
+      <div class="tp-foot" id="ugFoot1">
         <button class="tp-primary" type="button" id="ugNext">下一步，输入设计资产</button>
+      </div>
+
+      <!-- ============================================================
+           第 133 轮：第二步「确认输入资产」
+           空状态稿 4241:14309（1024×616）· 有内容稿 4241:14362（1024×996）
+           卡头 78（与第一步同款）→ 空状态块 630×70（按钮 162×32 + 说明 14/22）
+             / 有内容时换成「输入检索结果」分隔线 + 两段说明
+           → 通栏 1px #EEEEEE → 「现有设计文件」→ 24 间距 →「需求描述文档（必选/必填）」
+           区块 = 标题 14/500 + 12 间距 + #F7F7F7 容器（内距 16）：
+             文件行 952×52 / 66（白底 1px #EEEEEE、链接 14/22、已读取标签、预览/替换/移除 50×28）
+             上传行 32（蓝框按钮 / 或 / URL 输入 + 添加）+ 12/16 格式说明
+           底栏：上一步 / 跳过准备，直接执行工序 / 开始生成 UI 页面（32 高、居中、间距 12）
+           ============================================================ -->
+      <div class="ug-wrap" id="ugStep2" hidden>
+        <div class="ug-col">
+          <div class="ug-top">
+            <h2 class="ug-title">让我们来一步步完成 UI 设计</h2>
+            <button class="ug-exit" type="button" id="uaExit">退出引导，返回一页式</button>
+          </div>
+
+          <section class="ug-card ua-card">
+            <header class="ug-ch">
+              <div class="ug-chl">
+                <h3 class="ug-ct">第二步：确认输入资产</h3>
+                <p class="ug-cs">确认已有设计资产、检索到的输入文件与建议补充内容。可以补充后生成，也可以跳过补充直接生成。</p>
+              </div>
+            </header>
+
+            <div class="ua-cb">
+              <div class="ua-empty" id="uaEmpty">
+                <button class="ua-frbtn" type="button" id="uaSearch">
+                  <span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><circle cx="6.2" cy="6.2" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.4 9.4 12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                  智能检索输入资产
+                </button>
+                <p class="ua-empty-t">按照工序定义智能检查需要的输入资产，你也可以直接在下方导入现有设计系统或需求描述相关文件。</p>
+              </div>
+
+              <div class="ua-result" id="uaResult" hidden>
+                <div class="ua-rule"><i aria-hidden="true"></i><span>输入检索结果</span><i aria-hidden="true"></i></div>
+                <p class="ua-result-t">我已经检索了本任务、本工序的输入文件，找到了《用户认证需求规格说明书.md》。你可以在下方查看文件内容，并按需替换或补充。<br>我也检查了关联任务的产物，当前未关联可读取的任务产物。</p>
+              </div>
+
+              <div class="ua-ruleline" aria-hidden="true"></div>
+
+              <div class="ua-sec">
+                <div class="ua-sec-h"><span class="ua-sec-t">现有设计文件</span></div>
+                <div class="ua-box">
+                  <div class="ua-drop" id="uaFilesEmpty">暂无设计文件</div>
+                  <ul class="ua-files" id="uaFiles" hidden>
+                    <li class="ua-file">
+                      <div class="ua-file-main">
+                        <div class="ua-file-head">
+                          <a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 2.1h5l3.3 3.3v8.5H3.6z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 2.3v3.3h3.3" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 8.2h4.4M5.6 10.6h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>效能洞察-框架原型.html</a>
+                          <span class="ua-tag">已读取</span>
+                        </div>
+                      </div>
+                      <div class="ua-file-acts">
+                        <button class="ua-mini" type="button" data-ua="preview">预览</button>
+                        <button class="ua-mini" type="button" data-ua="replace">替换</button>
+                        <button class="ua-mini" type="button" data-ua="remove">移除</button>
+                      </div>
+                    </li>
+                    <li class="ua-file">
+                      <div class="ua-file-main">
+                        <div class="ua-file-head">
+                          <a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 2.1h5l3.3 3.3v8.5H3.6z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 2.3v3.3h3.3" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 8.2h4.4M5.6 10.6h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>山东城商联盟工作台.fig</a>
+                        </div>
+                        <p class="ua-file-note">此格式不能解读正文，请补充 TXT、Markdown、JSON 或 HTML 等可读文本。</p>
+                      </div>
+                      <div class="ua-file-acts">
+                        <button class="ua-mini" type="button" data-ua="preview">预览</button>
+                        <button class="ua-mini" type="button" data-ua="replace">替换</button>
+                        <button class="ua-mini" type="button" data-ua="remove">移除</button>
+                      </div>
+                    </li>
+                    <li class="ua-file">
+                      <div class="ua-file-main">
+                        <div class="ua-file-head">
+                          <a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 2.1h5l3.3 3.3v8.5H3.6z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 2.3v3.3h3.3" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 8.2h4.4M5.6 10.6h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>山东城商联盟工作台.mg</a>
+                          <span class="ua-tag">已读取</span>
+                        </div>
+                      </div>
+                      <div class="ua-file-acts">
+                        <button class="ua-mini" type="button" data-ua="preview">预览</button>
+                        <button class="ua-mini" type="button" data-ua="replace">替换</button>
+                        <button class="ua-mini" type="button" data-ua="remove">移除</button>
+                      </div>
+                    </li>
+                    <li class="ua-file">
+                      <div class="ua-file-main">
+                        <div class="ua-file-head">
+                          <a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 5.2h4.6a2.6 2.6 0 0 1 0 5.2H9.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M9.8 10.8H5.2a2.6 2.6 0 0 1 0-5.2h1.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>https://app.clickup.com/31587040/ai/brain</a>
+                        </div>
+                        <p class="ua-file-note is-warn"> 链接已记录，正文待采集</p>
+                      </div>
+                      <div class="ua-file-acts">
+                        <button class="ua-mini" type="button" data-ua="preview">预览</button>
+                        <button class="ua-mini" type="button" data-ua="replace">替换</button>
+                        <button class="ua-mini" type="button" data-ua="remove">移除</button>
+                      </div>
+                    </li>
+                  </ul>
+                  <div class="ua-up">
+                    <div class="ua-up-row">
+                      <button class="ua-frbtn" type="button" data-ua="upload">
+                        <span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 2.4v9.2M2.4 7h9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                        上传本地文件
+                      </button>
+                      <span class="ua-or">或</span>
+                      <div class="ua-url">
+                        <input type="text" placeholder="输入外部URL后再点击“添加”" aria-label="输入外部 URL">
+                        <button class="ua-add" type="button" data-ua="add">添加</button>
+                      </div>
+                    </div>
+                    <p class="ua-hint">支持上传的文件格式：.fig、.mg、.html</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ua-sec">
+                <div class="ua-sec-h"><span class="ua-sec-t">需求描述文档</span><span class="ua-req">必选/必填</span></div>
+                <div class="ua-box">
+                  <ul class="ua-files" id="uaReqFiles" hidden>
+                    <li class="ua-file">
+                      <div class="ua-file-main">
+                        <div class="ua-file-head">
+                          <a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.6 2.1h5l3.3 3.3v8.5H3.6z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 2.3v3.3h3.3" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 8.2h4.4M5.6 10.6h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>银行柜面账户开立PRD_V1.0.md</a>
+                          <span class="ua-tag">已读取</span>
+                        </div>
+                      </div>
+                      <div class="ua-file-acts">
+                        <button class="ua-mini" type="button" data-ua="preview">预览</button>
+                        <button class="ua-mini" type="button" data-ua="replace">替换</button>
+                        <button class="ua-mini" type="button" data-ua="remove">移除</button>
+                      </div>
+                    </li>
+                  </ul>
+                  <div class="ua-up">
+                    <div class="ua-up-row">
+                      <button class="ua-frbtn" type="button" data-ua="upload">
+                        <span class="ico ico14" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M7 2.4v9.2M2.4 7h9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                        上传需求相关文件
+                      </button>
+                      <span class="ua-or">或</span>
+                      <button class="ua-btn" type="button" id="uaManual" aria-expanded="false" aria-controls="uaTa">手动补充</button>
+                    </div>
+                    <p class="ua-hint">支持上传的文件格式：.docx、.md、.html</p>
+                  </div>
+                  <div class="ua-ta" id="uaTa" hidden>
+                    <textarea rows="5" aria-label="手动补充需求描述">这里面是手动补充的需求相关文件的内容。</textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="tp-foot ua-foot" id="ugFoot2" hidden>
+        <button class="ua-btn" type="button" id="uaBack">上一步</button>
+        <button class="ua-btn" type="button" id="uaSkip">跳过准备，直接执行工序</button>
+        <button class="ua-btn is-primary" type="button" id="uaStart">开始生成 UI 页面</button>
       </div>
     </div>

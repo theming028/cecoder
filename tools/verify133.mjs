@@ -1,0 +1,175 @@
+/* 第 133 轮验收：UI 设计 · 第二步「确认输入资产」
+   稿：空状态 4241:14309（1024×616）/ 有内容 4241:14362（1024×996）
+   A 第一步 → 第二步（同页切换、底栏换三键）
+   B 空状态布局（卡高 616、空态块 630×70、通栏线 212、两个区块 232/474、暂无设计文件 80）
+   C 空 → 有内容（检索结果 + 4 行设计文件 + PRD 行 + 文本域；卡高 996、区块 232/642）
+   D 交互（手动补充/收起、移除、上一步、跳过/开始生成） */
+import puppeteer from 'puppeteer-core';
+
+const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
+const EXE = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+let pass = 0, fail = 0;
+const ok = (label, cond, detail) => {
+  if (cond) { pass++; console.log('  ok   ' + label); }
+  else { fail++; console.log('  FAIL ' + label + (detail ? '  << ' + detail : '')); }
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const b = await puppeteer.launch({ executablePath: EXE, headless: 'new', args: ['--force-device-scale-factor=1', '--enable-unsafe-swiftshader'] });
+const h = await b.newPage();
+const errs = [];
+h.on('pageerror', e => errs.push(e.message));
+h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+
+await h.setViewport({ width: 1920, height: 1400, deviceScaleFactor: 1 });
+await h.goto('file:///' + BASE + '/cecoder-ui.html?id=0', { waitUntil: 'load' });
+await wait(1100);
+
+/* ---------- A 进入第二步 ---------- */
+const A0 = await h.evaluate(() => ({
+  s1: !document.getElementById('ugStep1').hidden,
+  s2: !document.getElementById('ugStep2').hidden
+}));
+ok('A0 初始只显示第一步', A0.s1 && !A0.s2, JSON.stringify(A0));
+
+await h.click('#ugNext');
+await wait(400);
+const A = await h.evaluate(() => {
+  const card = document.querySelector('.ua-card');
+  const cr = card.getBoundingClientRect();
+  const q = s => card.querySelector(s);
+  const box = el => { const r = el.getBoundingClientRect(); return [Math.round(r.y - cr.y), Math.round(r.width), Math.round(r.height)]; };
+  const cs = el => getComputedStyle(el);
+  const empty = q('#uaEmpty'), btn = q('#uaSearch');
+  const ch = q('.ug-ch');
+  return {
+    s1: document.getElementById('ugStep1').hidden,
+    s2: !document.getElementById('ugStep2').hidden,
+    foot1: document.getElementById('ugFoot1').hidden,
+    foot2: !document.getElementById('ugFoot2').hidden,
+    card: [Math.round(cr.width), Math.round(cr.height)],
+    title: q('.ug-ct').textContent.trim(), titleFs: cs(q('.ug-ct')).fontSize + '/' + cs(q('.ug-ct')).lineHeight + '/' + cs(q('.ug-ct')).fontWeight,
+    sub: q('.ug-cs').textContent.trim(), subFs: cs(q('.ug-cs')).fontSize + '/' + cs(q('.ug-cs')).lineHeight, subCol: cs(q('.ug-cs')).color,
+    empty: box(empty), emptyCx: Math.round(empty.getBoundingClientRect().x + empty.getBoundingClientRect().width / 2 - (cr.x + cr.width / 2)),
+    btn: [Math.round(btn.getBoundingClientRect().width), Math.round(btn.getBoundingClientRect().height)],
+    btnSh: cs(btn).boxShadow, btnCol: cs(btn).color,
+    emptyT: cs(q('.ua-empty-t')).color + ' ' + cs(q('.ua-empty-t')).fontSize + '/' + cs(q('.ua-empty-t')).lineHeight,
+    rule: box(q('.ua-ruleline')),
+    secs: [...card.querySelectorAll('.ua-sec')].map(box),
+    box: box(q('.ua-box')), boxBg: cs(q('.ua-box')).backgroundColor, boxPad: cs(q('.ua-box')).paddingTop + '/' + cs(q('.ua-box')).paddingLeft,
+    drop: box(q('#uaFilesEmpty')), dropTxt: q('#uaFilesEmpty').textContent.trim(),
+    req: q('.ua-req').textContent.trim() + ' ' + cs(q('.ua-req')).color,
+    url: box(q('.ua-url')), add: Math.round(q('.ua-add').getBoundingClientRect().width),
+    frbtn: cs(q('.ua-up .ua-frbtn')).color + ' ' + cs(q('.ua-up .ua-frbtn')).boxShadow
+  };
+});
+ok('A1 点「下一步」切到第二步、底栏换成三键（同页，不跳生成页）',
+  A.s1 && A.s2 && A.foot1 && A.foot2, JSON.stringify([A.s1, A.s2, A.foot1, A.foot2]));
+ok('A2 卡头「第二步：确认输入资产」16/24·500，副标题 12/20 #6B6B6B',
+  A.title === '第二步：确认输入资产' && A.titleFs === '16px/24px/500' && A.subFs === '12px/20px' && A.subCol === 'rgb(107, 107, 107)',
+  A.title + ' ' + A.titleFs + ' ' + A.subFs + ' ' + A.subCol);
+ok('A3 空状态卡 1024×616（稿 4241:14309）', A.card[0] === 1024 && A.card[1] === 616, JSON.stringify(A.card));
+
+/* ---------- B 空状态 ---------- */
+ok('B1 空态块 630×70、水平居中、距卡顶 110', A.empty[0] === 110 && A.empty[1] === 630 && A.empty[2] === 70 && Math.abs(A.emptyCx) <= 1, JSON.stringify([A.empty, A.emptyCx]));
+ok('B2「智能检索输入资产」162×32、蓝框 #6692F9、主色字', A.btn[0] === 162 && A.btn[1] === 32 && /rgb\(102, 146, 249\)/.test(A.btnSh) && A.btnCol === 'rgb(55, 112, 247)', JSON.stringify([A.btn, A.btnSh, A.btnCol]));
+ok('B3 空态说明 14/22 #6B6B6B', A.emptyT === 'rgb(107, 107, 107) 14px/22px', A.emptyT);
+ok('B4 通栏线 1px #EEEEEE 位于 212', A.rule[0] === 212 && A.rule[2] === 1, JSON.stringify(A.rule));
+ok('B5 两个区块在 232 / 474（标题 22 + 12 + 容器）', A.secs[0][0] === 232 && A.secs[1][0] === 474, JSON.stringify(A.secs));
+ok('B6 区块容器 #F7F7F7、内距 16、空态高 184', A.boxBg === 'rgb(247, 247, 247)' && A.boxPad === '16px/16px' && A.box[2] === 184, JSON.stringify([A.boxBg, A.boxPad, A.box]));
+ok('B7「暂无设计文件」白块 80 高、14/22 #868686', A.drop[2] === 80 && A.dropTxt === '暂无设计文件', JSON.stringify(A.drop));
+ok('B8「必选/必填」12 号红字 #F53F3F', A.req === '必选/必填 rgb(245, 63, 63)', A.req);
+ok('B9 URL 输入 32 高、右侧「添加」60 宽；上传键是蓝框主色 #3770F7',
+  A.url[2] === 32 && A.add === 60 && /rgb\(102, 146, 249\) 0px 0px 0px 1px inset/.test(A.frbtn) && /^rgb\(55, 112, 247\)/.test(A.frbtn), JSON.stringify([A.url, A.add, A.frbtn]));
+
+/* ---------- C 空 → 有内容 ---------- */
+await h.click('#uaSearch');
+await wait(400);
+const C = await h.evaluate(() => {
+  const card = document.querySelector('.ua-card');
+  const cr = card.getBoundingClientRect();
+  const q = s => card.querySelector(s);
+  const box = el => { if (!el) return null; const r = el.getBoundingClientRect(); return [Math.round(r.y - cr.y), Math.round(r.width), Math.round(r.height)]; };
+  const cs = el => getComputedStyle(el);
+  const rows = [...card.querySelectorAll('#uaFiles .ua-file')].map(box);
+  const row2 = card.querySelectorAll('#uaFiles .ua-file')[1];
+  const tag = card.querySelector('.ua-tag');
+  return {
+    cardH: Math.round(cr.height),
+    emptyGone: q('#uaEmpty').hidden,
+    res: box(q('#uaResult')),
+    ruleTxt: q('.ua-rule span').textContent.trim(), ruleCol: cs(q('.ua-rule span')).color,
+    para: cs(q('.ua-result-t')).fontSize + '/' + cs(q('.ua-result-t')).lineHeight + ' ' + cs(q('.ua-result-t')).color,
+    rows, rowBg: cs(rows.length ? card.querySelector('#uaFiles .ua-file') : card).backgroundColor,
+    rowSh: cs(card.querySelector('#uaFiles .ua-file')).boxShadow,
+    tag: [Math.round(tag.getBoundingClientRect().width), Math.round(tag.getBoundingClientRect().height), cs(tag).backgroundColor, cs(tag).color],
+    note2: cs(row2.querySelector('.ua-file-note')).color,
+    warn: cs(card.querySelectorAll('#uaFiles .ua-file')[3].querySelector('.ua-file-note')).color,
+    acts: [...card.querySelectorAll('#uaFiles .ua-file')[0].querySelectorAll('.ua-mini')].map(x => [Math.round(x.getBoundingClientRect().width), Math.round(x.getBoundingClientRect().height)]),
+    secs: [...card.querySelectorAll('.ua-sec')].map(box),
+    reqRow: box(card.querySelector('#uaReqFiles .ua-file')),
+    ta: box(q('#uaTa')), taOpen: !q('#uaTa').hidden,
+    manual: q('#uaManual').textContent.trim()
+  };
+});
+ok('C1 点「智能检索」→ 空态块收起、检索结果出现', C.emptyGone && C.res !== null, JSON.stringify([C.emptyGone, C.res]));
+ok('C2 检索分隔线文字「输入检索结果」#868686，说明 14/22 #1F1F1F',
+  C.ruleTxt === '输入检索结果' && C.ruleCol === 'rgb(134, 134, 134)' && C.para === '14px/22px rgb(31, 31, 31)', JSON.stringify([C.ruleTxt, C.ruleCol, C.para]));
+ok('C3 卡高 996（稿 4241:14362）', C.cardH === 996, String(C.cardH));
+/* 行位是相对卡片顶量的：容器在 266，行落在容器内 16 / 72 / 142 / 198（间隙 4） */
+ok('C4 四行设计文件在容器内 16 / 72 / 142 / 198（间隙 4），行高 52 / 66 / 52 / 66',
+  JSON.stringify(C.rows.map(r => [r[0] - 266, r[2]])) === JSON.stringify([[16, 52], [72, 66], [142, 52], [198, 66]]),
+  JSON.stringify(C.rows));
+ok('C5 文件行白底 + 1px #EEEEEE、宽 952', C.rowBg === 'rgb(255, 255, 255)' && /rgb\(238, 238, 238\) 0px 0px 0px 1px inset/.test(C.rowSh) && C.rows.every(r => r[1] === 952), JSON.stringify([C.rowBg, C.rowSh]));
+ok('C6「已读取」标签 44×20、#ECF7EC 底 + #30953B 字', C.tag[0] === 44 && C.tag[1] === 20 && C.tag[2] === 'rgb(236, 247, 236)' && C.tag[3] === 'rgb(48, 149, 59)', JSON.stringify(C.tag));
+ok('C7 说明行颜色：#1F1F1F（.fig）/ #FF7D00（链接待采集）', C.note2 === 'rgb(31, 31, 31)' && C.warn === 'rgb(255, 125, 0)', C.note2 + ' / ' + C.warn);
+ok('C8 三个操作键 50×28', C.acts.length === 3 && C.acts.every(a => a[0] === 50 && a[1] === 28), JSON.stringify(C.acts));
+ok('C9 两区块 232 / 642；需求块多出 PRD 文件行与 128 高文本域',
+  C.secs[0][0] === 232 && C.secs[1][0] === 642 && C.reqRow !== null && C.reqRow[2] === 52 && C.ta !== null && C.ta[2] === 128 && C.taOpen && C.manual === '收起',
+  JSON.stringify([C.secs, C.reqRow, C.ta, C.taOpen, C.manual]));
+
+/* ---------- D 交互 ---------- */
+await h.click('#uaManual');
+await wait(250);
+const D1 = await h.evaluate(() => ({ open: !document.getElementById('uaTa').hidden, txt: document.getElementById('uaManual').textContent.trim() }));
+ok('D1「收起」→ 文本域折叠、按钮回到「手动补充」', !D1.open && D1.txt === '手动补充', JSON.stringify(D1));
+await h.click('#uaManual');
+await wait(250);
+ok('D2 再点「手动补充」→ 文本域展开', await h.evaluate(() => !document.getElementById('uaTa').hidden));
+
+const d3 = await h.evaluate(async () => {
+  const first = document.querySelector('#uaFiles [data-ua="remove"]');
+  first.click();
+  await new Promise(r => setTimeout(r, 120));
+  const n = document.querySelectorAll('#uaFiles .ua-file').length;
+  const empty = !document.getElementById('uaFilesEmpty').hidden;
+  return { n, empty };
+});
+ok('D3 点「移除」→ 少一行、且不显示空占位', d3.n === 3 && !d3.empty, JSON.stringify(d3));
+
+await h.click('#uaBack');
+await wait(350);
+const D4 = await h.evaluate(() => ({ s1: !document.getElementById('ugStep1').hidden, f1: !document.getElementById('ugFoot1').hidden }));
+ok('D4「上一步」回到第一步、底栏换回主键', D4.s1 && D4.f1, JSON.stringify(D4));
+
+/* 跳过准备 → 生成页 */
+await h.click('#ugNext');
+await wait(300);
+await h.click('#uaSkip');
+await wait(700);
+ok('D5「跳过准备，直接执行工序」→ cecoder-uigen.html', /cecoder-uigen\.html/.test(h.url().split('/').pop()), h.url().split('/').pop());
+
+/* 开始生成 → 生成页 */
+await h.goto('file:///' + BASE + '/cecoder-ui.html?id=0', { waitUntil: 'load' });
+await wait(800);
+await h.click('#ugNext');
+await wait(300);
+await h.click('#uaStart');
+await wait(700);
+ok('D6「开始生成 UI 页面」→ cecoder-uigen.html', /cecoder-uigen\.html/.test(h.url().split('/').pop()), h.url().split('/').pop());
+
+ok('E1 全程无 JS 报错', errs.length === 0, JSON.stringify(errs.slice(0, 3)));
+
+await b.close();
+console.log(`\n${pass} 通过 / ${fail} 失败`);
+process.exit(fail ? 1 : 0);

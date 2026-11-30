@@ -4530,6 +4530,153 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 /* 第 132 轮：单选框本体交给 .cg-radio / .cg-dot 组件，这里不再重复实现圆点 */
 .ug-txt { font-size: 14px; line-height: 22px; color: #1F1F1F; white-space: nowrap; }
 
+/* ============================================================
+   第 133 轮：UI 设计 · 第二步「确认输入资产」
+   稿：空状态 4241:14309（1024×616）/ 有内容 4241:14362（1024×996）
+   与第一步同宽 1024，卡头复用 .ug-ch；区块容器 #F7F7F7、内距 16、圆角 4
+   ============================================================ */
+.ua-cb { padding: 0 20px 20px; }
+
+/* 空状态：630×70 居中，蓝框按钮 162×32（图标 14 + 4 间距）+ 16 间距的 14/22 说明 */
+.ua-empty { width: 630px; max-width: 100%; margin: 32px auto 0; text-align: center; }
+.ua-empty-t {
+  margin: 16px auto 0; max-width: 630px;
+  font-size: 14px; line-height: 22px; color: #6B6B6B;
+}
+
+/* 线框按钮（稿「类型=线框按钮」：白底 + 1px #6692F9 + 主色字） */
+.ua-frbtn {
+  height: 32px; padding: 0 16px; border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px #6692F9;
+  font-size: 14px; line-height: 22px; color: var(--cds-color-primary); white-space: nowrap;
+  transition: background var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-frbtn:hover { background: #F5F8FF; }
+
+/* 有内容：分隔线 + 标题（93 + 文本 + 93，居中）+ 两段 14/22 #1F1F1F 说明 */
+.ua-result { margin-top: 20px; }
+.ua-rule {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  font-size: 14px; line-height: 22px; color: #868686;
+}
+.ua-rule i { display: block; width: 93px; height: 1px; background: #E5E5E5; }
+.ua-result-t {
+  margin: 16px 0 0; max-width: 858px;
+  font-size: 14px; line-height: 22px; color: #1F1F1F;
+}
+
+/* 通栏 1px：空状态块 / 检索结果块之下 32，再往下 20 才是第一个区块 */
+/* 稿里这条线画在 y=212、本身零高，所以下边距用 19（212+1+19 = 232） */
+.ua-ruleline { height: 1px; margin: 32px 0 19px; background: #EEEEEE; }
+
+.ua-sec + .ua-sec { margin-top: 24px; }
+.ua-sec-h { display: flex; align-items: center; gap: 8px; height: 22px; }
+.ua-sec-t { font-size: 14px; line-height: 22px; font-weight: 500; color: #1F1F1F; }
+.ua-req { font-size: 12px; line-height: 16px; color: #F53F3F; }
+/* 竖向用 flex + gap：隐藏的子元素（空列表 / 未展开的文本域）不参与排版，间距自然只在可见项之间 */
+.ua-box {
+  margin-top: 12px; padding: 16px; border-radius: 4px; background: #F7F7F7;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* 暂无设计文件：952×80 白底 1px #EEEEEE，字 14/22 #868686 居中 */
+.ua-drop {
+  height: 80px; border-radius: 4px; background: #FFFFFF;
+  box-shadow: inset 0 0 0 1px #EEEEEE;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 22px; color: #868686;
+}
+
+/* 隐藏态用 [hidden] 收掉，但 ul 自带的 14px 上下外边距会漏出来，先清零 */
+.ua-files { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ua-file {
+  display: flex; align-items: flex-start; padding: 12px;
+  border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #EEEEEE;
+}
+.ua-file-main { flex: 1 1 auto; min-width: 0; }
+.ua-file-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ua-file-link {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+  font-size: 14px; line-height: 22px; color: #1F1F1F;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ua-file-link .ico { color: #1F1F1F; }
+.ua-file-link:hover { color: var(--cds-color-primary); }
+.ua-file-link:hover .ico { color: currentColor; }
+.ua-tag {
+  flex: 0 0 auto; height: 20px; padding: 0 4px; border-radius: 4px;
+  background: #ECF7EC; color: #30953B;
+  font-size: 12px; line-height: 20px;
+}
+/* 说明行与文件名左对齐（图标 14 + 4 间距 = 18），比文件名淡一档或走语义色 */
+.ua-file-note { margin: 4px 0 0 18px; font-size: 12px; line-height: 16px; color: #1F1F1F; }
+.ua-file-note.is-warn { color: #FF7D00; }
+.ua-file-acts { flex: 0 0 auto; margin-left: 12px; display: flex; align-items: center; gap: 8px; }
+.ua-mini {
+  height: 28px; padding: 0 12px; border-radius: 4px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E5E5;
+  font-size: 13px; line-height: 20px; color: #1F1F1F; white-space: nowrap;
+  transition: background var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-mini:hover { background: var(--cds-surface-subtle); }
+
+/* 上传行：蓝框按钮 / 或 / URL 输入（780×32，右侧内嵌 60 宽的「添加」）
+   与上方内容的 16 间距交给 .ua-box 的 gap，这里不再自带外边距 */
+.ua-up { margin-top: 0; }
+.ua-up-row { display: flex; align-items: center; }
+.ua-or { flex: 0 0 auto; margin: 0 12px; font-size: 14px; line-height: 22px; color: #868686; }
+.ua-url {
+  position: relative; flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; height: 32px; padding: 0 60px 0 12px;
+  border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E5E5;
+}
+.ua-url input {
+  flex: 1 1 auto; min-width: 0; height: 30px; border: 0; background: none; padding: 0;
+  font-size: 14px; line-height: 22px; color: #1F1F1F;
+}
+.ua-url input::placeholder { color: #A9A9A9; }
+.ua-add {
+  position: absolute; right: 0; top: 0; width: 60px; height: 32px;
+  border-radius: 0 4px 4px 0; background: #FFFFFF;
+  box-shadow: inset 0 0 0 1px #E5E5E5;
+  font-size: 14px; line-height: 22px; color: #1F1F1F;
+  transition: background var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-add:hover { background: var(--cds-surface-subtle); }
+/* 下边距必须显式清零：p 默认 1em（这里 12px）会穿出 .ua-up，把区块容器顶高 12px */
+.ua-hint { margin: 8px 0 0; font-size: 12px; line-height: 16px; color: #6B6B6B; }
+
+/* 手动补充展开后的文本域：952×128，白底 1px #E5E5E5 */
+.ua-ta { margin-top: 0; }
+.ua-ta textarea {
+  display: block; width: 100%; height: 128px; padding: 12px;
+  border: 0; border-radius: 4px; background: #FFFFFF;
+  box-shadow: inset 0 0 0 1px #E5E5E5;
+  font-size: 14px; line-height: 22px; color: #1F1F1F; resize: vertical;
+}
+
+/* 底栏三键：32 高、间距 12、居中（与稿 容器 2435 一致） */
+.ua-foot .ua-btn {
+  height: 32px; padding: 0 16px; border-radius: 4px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E5E5;
+  font-size: 14px; line-height: 22px; color: #1F1F1F; white-space: nowrap;
+  transition: background var(--cds-motion-duration) var(--cds-motion-ease);
+}
+.ua-foot .ua-btn:hover { background: var(--cds-surface-subtle); }
+.ua-foot .ua-btn.is-primary {
+  background: var(--cds-color-primary); color: #FFFFFF; font-weight: 500; box-shadow: none;
+}
+.ua-foot .ua-btn.is-primary:hover { background: #2E63DB; }
+
+/* 中栏被挤窄时：文件行的三个操作键收紧，避免把文件名压没 */
+@container (max-width: 720px) {
+  .ua-file-acts { gap: 4px; }
+  .ua-mini { padding: 0 8px; }
+  .ua-up-row { flex-wrap: wrap; row-gap: 8px; }
+  .ua-url { flex: 1 1 100%; }
+}
+
 /* 中栏被左右栏挤压时（1152 / 1280 下带 AI 栏约 380~510）：标题不再硬撑一行 */
 @container (max-width: 620px) {
   .ug-top { width: 100%; height: auto; flex-wrap: wrap; row-gap: 8px; }
