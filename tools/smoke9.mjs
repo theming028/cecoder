@@ -1,7 +1,7 @@
 /* 交付版：路径改为运行时推断（在项目根目录执行 node tools/xxx.mjs 即可） */
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
-const F='file:///' + BASE + '/cecoder-home.html';
+const F='file:///' + BASE + '/index.html';
 const b = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'), headless: 'new' });
 for (const [w,h] of [[1920,1080],[1440,900],[1280,800],[1024,768],[960,700]]) {
   const p = await b.newPage();

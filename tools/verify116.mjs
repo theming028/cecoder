@@ -25,7 +25,7 @@ h.on('pageerror', e => errs.push(e.message));
 h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
 await installGlSampler(h);
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(1500);
 
 /* ---------- A 结构：两层 canvas ---------- */
@@ -59,7 +59,7 @@ ok('A4 两层共用原站那条 mask（顶部不透明 → 到底部淡出）', 
 
 /* ---------- B 源码：着色器与参数是否原样搬过来 ---------- */
 const js = readFileSync(BASE + '/assets/flowfield.js', 'utf8');
-const homeHtml = readFileSync(BASE + '/cecoder-home.html', 'utf8');
+const homeHtml = readFileSync(BASE + '/index.html', 'utf8');
 const sessionHtml = readFileSync(BASE + '/cecoder-session.html', 'utf8');
 ok('B1 只在首页引入 flowfield.js', /<script src="assets\/flowfield\.js">/.test(homeHtml) && !/<script src="assets\/flowfield\.js">/.test(sessionHtml), '');
 ok('B2 着色器是原版那段（GLSL ES 3.0 + blend_multi + 漩涡循环）',
@@ -107,7 +107,7 @@ const rp = await b.newPage();
 await rp.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
 await rp.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await installGlSampler(rp);
-await rp.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await rp.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(900);
 const E1 = await rp.evaluate(() => ({ frames: window.__gl.frames, sig: window.__gl.sig }));
 await wait(1600);

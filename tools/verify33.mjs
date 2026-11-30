@@ -27,7 +27,7 @@ const geo = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); i
 
 /* ========== A 分组「更多」与左侧对象 8px ========== */
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
+  const p = await mk('index.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
   const h = await p.$('#wdHead2'); const bb = await h.boundingBox();
   await p.mouse.move(bb.x + 60, bb.y + 18); await wait(400);
   const d = await p.evaluate(() => {
@@ -53,7 +53,7 @@ const geo = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); i
   await p.close();
 }
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BC%9A%E8%AF%9D', 1440, 900, DRAWER_OPEN);
+  const p = await mk('index.html?tab=%E4%BC%9A%E8%AF%9D', 1440, 900, DRAWER_OPEN);
   const head = await p.evaluate(() => {
     const hs = [...document.querySelectorAll('#wdViewSession .wd-grp-head')].filter(h => h.querySelector('.wd-grp-more'));
     return hs.map(h => h.querySelector('.wd-grp-name').textContent);
@@ -113,7 +113,7 @@ const geo = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); i
 
 /* ========== C 添加工作目录按钮去图标 ========== */
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
+  const p = await mk('index.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
   const d = await p.evaluate(() => {
     const btn = document.getElementById('wdAddDir');
     const r = btn.getBoundingClientRect();
@@ -162,7 +162,7 @@ const geo = (p, sel) => p.evaluate(s => { const e = document.querySelector(s); i
 }
 /* 左侧两个键同屏对比图 */
 {
-  const p = await mk('cecoder-home.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
+  const p = await mk('index.html?tab=%E4%BB%BB%E5%8A%A1', 1440, 900, DRAWER_OPEN);
   await p.screenshot({ path: ROOT + '/.mg-d2c/R33-icons-wd.png', clip: { x: 0, y: 0, width: 320, height: 60 } });
   await p.close();
 }

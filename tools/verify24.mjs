@@ -2,7 +2,7 @@
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
 
-const F = 'file:///' + BASE + '/cecoder-home.html';
+const F = 'file:///' + BASE + '/index.html';
 /* 第 30 轮：会话已拆成独立页面 */
 const SESS = 'file:///' + BASE + '/cecoder-session.html?tab=%E4%BC%9A%E8%AF%9D&id=0';
 const b = await puppeteer.launch({

@@ -4,7 +4,7 @@ import puppeteer from 'puppeteer-core';
 const browser = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'), headless: 'new' });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await page.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await page.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await page.addStyleTag({ content: '.stage{width:872px !important}' }); /* 第 11 轮：基线按稿件 860 校��� */
 await new Promise(r => setTimeout(r, 350));
 

@@ -119,7 +119,7 @@ h.on('pageerror', e => h.__e.push('pageerror: ' + e.message));
 h.on('console', m => { if (m.type() === 'error') h.__e.push('console: ' + m.text()); });
 await h.setViewport({ width: 1440, height: 900 });
 await installGlSampler(h);   /* 第 117 轮：背景是 WebGL2，像素只能同帧 readPixels（见 _glsample.mjs） */
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(900);
 const H = await h.evaluate(() => {
   const pm = document.getElementById('panelMain'), cv = document.getElementById('pmMist');

@@ -45,16 +45,16 @@ const geo = (p, idx) => p.evaluate(idx => {
 }, idx);
 
 /* ============ A 首页默认展开（第 41 轮：不再被 localStorage 的 open:false 挡住） ============ */
-let p = await mk('cecoder-home.html', () => { localStorage.clear(); });
+let p = await mk('index.html', () => { localStorage.clear(); });
 ok('A1 首页空存储 → 展开', await drawerOpen(p));
 await p.close();
 
-p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false, w: 320 })); });
+p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false, w: 320 })); });
 ok('A2 首页存着 open:false → 仍然展开', await drawerOpen(p));
 ok('A3 首页展开且无「先收后开」动画（解析期还原）', await p.evaluate(() => document.getElementById('wsDrawer').dataset.restored === '1'));
 await p.close();
 
-p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false, w: 400 })); });
+p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: false, w: 400 })); });
 ok('A4 宽度记忆仍生效（400）', Math.round(await p.evaluate(() => document.getElementById('wsDrawer').getBoundingClientRect().width)) === 400,
   String(await p.evaluate(() => document.getElementById('wsDrawer').getBoundingClientRect().width)));
 await p.close();
@@ -64,7 +64,7 @@ ok('A5 会话页仍自动展开（老逻辑未受影响）', await drawerOpen(p)
 await p.close();
 
 /* ============ B 图标与文字：8px 间距 + 墨迹同心 ============ */
-p = await mk('cecoder-home.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+p = await mk('index.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
 const g = await geo(p, 1);
 ok('B1 图标↔文字间距 8px（第 46 轮）', Math.abs(g.gap - 8) <= 0.6, String(g.gap));
 ok('B2 文件夹墨迹中心与文字墨迹中心对齐（≤0.6px）', Math.abs(g.folderInk.cy - g.textInkCy) <= 0.6, JSON.stringify([g.folderInk.cy, g.textInkCy]));
@@ -106,7 +106,7 @@ ok('D5 无脚本报错', p.__e.length === 0, p.__e.join(' | '));
 await p.close();
 
 /* ============ E 设置弹窗左栏浅灰底 ============ */
-p = await mk('cecoder-home.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
+p = await mk('index.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
 await p.click('#tbSettings'); await wait(500);
 const bg = await p.evaluate(() => {
   document.getElementById('syncModal').classList.add('is-open');

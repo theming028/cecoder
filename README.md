@@ -8,7 +8,7 @@ Cecoder 桌面工作台的交互原型，按 MasterGo 设计稿 1:1 还原。纯
 
 | 文件 | 是什么 |
 |---|---|
-| `cecoder-home.html` | 首页：任务发起、快捷入口、工作目录 |
+| `index.html` | 首页：任务发起、快捷入口、工作目录 |
 | `cecoder-session.html` | 会话页：左栏任务列表 + 对话流 + 右栏（变更 / 文件） |
 | `cecoder-task.html` | 任务执行页：任务信息 / 工序进度 / 工序资产 + 专注模式 |
 
@@ -18,7 +18,7 @@ Cecoder 桌面工作台的交互原型，按 MasterGo 设计稿 1:1 还原。纯
 
 ```
 Cecoder/
-├── cecoder-home.html          ← 产物（构建生成，不要手改）
+├── index.html          ← 产物（构建生成，不要手改）
 ├── cecoder-session.html       ← 产物
 ├── cecoder-task.html          ← 产物
 ├── assets/

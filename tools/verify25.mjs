@@ -4,7 +4,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 
 const ROOT = BASE;
-const HOME = 'file:///' + ROOT + '/cecoder-home.html';
+const HOME = 'file:///' + ROOT + '/index.html';
 const SESS = 'file:///' + ROOT + '/cecoder-session.html';
 const TASK = 'file:///' + ROOT + '/cecoder-task.html';
 
@@ -31,13 +31,13 @@ async function page(url, w = 1440, h = 900, open = true) {
 
 /* ========== 1 三个独立文件 + 共享资源 ========== */
 {
-  const files = ['cecoder-home.html', 'cecoder-session.html', 'cecoder-task.html',
+  const files = ['index.html', 'cecoder-session.html', 'cecoder-task.html',
     'assets/tokens.css', 'assets/app.css', 'assets/app.js'];
   const sizes = files.map(f => {
     try { return Math.round(fs.statSync(ROOT + '/' + f).size / 1024); } catch (e) { return -1; }
   });
   ok('1 三个页面 + 共享 css/js 都存在', sizes.every(s => s > 0), JSON.stringify(sizes));
-  const html = fs.readFileSync(ROOT + '/cecoder-home.html', 'utf8');
+  const html = fs.readFileSync(ROOT + '/index.html', 'utf8');
   ok('1 页面改为引用外部样式与脚本', /href="assets\/tokens\.css"/.test(html) && /src="assets\/app\.js"/.test(html), '');
   ok('1 单页体积明显下降（< 200KB）', sizes[0] < 200, sizes[0] + 'KB');
 }

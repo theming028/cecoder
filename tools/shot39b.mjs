@@ -13,7 +13,7 @@ async function shot(url, file, seed) {
   console.log(file, 'errors:', errs.length ? errs.join('|') : 'none');
   await p.close();
 }
-await shot('cecoder-home.html?tab=%E4%BC%9A%E8%AF%9D', 'ref39-session-tab.png', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '会话'); });
+await shot('index.html?tab=%E4%BC%9A%E8%AF%9D', 'ref39-session-tab.png', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '会话'); });
 await shot('cecoder-session.html?id=0', 'ref39-chat.png', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.removeItem('cecoder.rsDrawer'); });
 await shot('cecoder-task.html?id=0', 'ref39-task.png', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
 await b.close();

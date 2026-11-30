@@ -20,7 +20,7 @@ const errs = [];
 h.on('pageerror', e => errs.push(e.message));
 h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(900);
 
 /* ---------- A 布局骨架：spacer 撑开，工具行在卡上，版本号随流贴底 ---------- */

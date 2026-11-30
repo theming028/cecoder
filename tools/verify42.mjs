@@ -37,7 +37,7 @@ const geo = p => p.evaluate(() => {
 });
 
 /* ============ A 涟漪圆点已整块移除 ============ */
-let p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+let p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
 const gone = await p.evaluate(() => {
   let css = '';
   for (const sh of document.styleSheets) { let r; try { r = sh.cssRules; } catch (e) { continue; } for (const x of r) css += x.cssText; }
@@ -167,7 +167,7 @@ for (const [name, url] of [['会话页', 'cecoder-session.html?id=0'], ['任务�
 }
 
 /* ============ H 1280 窄窗：浮标不越界 ============ */
-p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
+p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
 await p.setViewport({ width: 1280, height: 720 });
 await wait(300);
 await p.click('.wd-collapse');

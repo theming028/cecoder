@@ -5,7 +5,7 @@ const EXE = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const b = await puppeteer.launch({ executablePath: EXE, headless: 'new', args: ['--no-sandbox', '--disable-gpu', '--hide-scrollbars'] });
 const p = await b.newPage();
 await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 3 });
-await p.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'networkidle0' });
+await p.goto('file:///' + BASE + '/index.html', { waitUntil: 'networkidle0' });
 await new Promise((r) => setTimeout(r, 2400));
 
 // 1) scene hover

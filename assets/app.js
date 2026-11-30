@@ -40,7 +40,7 @@
     b.addEventListener('click', function () {
       /* 第 80 轮：顶栏中间的「研发工作台」= 回首页（在首页上再点就不动） */
       if (b.dataset.seg === '研发工作台') {
-        if (document.body.dataset.page !== 'home') location.href = 'cecoder-home.html';
+        if (document.body.dataset.page !== 'home') location.href = 'index.html';
         return;
       }
       if (b.classList.contains('is-active')) return;
@@ -547,7 +547,7 @@
           ws.open = false;
           localStorage.setItem('cecoder.wsDrawer', JSON.stringify(ws));
         } catch (err) {}
-        location.href = 'cecoder-home.html';
+        location.href = 'index.html';
         return;
       }
       /* 第 32 轮：「新建会话」→ 右侧切回首页形态（hero + 输入区），左侧任务列表保持
@@ -558,7 +558,7 @@
           ws2.open = true;
           localStorage.setItem('cecoder.wsDrawer', JSON.stringify(ws2));
         } catch (err2) {}
-        location.href = 'cecoder-home.html?tab=' + encodeURIComponent('会话') + '&new=1';
+        location.href = 'index.html?tab=' + encodeURIComponent('会话') + '&new=1';
         return;
       }
       toast(b.dataset.action);
@@ -640,7 +640,7 @@
     if (document.querySelector('.cds-dd.is-open, #wdCardMenu:not([hidden]), #wdSessMenu:not([hidden]), #wdGrpMenu:not([hidden]), #attachMenu:not([hidden]), #fabMenu:not([hidden])')) return;
     if (rsCloseNow(true)) return;
     var i = parseInt(QS.get('id') || '0', 10);
-    location.href = pageUrl('cecoder-home', { tab: '会话', sel: isNaN(i) ? 0 : i });
+    location.href = pageUrl('index', { tab: '会话', sel: isNaN(i) ? 0 : i });
   });
 
   /* ---------- 卡片 / 分组「更多操作」下拉：任务卡、会话卡、分组头各一套菜单 ---------- */
@@ -1399,7 +1399,7 @@
         if (b.hasAttribute('data-sync-open')) {
           var s = document.getElementById('syncModal');
           if (s) { s.classList.add('is-open'); s.setAttribute('aria-hidden', 'false'); }
-        } else { location.href = 'cecoder-home.html'; }
+        } else { location.href = 'index.html'; }
       });
     });
     sub.appendChild(empty);

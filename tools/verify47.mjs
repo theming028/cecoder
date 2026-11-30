@@ -142,7 +142,7 @@ async function mk(url, seed) {
 
 /* ============ E 分组图标墨迹：箭头 / 文件夹与文字同心（≤0.6px） ============ */
 {
-  const p = await mk('cecoder-home.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+  const p = await mk('index.html', () => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
   const e = await p.evaluate(() => {
     const h = [...document.querySelectorAll('.wd-grp-head')].find(x => x.getBoundingClientRect().width > 0 && !x.parentElement.classList.contains('is-open') && x.querySelector('.wd-caret-folder')) || document.querySelector('.wd-grp-head');
     const f = h.querySelector('.wd-caret-folder path').getBoundingClientRect();

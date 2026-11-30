@@ -110,11 +110,11 @@ ok('F1 会话项 / 对话头 / AI 卡 / 客户卡都能被命中',
 
 /* ---------- ⑥ 名字 ---------- */
 const G = await p.evaluate(() => ({
-  bar: document.querySelector('.ud-title').textContent.trim(),
+  bar: document.querySelector('.ud-title'),
   board: document.querySelector('.ud-board-name').textContent.trim(),
   bs: getComputedStyle(document.querySelector('.ud-board-name')).fontSize
 }));
-ok('G1 工具条画板名 = 智能客服管理系统 · 默认', G.bar === '智能客服管理系统 · 默认', G.bar);
+ok('G1 工具条不再有画板名（.ud-title 已移除），画板标签仍在画布上', G.bar === null && G.board.indexOf('智能客服管理系统 · 默认') === 0, String(G.bar) + ' / ' + G.board);
 /* 第 107 轮：画板上方名字后面带了分辨率 */
 ok('G2 画板上方名字同步（含分辨率）、仍 12px', G.board === '智能客服管理系统 · 默认 (1440x900)' && G.bs === '12px', JSON.stringify([G.board, G.bs]));
 

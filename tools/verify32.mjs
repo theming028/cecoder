@@ -19,7 +19,7 @@ async function mk(url,w=1440,h=900,seed){
 const geo=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return {x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height)}},sel);
 
 /* A 任务页分组「更多」 */
-let p=await mk('cecoder-home.html',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));localStorage.setItem('cecoder.wdTab','任务');}catch(e){}});
+let p=await mk('index.html',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));localStorage.setItem('cecoder.wdTab','任务');}catch(e){}});
 const heads=await p.evaluate(()=>[...document.querySelectorAll('#wdViewTask .wd-grp-head')].map(h=>({
   name:h.querySelector('.wd-grp-name').textContent, hasMore:!!h.querySelector('.wd-grp-more'),
   tag:h.tagName, role:h.getAttribute('role'), tab:h.getAttribute('tabindex')
@@ -63,7 +63,7 @@ ok('A12 首页无 JS 报错', p.__e.length===0, p.__e.join(' | '));
 await p.close();
 
 /* B 会话页：内置分组无「更多」，自建分组有 */
-p=await mk('cecoder-home.html?tab=%E4%BC%9A%E8%AF%9D',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));}catch(e){}});
+p=await mk('index.html?tab=%E4%BC%9A%E8%AF%9D',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));}catch(e){}});
 const sHeads=await p.evaluate(()=>[...document.querySelectorAll('#wdViewSession .wd-grp-head')].map(h=>({n:h.querySelector('.wd-grp-name').textContent,m:!!h.querySelector('.wd-grp-more')})));
 const builtin=['普通会话','数字分身会话','工作台会话'];
 ok('B1 内置 3 个分组无「更多」', sHeads.filter(h=>builtin.includes(h.n)).every(h=>!h.m), JSON.stringify(sHeads));
@@ -97,7 +97,7 @@ await p.close();
 p=await mk('cecoder-session.html?id=1',1440,900,()=>{try{localStorage.removeItem('cecoder.rsDrawer');}catch(e){}});
 await p.evaluate(()=>document.querySelector('#wdViewSession .wd-newtask').click());
 await wait(900);
-ok('D1 跳到首页并带 new=1', p.url().includes('cecoder-home.html') && p.url().includes('new=1'), p.url());
+ok('D1 跳到首页并带 new=1', p.url().includes('index.html') && p.url().includes('new=1'), p.url());
 ok('D2 抽屉保持展开且停在会话页签', await p.evaluate(()=>document.getElementById('wsDrawer').classList.contains('is-open') && document.querySelector('.wd-tab.is-active').dataset.wdTab==='会话'));
 ok('D3 右侧是首页形态（hero 可见）', await p.evaluate(()=>document.body.dataset.page==='home' && !!document.querySelector('.hero')));
 ok('D4 不预选任何会话', await p.evaluate(()=>document.querySelectorAll('.wd-sess-card.is-sel').length)===0);
@@ -106,7 +106,7 @@ ok('D6 新建会话无 JS 报错', p.__e.length===0, p.__e.join(' | '));
 await p.close();
 
 /* E 键盘：分组头 Enter 折叠 / Tab 聚焦 */
-p=await mk('cecoder-home.html',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));localStorage.setItem('cecoder.wdTab','任务');}catch(e){}});
+p=await mk('index.html',1440,900,()=>{try{localStorage.setItem('cecoder.wsDrawer',JSON.stringify({open:true}));localStorage.setItem('cecoder.wdTab','任务');}catch(e){}});
 await p.evaluate(()=>{document.getElementById('wdHead4').focus();});
 await p.keyboard.press('Enter'); await wait(250);
 ok('E1 Enter 展开分组', (await p.$eval('#wdHead4',e=>e.getAttribute('aria-expanded')))==='true');

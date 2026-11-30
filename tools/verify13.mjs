@@ -2,7 +2,7 @@
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 /* 第 13 轮验证：折叠态橙点 / 蒙层纯黑 / 默认权限正文色+盾牌 / 标签挤压 / 工序无分隔 / 进度条只蓝段 */
 import puppeteer from 'puppeteer-core';
-const F = 'file:///' + BASE + '/cecoder-home.html';
+const F = 'file:///' + BASE + '/index.html';
 const b = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'), headless: 'new', args: ['--force-device-scale-factor=1'] });
 let pass = 0; const fail = [];
 const ok = (n, c, x) => { if (c) pass++; else fail.push(n + (x !== undefined ? ' ← ' + x : '')); };

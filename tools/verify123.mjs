@@ -20,7 +20,7 @@ h.on('pageerror', e => errs.push(e.message));
 h.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 
 await h.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-await h.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await h.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(1200);
 
 /* 抽屉先收起，menu-btn 才会显示（展开时它 opacity 0 淡出，由抽屉头部接管） */

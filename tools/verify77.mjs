@@ -21,7 +21,7 @@ const file = u => 'file:///' + BASE + '/cecoder-' + u + '.html';
 
 /* ============ A 首页：推荐工序末步 ============ */
 {
-  const p = await mk('cecoder-home.html');
+  const p = await mk('index.html');
   /* 推荐工序条要选中「技术任务」才出现 */
   await p.tap('[data-chips="quick"] button[data-quick="技术任务"]');
   await wait(400);
@@ -101,7 +101,7 @@ const file = u => 'file:///' + BASE + '/cecoder-' + u + '.html';
   const pages = ['home', 'session', 'task', 'ui', 'summary'];
   for (const pg of pages) {
     const p = await mk('cecoder-' + pg + '.html' + (pg === 'home' ? '' : '?id=0'));
-    const hasHome = await p.evaluate(() => !!document.querySelector('.tb-home') && document.querySelector('.tb-home').getAttribute('href') === 'cecoder-home.html');
+    const hasHome = await p.evaluate(() => !!document.querySelector('.tb-home') && document.querySelector('.tb-home').getAttribute('href') === 'index.html');
     ok('D1-' + pg + ' 顶栏「首页」入口', hasHome);
     ok('D2-' + pg + ' 无脚本报错', p.__e.length === 0, p.__e.slice(0, 2).join(' / '));
     await p.close();
@@ -139,7 +139,7 @@ const file = u => 'file:///' + BASE + '/cecoder-' + u + '.html';
   ok('D7-2 UI设计页第 5 道 → 代码开发任务页', /cecoder-task\.html/.test(u.url()), u.url());
   await u.close();
 
-  const h = await mk('cecoder-home.html');
+  const h = await mk('index.html');
   await h.evaluate(() => { const b = document.querySelector('.menu-btn'); if (b) b.click(); });
   await wait(300);
   await h.evaluate(() => { const c = document.querySelector('#wdViewSession .wd-sess-card'); if (c) c.dispatchEvent(new MouseEvent('click', { bubbles: true })); });

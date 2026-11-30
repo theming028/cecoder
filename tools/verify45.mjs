@@ -23,7 +23,7 @@ const center = async (p, sel, idx = 0) => p.evaluate(([s, i]) => {
 }, [sel, idx]);
 
 /* ============ A 「新建任务」上方 8px 归容器 ============ */
-let p = await mk('cecoder-home.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
+let p = await mk('index.html', () => { localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); localStorage.setItem('cecoder.wdTab', '任务'); });
 
 const a = await p.evaluate(() => {
   const btn = document.querySelector('#wdViewTask .wd-newtask');

@@ -394,7 +394,7 @@ M24,20C21.799999,20,20,21.7999992,20,24C20,26.200000799999998,21.799999,28,24,28
     var w = Math.min(720, Math.max(300, st.w || 320));
     var d = document.getElementById('wsDrawer');
     if (st.w) d.style.setProperty('--ws-w', w + 'px');
-    /* 第 39 轮：**只有落地首页**默认展开（用户原话「我说的是 cecoder-home.html」）；
+    /* 第 39 轮：**只有落地首页**默认展开（用户原话「我说的是 index.html」）；
        会话页 / 任务页仍按老规矩由 bootPages 自动展开。
        第 41 轮：首页改成「永远展开」—— 之前 honor 了 localStorage 里的 open:false，
        而「新建任务」回首页那条路径会显式写 open:false，于是首页一进来就是收起的。 */

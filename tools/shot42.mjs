@@ -8,7 +8,7 @@ const p = await b.newPage();
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.setViewport({ width: 1440, height: 900 });
 await p.evaluateOnNewDocument(() => { localStorage.clear(); localStorage.setItem('cecoder.wsDrawer', JSON.stringify({ open: true })); });
-await p.goto('file:///' + BASE + '/cecoder-home.html', { waitUntil: 'load' });
+await p.goto('file:///' + BASE + '/index.html', { waitUntil: 'load' });
 await wait(600);
 await p.click('.wd-collapse');
 await wait(1500);
