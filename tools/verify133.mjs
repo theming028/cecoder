@@ -76,7 +76,7 @@ ok('B2「智能检索输入资产」162×32、蓝框 #6692F9、主色字', A.btn
 ok('B3 空态说明 14/22 #6B6B6B', A.emptyT === 'rgb(107, 107, 107) 14px/22px', A.emptyT);
 ok('B4 通栏线 1px #EEEEEE 位于 212', A.rule[0] === 212 && A.rule[2] === 1, JSON.stringify(A.rule));
 ok('B5 两个区块在 232 / 474（标题 22 + 12 + 容器）', A.secs[0][0] === 232 && A.secs[1][0] === 474, JSON.stringify(A.secs));
-ok('B6 区块容器 #F7F7F7、内距 16、空态高 184', A.boxBg === 'rgb(247, 247, 247)' && A.boxPad === '16px/16px' && A.box[2] === 184, JSON.stringify([A.boxBg, A.boxPad, A.box]));
+ok('B6 区块容器 #F6F7F9、内距 16、空态高 184', A.boxBg === 'rgb(246, 247, 249)' && A.boxPad === '16px/16px' && A.box[2] === 184, JSON.stringify([A.boxBg, A.boxPad, A.box]));
 ok('B7「暂无设计文件」白块 80 高、14/22 #868686', A.drop[2] === 80 && A.dropTxt === '暂无设计文件', JSON.stringify(A.drop));
 ok('B8「必选/必填」12 号红字 #F53F3F', A.req === '必选/必填 rgb(245, 63, 63)', A.req);
 ok('B9 URL 输入 32 高、右侧「添加」60 宽；上传键是蓝框主色 #3770F7',
@@ -250,12 +250,28 @@ await wait(350);
 const D4 = await h.evaluate(() => ({ s1: !document.getElementById('ugStep1').hidden, f1: !document.getElementById('ugFoot1').hidden }));
 ok('D4「上一步」回到第一步、底栏换回主键', D4.s1 && D4.f1, JSON.stringify(D4));
 
-/* 跳过准备 → 生成页 */
+/* 第 147 轮：去掉「跳过准备，直接执行工序」；分辨率改成必填（没选 → toast 提醒、不放行） */
 await h.click('#ugNext');
 await wait(300);
-await h.click('#uaSkip');
-await wait(700);
-ok('D5「跳过准备，直接执行工序」→ cecoder-uigen.html', /cecoder-uigen\.html/.test(h.url().split('/').pop()), h.url().split('/').pop());
+const D5 = await h.evaluate(() => ({ skip: !!document.getElementById('uaSkip') }));
+ok('D5 底栏不再有「跳过准备，直接执行工序」', D5.skip === false, JSON.stringify(D5));
+
+const D5b = await h.evaluate(() => {
+  const cb = document.querySelector('#ugRes .ug-res-row[data-res="web"] input[type="checkbox"]');
+  cb.checked = false; cb.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
+});
+await h.click('#ugNext');
+await wait(300);
+const D5c = await h.evaluate(() => ({
+  toasts: [...document.querySelectorAll('.semi-toast')].map(t => t.textContent),
+  s1: !document.getElementById('ugStep1').hidden,
+}));
+ok('D5b 未选分辨率点「下一步」→ toast 提醒且停在第一步', D5c.s1 && D5c.toasts.some(t => /分辨率/.test(t)), JSON.stringify(D5c));
+await h.evaluate(() => {
+  const cb = document.querySelector('#ugRes .ug-res-row[data-res="web"] input[type="checkbox"]');
+  cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true }));
+});
 
 /* 开始生成 → 生成页 */
 await h.goto('file:///' + BASE + '/cecoder-ui.html?id=0', { waitUntil: 'load' });

@@ -61,7 +61,7 @@ const A = await h.evaluate(() => {
     bsTxt: [...document.querySelectorAll('.ug-bs')].map(e => e.textContent.trim())
   };
 });
-ok('A1 主卡 1024 宽、卡头 78 高 #F7F7F7', A.cardW === 1024 && A.chH === 78 && A.chBg === 'rgb(247, 247, 247)', JSON.stringify([A.cardW, A.chH, A.chBg]));
+ok('A1 主卡 1024 宽、卡头 78 高 #F6F7F9', A.cardW === 1024 && A.chH === 78 && A.chBg === 'rgb(246, 247, 249)', JSON.stringify([A.cardW, A.chH, A.chBg]));
 /* 第 132 轮：卡头字号回到稿面 —— 标题 16/24·500（稿里 160×24），副标题 12/20 */
 ok('A2 卡头标题「第一步：页面基础设置」16/24·500', A.ctTxt === '第一步：页面基础设置' && A.ctFs === '16px/24px/500', A.ctTxt + ' ' + A.ctFs);
 ok('A3 卡头副标题「确认设计系统、生成终端与网页宽度。」12/20·#6B6B6B', A.csTxt === '确认设计系统、生成终端与网页宽度。' && A.csFs === '12px/20px' && A.csCol === 'rgb(107, 107, 107)', A.csTxt + ' ' + A.csFs + ' ' + A.csCol);

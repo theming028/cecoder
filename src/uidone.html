@@ -163,7 +163,8 @@
       <!-- ============================================================
            第 97 轮：中栏画布区（稿 4068:65598 浮层 / 4068:64885 画板 / 4138:57012 选中态 / 4068:57550 折叠键）
            底色 #F5F5F5 + 16px 田字网格（线已按要求再浅一倍：alpha .04）
-           左侧「页面层级和状态」是 240 定宽、上下拉通、与画布贴边的列，可折叠成左上角 32×32 浮键
+           左侧「页面层级和状态」是 240 定宽、上下拉通的浮层（绝对定位、不占画布宽度；第 149 轮），
+           可折叠成左上角 32×32 浮键；画板的左侧让位（--ud-panel-w + 24）与它同步过渡
            画板 1440×900 + 上方 12/20 画板名；可在画布内自由拖动；默认自适应缩放，工具栏 ± 自定义
            点画板 = 选中（1.6px 主色描边 + 四角 8×8 白色手柄），点空白 = 取消
            ============================================================ -->
@@ -435,25 +436,36 @@
         <!-- ============================================================
              第 107 轮：页面关系（稿 4168:57067）—— 灰底网格上摆所有产出页面卡，卡间连线表示交互；
              点某张卡 = 选中（1.6px 主色 + 实线框），与该卡没有交互关系的卡和线一起暗下去；
-             点地图空白处取消选中。5 张卡的位置/宽度取自稿：592×271 画布内 3 列 × 2 行
+             点地图空白处取消选中。5 张卡的位置/宽度取自稿：592×295 画布内 3 列 × 2 行
+             第 139 轮：改按新稿 4288:15425 —— 卡圆角 8 / 加 4px 12px 投影 / 标题下方加状态标签
+             （无变化·新增·更新·删除，带标签的卡 106 高、无标签的「填写个人信息」仍 82 高）
              ============================================================ -->
         <div class="ud-rel" id="udRel" hidden>
           <div class="ud-rel-map" id="udRelMap">
             <svg class="ud-rel-lines" id="udRelLines" aria-hidden="true"></svg>
-            <div class="ud-rel-card" data-id="login" style="left:189px;top:0;width:96px" role="button" tabindex="0" aria-label="账密登录页面">
-              <span class="ud-rel-t">账密登录</span><span class="ud-rel-p">/login</span>
+            <div class="ud-rel-card" data-id="login" style="left:189px;top:0;width:96px" role="button" tabindex="0" aria-label="账密登录页面，无变化">
+              <span class="ud-rel-t">账密登录</span>
+              <span class="ud-rel-badge is-same">无变化</span>
+              <span class="ud-rel-p">/login</span>
             </div>
-            <div class="ud-rel-card" data-id="gmail" style="left:420px;top:0;width:140px" role="button" tabindex="0" aria-label="Gmail 邮箱登录页面">
-              <span class="ud-rel-t">Gmail 邮箱登录</span><span class="ud-rel-p">/login/gmail</span>
+            <div class="ud-rel-card" data-id="gmail" style="left:420px;top:0;width:140px" role="button" tabindex="0" aria-label="Gmail 邮箱登录页面，新增">
+              <span class="ud-rel-t">Gmail 邮箱登录</span>
+              <span class="ud-rel-badge is-new">新增</span>
+              <span class="ud-rel-p">/login/gmail</span>
             </div>
             <div class="ud-rel-card" data-id="info" style="left:0;top:189px;width:124px" role="button" tabindex="0" aria-label="填写个人信息页面">
-              <span class="ud-rel-t">填写个人信息</span><span class="ud-rel-p">/account/info</span>
+              <span class="ud-rel-t">填写个人信息</span>
+              <span class="ud-rel-p">/account/info</span>
             </div>
-            <div class="ud-rel-card" data-id="appeal" style="left:189px;top:189px;width:131px" role="button" tabindex="0" aria-label="发起申诉页">
-              <span class="ud-rel-t">发起申诉页</span><span class="ud-rel-p">/account/appeal</span>
+            <div class="ud-rel-card" data-id="appeal" style="left:189px;top:189px;width:131px" role="button" tabindex="0" aria-label="发起申诉页，更新">
+              <span class="ud-rel-t">发起申诉页</span>
+              <span class="ud-rel-badge is-upd">更新</span>
+              <span class="ud-rel-p">/account/appeal</span>
             </div>
-            <div class="ud-rel-card" data-id="recovery" style="left:420px;top:189px;width:142px" role="button" tabindex="0" aria-label="账号恢复页">
-              <span class="ud-rel-t">账号恢复页</span><span class="ud-rel-p">/account/recovery</span>
+            <div class="ud-rel-card" data-id="recovery" style="left:420px;top:189px;width:142px" role="button" tabindex="0" aria-label="账号恢复页，删除">
+              <span class="ud-rel-t">账号恢复页</span>
+              <span class="ud-rel-badge is-del">删除</span>
+              <span class="ud-rel-p">/account/recovery</span>
             </div>
           </div>
         </div>

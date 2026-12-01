@@ -792,7 +792,8 @@
 
   /* ---------- 侧栏状态记忆（展开/收起 + 宽度） ---------- */
   var WS_KEY = 'cecoder.wsDrawer';
-  var WS_MIN = 300, WS_MAX = 720, WS_DEF = 320;
+  /* 第 150 轮：默认宽度取最小可拖宽度（300），不再比下限多 20 */
+  var WS_MIN = 300, WS_MAX = 720, WS_DEF = 300;
   /* 第 41 轮：左栏上限不再死守 480（原来拖到 480 就停，1440 下左右栏同开时中间面板被卡死）。
      第 43 轮修正：用户要的是「中间面板拖窄到 400 就到底」，所以把下限口径改成 400，
      并且左栏、右栏、窗口缩放三条路径共用同一个 pmMinW() —— 之前只给左栏设了 320，
@@ -1089,7 +1090,7 @@
   /* 第 32 轮：默认宽度改成「panel-main 的一半」（内容区宽 = panel 宽 - 已展开的左栏）；
      第 34 轮：上限放宽到 960 —— 1920 宽的屏上一半是 790，720 会把它截断；并且
      只有「用户真拖过」（manual）才记住手改宽度，历史遗留的 w 一律当默认值忽略 */
-  var RS_MIN = 280, RS_MAX = 960, RS_DEF = 320;
+  var RS_MIN = 280, RS_MAX = 960, RS_DEF = 280;
 
   function rsStore() {
     try { return JSON.parse(localStorage.getItem(RS_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -1107,7 +1108,9 @@
     if (ws && ws.classList.contains('is-open')) w -= ws.offsetWidth;
     return Math.max(0, w);
   }
-  function rsDefaultW() { return Math.max(RS_MIN, Math.min(RS_MAX, Math.round(rsBaseW() / 2))); }
+  /* 第 150 轮：默认宽度取最小可拖宽度（280），不再按「panel-main 的一半」——
+     用户仍可拖宽，拖过（manual）就按手改值记 */
+  function rsDefaultW() { return RS_MIN; }
   /* 第 43 轮：右栏也有上限 —— 拉宽右栏一样会把中间面板压窄，
      所以上限同样按「总宽 - 左栏 - 中间面板下限」算（is-chat 时下限 400）。 */
   function rsMaxW() {
@@ -1117,7 +1120,7 @@
     var wsW = (ws && ws.classList.contains('is-open')) ? ws.offsetWidth : 0;
     return Math.max(RS_MIN, Math.min(RS_MAX, Math.round(total - wsW - pmMinW())));
   }
-  /* 左栏展开/收起会改 panel-main 宽度 —— 没手动拖过就重新按「一半」算 */
+  /* 左栏展开/收起会改 panel-main 宽度 —— 没手动拖过就回到默认（最小可拖）宽度 */
   function rsManualW() { var s = rsStore(); return s.manual ? s.w : 0; }
   function rsFollow() { if (rsDrawer && !rsManualW()) rsSetWidth(rsDefaultW()); }
   function rsWidth() {
@@ -3098,6 +3101,8 @@
         var x = e.target.closest('.tk-x');
         var tab = e.target.closest('.tk-tab');
         if (!tab) return;
+        /* 第 141 轮：页签带 data-go 就是跨页入口（UI设计 ⇄ 一致性校验），直接换页不做选中态迁移 */
+        if (tab.getAttribute('data-go')) { location.href = tab.getAttribute('data-go'); return; }
         if (x) {                       /* 关闭：摘掉页签，选中态交给前一个（没有就退到第一个） */
           e.stopPropagation();
           var wasOn = tab.classList.contains('is-on');
@@ -3946,7 +3951,10 @@
     uiRender();
   }
   function uiShowStep2(on) { uiOnepage = false; uiStep = on ? 2 : 1; uiRender(); }
-  if (next) next.addEventListener('click', function () { uiShowStep2(true); });
+  if (next) next.addEventListener('click', function () {
+    if (!uiResPicked()) { tip('请先选择页面分辨率'); return; }
+    uiShowStep2(true);
+  });
 
   var uaBack = document.getElementById('uaBack');
   /* 一页式里没有「第二步」可回，这条键退回引导式第一步 */
@@ -3963,10 +3971,18 @@
   window.uiSetMode = uiSetMode;
   uiRender();
 
-  var uaSkip = document.getElementById('uaSkip');
-  if (uaSkip) uaSkip.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+  /* 第 147 轮：按用户要求去掉「跳过准备，直接执行工序」；分辨率改成必填 ——
+     两行（网页端 / 手机端）一个都没勾时，用组件里的 toast 提示，不放行 */
+  function uiResPicked() {
+    var res = document.getElementById('ugRes');
+    if (!res) return true;
+    return [].some.call(res.querySelectorAll('.ug-cbx input'), function (cb) { return cb.checked; });
+  }
   var uaStart = document.getElementById('uaStart');
-  if (uaStart) uaStart.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+  if (uaStart) uaStart.addEventListener('click', function () {
+    if (!uiResPicked()) { tip('请先选择页面分辨率'); return; }
+    location.href = 'cecoder-uigen.html';
+  });
 
   /* 空状态 → 有内容：真实产品里是走一遍智能检索，原型直接把检索结果与文件行挂出来 */
   var uaEmpty = document.getElementById('uaEmpty');
@@ -4264,15 +4280,15 @@
     });
   }
 
-  /* 生成中页：底栏「停止生成」回上一页；停留 10s 后自动进入独立的生成完成页
+  /* 生成中页：底栏「停止生成」回上一页；停留 5s 后自动进入独立的生成完成页（第 148 轮：10s → 5s）
      bfcache / 前进后退恢复时定时器状态会被带回，导致进来就是空的（看着像“偶发消失”），
      所以 pageshow(persisted) 时重置成生成中并重新计时 */
-  var GEN_MS = 10000;
+  var GEN_MS = 5000;
   var stopBtn = document.getElementById('ugStop');
   if (stopBtn) {
     var genView = document.getElementById('ugGen');
     var doneTimer = null, tickTimer = null;
-    /* 第 95 轮：按钮上带 10s 倒计时，两位补零（10→09→…），宽度不随秒数跳 */
+    /* 第 95 轮：按钮上带倒计时，两位补零（05→04→…），宽度不随秒数跳 */
     var setStopLabel = function (left) {
       var s = Math.max(0, Math.ceil(left / 1000));
       stopBtn.textContent = '停止生成（' + String(s).padStart(2, '0') + 's）';
@@ -4299,6 +4315,16 @@
      画板 800×400 默认按可用区域自适应（分辨率变了跟着缩），工具栏 ±25% 自定义
      点画板选中 / 点空白取消；左侧浮层可折叠
      ============================================================ */
+  /* 本块在全局 IIFE 之外（app.js 第 3199 行已闭合），拿不到里面的 toast()，自带一份 */
+  function udTip(msg) {
+    var wrap = document.getElementById('toastWrap');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'semi-toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1800);
+  }
   var udZoomVal = document.getElementById('udZoomVal');
   if (udZoomVal) {
     var udScroll = document.getElementById('udScroll');
@@ -4310,8 +4336,11 @@
     var udFitPct = function () {
       if (!udScroll) return 100;
       /* 滚动区两侧各留 24 内距、上下各 24，画板名再占 28
-         第 106 轮：编辑面板是浮层、不再占位，所以这里不再扣 256（扣了反而把画板缩小） */
-      var aw = udScroll.clientWidth - 48;
+         第 106 轮：编辑面板是浮层、不再占位，所以这里不再扣 256（扣了反而把画板缩小）
+         第 149 轮：「页面层级和状态」改成浮层后，舞台左侧永久让出 240 + 24（见 .ud-stage 的 --ud-pad-l），
+         这里必须同步扣掉 288，否则画板会算大、钻到左列底下去；
+         扣的是固定值，与左列开合无关 → 收起/展开时自适应比例不会变，画板不会跳。 */
+      var aw = udScroll.clientWidth - 288;
       var ah = udScroll.clientHeight - 48 - UD_LABEL;
       var fit = Math.min(aw / UD_W, ah / UD_H, 1);
       return Math.max(10, Math.round(fit * 100));
@@ -5094,10 +5123,9 @@
       udFold.setAttribute('data-tip', folded ? '展开' : '折叠');
       var cv = document.getElementById('udCanvas');
       if (cv) cv.classList.toggle('is-folded', folded);
-      /* 第 128 轮：折叠态不再脱流（absolute → relative + margin 贴左上），
-         宽/高/flex-basis/margin 全是可插值属性，两个方向都交给 CSS transition，
-         第 126 轮那套「同 tick 内联 32px + 双 rAF 松手」的补丁不再需要。 */
-      if (!udUser) udApplyZoom();
+      /* 第 129/149 轮：左列是绝对定位的浮层（宽/高/内距全在自身盒内过渡），
+         画布与画板的盒子一像素都不动 → 这里不再重算自适应比例
+         （重算虽然结果相同，但会在收起瞬间多一次样式重算，是旧版「闪一下」的帮凶）。 */
     });
 
     /* 第 125 轮：第 98 轮那段（.ud-page > .ud-tree-row，list.hidden = open）已合并到下面
@@ -5352,22 +5380,23 @@
       udRelRedraw();
     };
     /* 第 110 轮：地图铺满画布（画布够大时），卡片能拖到任意角落；
-       画布比稿的 592×271 还窄时退一步按比例整体缩小（否则卡片会互相压住）——
-       此时 map 固定 592×271，位移要按缩放比除回去 */
+       画布比稿的 592×295 还窄时退一步按比例整体缩小（否则卡片会互相压住）——
+       此时 map 固定 592×295，位移要按缩放比除回去。
+       第 139 轮：295 是加状态标签后的新稿尺寸（卡片 106 高，第二排 top 189） */
     var udRelPlaced = false;
     var udRelFit = function () {
       if (!udRel || !udRelMap) return;
       var aw = udRel.clientWidth - 48, ah = udRel.clientHeight - 48;
-      if (aw >= 592 && ah >= 271) {
+      if (aw >= 592 && ah >= 295) {
         udRelMap.style.flex = '1 1 auto';
         udRelMap.style.width = '';
         udRelMap.style.height = '';
         udRelMap.style.transform = '';
       } else {
-        var k = Math.max(.45, Math.min(aw / 592, ah / 271, 1));
+        var k = Math.max(.45, Math.min(aw / 592, ah / 295, 1));
         udRelMap.style.flex = '0 0 auto';
         udRelMap.style.width = '592px';
-        udRelMap.style.height = '271px';
+        udRelMap.style.height = '295px';
         udRelMap.style.transform = 'scale(' + k.toFixed(4) + ')';
       }
     };
@@ -5377,7 +5406,7 @@
       var mw = udRelMap.clientWidth, mh = udRelMap.clientHeight;
       if (!mw || !mh) return;
       var ox = Math.max(0, Math.round((mw - 592) / 2));
-      var oy = Math.max(0, Math.round((mh - 271) / 2));
+      var oy = Math.max(0, Math.round((mh - 295) / 2));
       Array.prototype.forEach.call(udRelMap.querySelectorAll('.ud-rel-card'), function (c) {
         if (c.dataset.bx == null) {
           c.dataset.bx = String(parseFloat(c.style.left) || 0);
@@ -5392,6 +5421,8 @@
       });
       udRelPlaced = true;
       udRelBuild();
+      /* 第 139 轮：换分辨率 / 窗口 resize 会重排卡片，选中态要跟着重算（原来只 build 不 pick，高亮线色会退回默认灰） */
+      if (udRelSel) udRelPick(udRelSel);
     };
     var udBlank = document.getElementById('uiBlank');
     var udSetView = function (v) {
@@ -5402,14 +5433,18 @@
         udCanvasBox.classList.toggle('is-prev', v === 'prev');
       }
       /* 预览视图要把工具条上的标注类键一起收起来（它们在 .ud-bar 里，不在画布内） */
-      if (udBlank) udBlank.classList.toggle('is-prev', v === 'prev');
+      if (udBlank) {
+        udBlank.classList.toggle('is-prev', v === 'prev');
+        /* 第 140 轮：页面关系整体收起 44px 工具条（版本 / 分辨率 / 缩放 / 标注对关系图无用） */
+        udBlank.classList.toggle('is-rel', v === 'rel');
+      }
       if (udRel) udRel.hidden = v !== 'rel';
       /* 换视图时把标注 / 编辑 / 框选状态全部收干净（预览视图本来就不许标注） */
       udExitAll(); udSel(false); udHideDom();
       if (v === 'board') udApplyZoom();
       if (v === 'rel') { udRelLayout(); udRelPick(null); }
     };
-    /* 第 108 轮：点关系图里任意空白处（含 592×271 地图之外的留白）都取消选中 */
+    /* 第 108 轮：点关系图里任意空白处（含 592×295 地图之外的留白）都取消选中 */
     if (udRel) {
       udRel.addEventListener('click', function (e) {
         var card = e.target.closest('.ud-rel-card');
@@ -5477,8 +5512,93 @@
   /* 第 95 轮：生成完成页底栏 —— 重新生成回生成中页，完成工序进任务页（工序 4） */
   var udRegen = document.getElementById('udRegen');
   if (udRegen) udRegen.addEventListener('click', function () { location.href = 'cecoder-uigen.html'; });
+  /* 第 147 轮：「完成工序」→ 弹「暂时无法完成工序」（稿 4270:13456，560×320）
+     原来直接跳任务页；现在先把缺件说清楚，再决定回编辑还是重新检查 */
+  var udModal = document.getElementById('udModal');
+  function closeUdModal() {
+    if (!udModal) return;
+    udModal.classList.remove('is-open');
+    udModal.setAttribute('aria-hidden', 'true');
+  }
   var udDone = document.getElementById('udDone');
-  if (udDone) udDone.addEventListener('click', function () { location.href = 'cecoder-task.html?id=0'; });
+  if (udDone) udDone.addEventListener('click', function () {
+    if (!udModal) { location.href = 'cecoder-task.html?id=0'; return; }
+    udModal.classList.add('is-open');
+    udModal.setAttribute('aria-hidden', 'false');
+  });
+  if (udModal) {
+    udModal.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-dm-close]')) closeUdModal();
+    });
+    udModal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); closeUdModal(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && udModal.classList.contains('is-open')) { e.stopPropagation(); closeUdModal(); }
+    });
+    var dmRetry = document.getElementById('dmRetry');
+    if (dmRetry) dmRetry.addEventListener('click', function () { closeUdModal(); udTip('仍缺少 1 项必要产物，请补齐后再试'); });
+    var dmDownload = document.getElementById('dmDownload');
+    if (dmDownload) dmDownload.addEventListener('click', function () { udTip('已开始下载 效能洞察-框架原型.html'); });
+    /* 第 151 轮：点它 = 把校验提示词就地发给右栏 AI，不跳页；
+       AI 在对话里带 5 秒倒计时跑完，再给出结论与「查看报告」入口 */
+    var CK_PROMPT = '请对当前任务第1轮UI设计文件.html执行原型与需求一致性校验，并生成原型需求一致性校验报告.md，保留差异和复验记录。';
+    var udAiVerify = function () {
+      var sc = document.getElementById('aiScroll');
+      if (!sc) return;
+      var hm = function () {
+        var d = new Date();
+        return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+      };
+      /* ① 用户消息：提示词 */
+      var u = document.createElement('div');
+      u.className = 'ai-msg is-user';
+      var ub = document.createElement('p');
+      ub.className = 'ai-bubble';
+      ub.textContent = CK_PROMPT;
+      u.appendChild(ub);
+      var um = document.createElement('div');
+      um.className = 'ai-meta';
+      var ut = document.createElement('span');
+      ut.className = 'ai-time';
+      ut.textContent = hm();
+      um.appendChild(ut);
+      u.appendChild(um);
+      sc.appendChild(u);
+
+      /* ② AI 消息：先「校验中 · 预计剩余 N 秒」，5 秒后出结论与入口 */
+      var a = document.createElement('div');
+      a.className = 'ai-msg is-ai';
+      a.innerHTML = '<div class="ai-who"><span class="ai-avatar" aria-hidden="true">C</span>Cecoder</div>'
+        + '<div class="ai-card">'
+        + '<p class="ai-p">正在对「第1轮UI设计文件.html」逐条比对需求条目与页面实现，生成差异清单与复验记录。</p>'
+        + '<p class="ai-p is-tight ai-ck-run"><span class="ai-ck-dot" aria-hidden="true"></span><span class="ai-ck-txt">校验中 · 预计剩余 5 秒</span></p>'
+        + '<button class="ai-cklink" type="button" hidden>查看一致性校验报告 →</button>'
+        + '</div>';
+      sc.appendChild(a);
+      sc.scrollTop = sc.scrollHeight;
+
+      var txt = a.querySelector('.ai-ck-txt');
+      var link = a.querySelector('.ai-cklink');
+      var left = 5;
+      var iv = setInterval(function () {
+        left -= 1;
+        if (left > 0) { txt.textContent = '校验中 · 预计剩余 ' + left + ' 秒'; return; }
+        clearInterval(iv);
+        txt.textContent = '校验完成：共 5 项差异（严重 2 项），已生成 原型需求一致性校验报告.md';
+        var dot = a.querySelector('.ai-ck-dot');
+        if (dot) dot.style.display = 'none';   /* 跑完就停掉呼吸点，别再闪 */
+        link.hidden = false;
+        sc.scrollTop = sc.scrollHeight;
+      }, 1000);
+      link.addEventListener('click', function () { location.href = 'cecoder-consistency.html'; });
+    };
+    var dmVerify = document.getElementById('dmVerify');
+    if (dmVerify) dmVerify.addEventListener('click', function () {
+      closeUdModal();
+      udAiVerify();
+    });
+  }
 
   /* ---------- 第 131 轮：页面分辨率两行各自独立 ----------
      勾「网页端」才启用网页端那行的 1280/1440/1920；勾「手机端」才启用 440x956 / 412x915。
@@ -5878,5 +5998,76 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
     else if (!rmq.matches && !raf && (rockets.length || parts.length)) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  });
+})();
+
+/* ============================================================
+   第 141 轮：一致性校验页三态 —— 空态 → 校验中（5s）→ 报告
+   校验中的环是「UI 界面生成中」那一个（CSS 常驻旋转），JS 只管三态与计时
+   ============================================================ */
+(function () {
+  var blank = document.getElementById('ckBlank');
+  if (!blank) return;
+  var idle = document.getElementById('ckIdle');
+  var loading = document.getElementById('ckLoading');
+  var report = document.getElementById('ckReport');
+  var startBtn = document.getElementById('ckStart');
+  var againBtn = document.getElementById('ckAgain');
+  var timeEl = document.getElementById('ckRepTime');
+  var CK_MS = 5000;
+  var timer = 0;
+
+  var show = function (which) {
+    idle.hidden = which !== 'idle';
+    loading.hidden = which !== 'loading';
+    report.hidden = which !== 'report';
+    blank.setAttribute('data-ck-state', which);
+  };
+  var stamp = function () {
+    if (!timeEl) return;
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    timeEl.textContent = '报告生成于 ' + d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate())
+      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  };
+  var cdEl = document.getElementById('ckCd');
+  var cdTimer = 0;
+  var run = function () {
+    clearTimeout(timer);
+    clearInterval(cdTimer);
+    show('loading');
+    /* 第 151 轮：校验中给 5 秒倒计时（5 → 1），与 5s 的 CK_MS 同一时钟 */
+    if (cdEl) {
+      var left = Math.round(CK_MS / 1000);
+      cdEl.textContent = '预计剩余 ' + left + ' 秒';
+      cdTimer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { clearInterval(cdTimer); return; }
+        cdEl.textContent = '预计剩余 ' + left + ' 秒';
+      }, 1000);
+    }
+    timer = setTimeout(function () {
+      clearInterval(cdTimer);
+      stamp();
+      show('report');
+      var body = report.querySelector('.ck-rep-body');
+      if (body) body.scrollTop = 0;
+    }, CK_MS);
+  };
+
+  if (startBtn) startBtn.addEventListener('click', run);
+  if (againBtn) againBtn.addEventListener('click', run);
+})();
+
+/* ============================================================
+   第 141 轮：工序页签跨页跳转 —— 带 data-go 的页签（UI设计 ⇄ 一致性校验）
+   单独成 IIFE，不依赖任务页那段页签逻辑的生效条件
+   ============================================================ */
+(function () {
+  var tabs = document.querySelectorAll('.task-tabs .tk-tab[data-go]');
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.addEventListener('click', function () {
+      var go = t.getAttribute('data-go');
+      if (go) location.href = go;
+    });
   });
 })();

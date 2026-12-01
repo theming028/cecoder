@@ -115,7 +115,7 @@ const bg = await p.evaluate(() => {
   document.getElementById('syncModal').classList.remove('is-open');
   return { stg: a, sync: b2 };
 });
-ok('E1 设置左栏有浅灰底（#F7F7F7）', bg.stg === 'rgb(247, 247, 247)', bg.stg);
+ok('E1 设置左栏有浅灰底（#F6F7F9）', bg.stg === 'rgb(246, 247, 249)', bg.stg);
 ok('E2 与「云端任务同步」弹窗左栏同色', bg.stg === bg.sync, JSON.stringify(bg));
 ok('E3 弹窗无报错', p.__e.length === 0, p.__e.join(' | '));
 await p.close();

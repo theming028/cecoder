@@ -75,7 +75,7 @@ ok('A2 顶部行 640×32 靠右、标题 20/500/28', g.top[2] === 640 && g.top[3
 ok('A3 「退出引导，返回一页式」172×32、白底 1px #E5E5E5', g.exit[2] === 172 && g.exit[3] === 32 && /rgb\(229, 229, 229\) 0px 0px 0px 1px inset/.test(g.exitSh), JSON.stringify(g.exit) + ' ' + g.exitSh);
 /* 第 131 轮：内容变多，卡高不再固定 478（自适应，实测 ~700） */
 ok('A4 主卡 1024 宽、白底 1px #E5E5E5', g.card[2] === 1024 && g.card[3] >= 500, JSON.stringify(g.card));
-ok('A5 卡头 78 高、#F7F7F7 底、左右上与底边各 1px #E5E5E5（稿矩形 569 自带三边描边）', g.ch[3] === 78 && g.chBg === 'rgb(247, 247, 247)' && /rgb\(229, 229, 229\) 1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) -1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px 1px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px -1px 0px 0px inset/.test(g.chSh), g.ch[3] + ' ' + g.chBg + ' ' + g.chSh);
+ok('A5 卡头 78 高、#F6F7F9 底、左右上与底边各 1px #E5E5E5（稿矩形 569 自带三边描边）', g.ch[3] === 78 && g.chBg === 'rgb(246, 247, 249)' && /rgb\(229, 229, 229\) 1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) -1px 0px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px 1px 0px 0px inset/.test(g.chSh) && /rgb\(229, 229, 229\) 0px -1px 0px 0px inset/.test(g.chSh), g.ch[3] + ' ' + g.chBg + ' ' + g.chSh);
 /* 第 132 轮：卡头字号按稿校正为 16/24 + 12/20（131 轮误把 lineHeight 当成了 size） */
 ok('A6 卡头标题 16/500、副标题 12/400 #6B6B6B', g.ct === '16px/500' && g.cs_ === '12px/rgb(107, 107, 107)', g.ct + ' ' + g.cs_);
 ok('A7 卡头不再有「第 1 / 2 步」药丸（第 131 轮按稿去掉）', g.stepGone === true);

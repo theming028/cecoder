@@ -101,7 +101,7 @@ const tints = await p.evaluate(() => {
   return { open: q('.wd-grp.is-open .wd-grp-head'), closed: q('.wd-grp:not(.is-open) .wd-grp-head') };
 });
 ok('展开分组白底 #FFFFFF（第 44 轮稿面反转）', tints.open === 'rgb(255, 255, 255)', tints.open);
-ok('折叠分组灰底 #F7F7F7（第 44 轮稿面反转）', tints.closed === 'rgb(247, 247, 247)', tints.closed);
+ok('折叠分组灰底 #F6F7F9（第 44 轮稿面反转）', tints.closed === 'rgb(246, 247, 249)', tints.closed);
 
 /* 8 · 卡片选中 */
 await p.evaluate(() => document.querySelectorAll('.wd-card')[2].click());

@@ -17,8 +17,9 @@
   --cds-line-strong: #E5E5E5;    /* 输入卡描边 */
   --cds-line-hover: #C9C9C9;     /* 输入卡激活态描边 */
   --cds-line-dashed: #C9C9C9;    /* 虚线占位框 */
-  --cds-surface-subtle: #F7F7F7; /* 场景卡底色 */
+  --cds-surface-subtle: #F6F7F9; /* 浅灰底：场景卡 / 栏底 / 卡头 / 折叠行 / 行 hover */
   --cds-surface-inset: #F2F2F2;  /* 输入区背板 */
+  --cds-surface-canvas: #F5F5F5; /* 画布/画板灰底（设计画布 .ud-canvas 与校验报告底同源） */
   --cds-seg-track: #D4DDE7;      /* 分段控件轨道 */
   --cds-seg-divider: #C8D3DF;    /* 分段控件分隔线 */
   /* 第 65 轮：字体名不在此处声明 —— 见 body 的 font-family: var(--cds-font-family)
@@ -528,7 +529,7 @@ button { font-family: inherit; border: 0; background: none; padding: 0; cursor: 
   .hero-title .ch { opacity: 1; transform: none; filter: none; -webkit-text-fill-color: currentColor; background: none; }
 }
 
-/* ===== 场景卡：idle 860x80 / 看板 860x192 / 折叠 860x60 底 #F7F7F7 描边 #EEEEEE ===== */
+/* ===== 场景卡：idle 860x80 / 看板 860x192 / 折叠 860x60 底 #F6F7F9 描边 #EEEEEE ===== */
 .scene {
   position: relative; margin-top: 24px; flex: 0 0 auto; height: 80px;
   background: var(--cds-surface-subtle); border: 1px solid var(--cds-fill);
@@ -546,7 +547,7 @@ button { font-family: inherit; border: 0; background: none; padding: 0; cursor: 
   transition: opacity .16s var(--cds-motion-ease);
 }
 /* hover 真值（layers/scene-hover.json · 容器 1483）：
-   底 #F7F7F7 → #F5F8FF(colorPrimaryBlue1)，1px 描边 #EEEEEE → #B4C9FC(colorPrimaryBlue3)。
+   底 #F6F7F9 → #F5F8FF(colorPrimaryBlue1)，1px 描边 #EEEEEE → #B4C9FC(colorPrimaryBlue3)。
    无投影、无位移、无右侧箭头——稿件里只有一个 Hand 光标实例。 */
 .scene[data-state="idle"]:hover, .scene[data-state="idle"]:focus-within {
   background: var(--cds-blue-1);
@@ -794,7 +795,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 
 /* ============================================================
    工作台「选择子项」容器（layers/ws-general.json · dy2983:48726 · 860×56）
-   bg #F7F7F7 · 1px #EEEEEE · r8 · 内边距 12/8 · 左侧「选择子项」14/22·500 ·
+   bg #F6F7F9 · 1px #EEEEEE · r8 · 内边距 12/8 · 左侧「选择子项」14/22·500 ·
    子项 chip 高 32（padding 0 12 · 1px 描边 · r4 · 14/24）：选中 #F5F8FF/#C7D7FC，未选 #FFF/#E5E5E5 ·
    右侧关闭 24×24 @(828,8)
    ============================================================ */
@@ -804,7 +805,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
   position: relative;
   display: flex; align-items: center; gap: 12px;
   height: 56px; margin-top: 8px; padding: 0 12px;
-  background: #F7F7F7; border-radius: 8px;
+  background: var(--cds-surface-subtle); border-radius: 8px;
   /* 用 inset 阴影当 1px 描边：不占布局宽度，内容才能精确落在稿件坐标 (12,17) */
   box-shadow: inset 0 0 0 1px #EEEEEE;
 }
@@ -831,7 +832,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 
 /* ============================================================
    快速任务「推荐工序」容器（layers/quick-flow.json · 2960:44863 · 860×82）
-   bg #F7F7F7 · 1px #EEEEEE · r8 · padding 12 ·
+   bg #F6F7F9 · 1px #EEEEEE · r8 · padding 12 ·
    标题「技术任务 · N 道」12/22 #1F1F1F + 「推荐工序」12/22 #868686（间距 4）@ (12,12) ·
    工序条 @ (12,46) 836×24：chip 高 24（padding 0 8 · r4 · 白底 + 0 1px 2px rgba(0,0,0,.08) · 12/22），
    间隔箭头 16×16，间距 2；选中项字 #1F1F1F，其余 #868686；右侧编辑/关闭 24×24 @(800,8)/(828,8)
@@ -840,7 +841,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 .qf-slot.is-open { height: 90px; }
 .qf-bar {
   position: relative; height: 82px; margin-top: 8px; padding: 12px;
-  background: #F7F7F7; border-radius: 8px;
+  background: var(--cds-surface-subtle); border-radius: 8px;
   box-shadow: inset 0 0 0 1px #EEEEEE;
 }
 .qf-head { display: flex; align-items: center; gap: 4px; height: 22px; }
@@ -911,7 +912,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
   flex: 0 0 256px; width: 256px; padding: 12px;
   display: flex; flex-direction: column; gap: 2px;
   /* 第 41 轮：左栏补浅灰底，与「云端任务同步」弹窗的 .cm-left 一致 */
-  background: #F7F7F7;
+  background: var(--cds-surface-subtle);
   box-shadow: inset -1px 0 0 0 #EBECED;
 }
 .stg-nav-k { padding: 8px 12px 6px; font-size: 12px; line-height: 18px; color: var(--cds-text-tertiary); }
@@ -1432,6 +1433,10 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
   --cds-danger-1: #FFECE8;
   --cds-danger-2: #FDCDC5;
   --cds-danger-6: #F53F3F;
+  /* 第 139 轮：页面状态标签用的绿阶（稿 4288:15425「新增」） */
+  --cds-success-1: #ECF7EC;
+  --cds-success-2: #D0F0D1;
+  --cds-success-6: #30953B;
   --cds-orangered-1: #FFF3E8;
   --cds-orangered-2: #FDDDC3;
   --cds-orangered-6: #F77234;
@@ -1441,9 +1446,10 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
    宽度可由右侧把手在 300~480 之间拖拽（默认 320） */
 .ws-drawer {
   position: relative; flex: 0 0 auto; width: 0; height: 100%; z-index: 2;
-  --ws-w: 320px;
-  /* 第 44 轮：稿面整栏是 #F7F7F7 的浅灰底（原来纯白），收起/展开靠右侧 1px 线分隔 */
-  background: #F7F7F7; overflow: hidden; visibility: hidden;
+  /* 第 150 轮：默认 = 最小可拖宽度 300（原 320），拖拽下限不变 */
+  --ws-w: 300px;
+  /* 第 44 轮：稿面整栏是 #F6F7F9 的浅灰底（原来纯白），收起/展开靠右侧 1px 线分隔 */
+  background: var(--cds-surface-subtle); overflow: hidden; visibility: hidden;
   transition: width .26s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .26s;
 }
 .ws-drawer.is-open {
@@ -1469,7 +1475,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 .wd-head {
   flex: 0 0 44px; height: 44px; padding: 0 16px;
   display: flex; align-items: center; justify-content: space-between;
-  background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #EBECED;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #EBECED;
 }
 .wd-title { margin: 0; font-size: 14px; line-height: 22px; font-weight: 500; color: var(--cds-text-primary); }
 .wd-acts { display: flex; align-items: center; }
@@ -1483,7 +1489,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 .wd-collapse {
   display: inline-flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; margin-left: 16px; border-radius: 4px;
-  /* 第 45 轮：默认透明（栏底已经是 #F7F7F7，白底会突出一块）；hover 比栏底深一级 */
+  /* 第 45 轮：默认透明（栏底已经是 #F6F7F9，白底会突出一块）；hover 比栏底深一级 */
   color: var(--cds-text-primary); background: transparent;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
@@ -1700,14 +1706,14 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 .wd-grp.is-open + .wd-grp { margin-top: 0; }
 /* 第 59 轮：去掉分组体与上面分组行之间的 12px 段落间距（用户要求，与折叠分组一致贴齐） */
 /* 第 44 轮（稿 3292:53926）：分组行改「通栏」—— 稿里 320 宽、x=0，不再跟着内容缩进 16；
-   卡片仍是 288（左右各缩 16）。折叠行 = 灰底 #F7F7F7 + 上下两条 1px 线（相邻行叠 1px 合成一条）；
+   卡片仍是 288（左右各缩 16）。折叠行 = 灰底 #F6F7F9 + 上下两条 1px 线（相邻行叠 1px 合成一条）；
    展开行 = 白底 + 只有上线，和下面白色的分组体连成一张卡。
    第 45 轮：左右内距按稿统一成 12（稿里 Link 88x22@12,7、计数贴 300→308 收口）；
    箭头 14 盒 + 2 间距共 16，文字仍落在 28，与卡片标题（16+12）左对齐。 */
 .wd-grp-head {
   display: flex; align-items: center; width: auto; height: 36px;
   margin: 0 -16px; padding: 0 12px;
-  background: #F7F7F7;
+  background: var(--cds-surface-subtle);
   box-shadow: inset 0 1px 0 0 #EBECED, inset 0 -1px 0 0 #EBECED;
   text-align: left;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
@@ -1799,15 +1805,15 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
   position: relative;
   display: block; width: 100%; margin-top: 4px; padding: 12px; background: #FFFFFF; text-align: left;
   cursor: pointer; border-radius: 4px;
-  /* 第 59 轮：未选中卡片在白卡与 #F7F7F7 栏底之间补一道 1px 压线，避免白块糊在浅灰底上 */
+  /* 第 59 轮：未选中卡片在白卡与 #F6F7F9 栏底之间补一道 1px 压线，避免白块糊在浅灰底上 */
   border: 1px solid #EEEEEE;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
 .wd-newtask + .wd-card { margin-top: 8px; }
 .wd-card:hover, .wd-card:focus-visible { background: var(--cds-surface-subtle); }
 /* 选中态：稿里「登录失败时未提示信息」那张卡是 #3770F7 @11%（288x80 r4），
-   压在白底上约等于 #E9EFFE，比 hover 的 #F7F7F7 更明确地"被选中" */
-/* 选中态：稿 3332:53051 —— 底 #E9FFFE→#E9EFFE，边 #B4C9FC（比 hover 的 #F7F7F7 更明确地"被选中"）
+   压在白底上约等于 #E9EFFE，比 hover 的 #F6F7F9 更明确地"被选中" */
+/* 选中态：稿 3332:53051 —— 底 #E9FFFE→#E9EFFE，边 #B4C9FC（比 hover 的 #F6F7F9 更明确地"被选中"）
    第 60 轮：蓝系卡边框加粗到 1.6 —— border 1px + inset 0.6px 同色，合成一条 1.6 的实线，
    不走 border-width:1.6px，避免 1x 屏把小数边框舍成 1 或 2 产生跳动 */
 .wd-card.is-sel { background: #E9EFFE; border-color: #B4C9FC; box-shadow: inset 0 0 0 .6px #B4C9FC; }
@@ -1824,7 +1830,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
    底仍是 #FFF7E8，边不再用 border 画 —— border 置透明只留 1px 占位，
    虚线交给 ::after（inset:-1px 正好落回那一圈边框）上的四条重复渐变，
    再用 background-position 平移一个周期，0.7s 一圈即"走马灯"。
-   线色比原 1px 实线 #FFE4BA 深一档（#FFB259）：浅奶油色在 #FFF7E8 卡与 #F7F7F7 栏底之间
+   线色比原 1px 实线 #FFE4BA 深一档（#FFB259）：浅奶油色在 #FFF7E8 卡与 #F6F7F9 栏底之间
    几乎看不出位移，虚线不动就等于没做。
    第 61 轮：4/4 的短划线改点阵 —— 用 radial-gradient 画 2px 圆点，点距 6（点 2 + 空 4），
    四边各铺一块「一个点」的 tile 循环平铺；线宽跟着从 1 加到 2，否则 2px 的圆点会被 1px 的
@@ -1972,7 +1978,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 @media (prefers-reduced-motion: reduce) { .wd-spin { animation: none; } }
 /* ============================================================
    云端任务同步 · 模态（layers/modal-a.json · 2983:54273 · 1080×804）
-   头 48 / 体 700（左栏 320 #F7F7F7 满贴 + 右详情 680）/ 脚 56
+   头 48 / 体 700（左栏 320 #F6F7F9 满贴 + 右详情 680）/ 脚 56
    ============================================================ */
 /* 第 12 轮：模态改为 panel 的绝对定位子层（不再 fixed 到视口），
    由 panel 的 overflow:hidden 裁切 —— 蒙层只能盖住窗口面板，永不溢出到顶栏/画框外 */
@@ -2024,7 +2030,7 @@ body[data-page="home"] .toolbar .tb-div { margin: 0 12px; }
 /* -- 体 -- */
 .cm-body { flex: 1 1 auto; min-height: 0; display: flex; }
 /* 稿：矩形 541 · 320×700 · effect_dc43:0488 = inset -1px 0 0 #EBECED（左栏右缘整条） */
-.cm-left { flex: 0 0 320px; width: 320px; background: #F7F7F7; display: flex; flex-direction: column; min-height: 0; box-shadow: inset -1px 0 0 0 #EBECED; }
+.cm-left { flex: 0 0 320px; width: 320px; background: var(--cds-surface-subtle); display: flex; flex-direction: column; min-height: 0; box-shadow: inset -1px 0 0 0 #EBECED; }
 .cm-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px; scrollbar-width: thin; }
 .cm-list::-webkit-scrollbar { width: 6px; }
 .cm-list::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .16); border-radius: 6px; }
@@ -2201,9 +2207,10 @@ body[data-page="task"] .stage > .version { display: none; }
 /* ---- 2 右栏：panel 内最后一个 flex 子项，宽度 0 → var(--rs-w) ---- */
 .rs-drawer {
   position: relative; flex: 0 0 auto; width: 0; height: 100%; z-index: 2;
-  --rs-w: 320px;
-  /* 第 44 轮：稿面右栏同为 #F7F7F7 浅灰底 */
-  background: #F7F7F7; overflow: hidden; visibility: hidden;
+  /* 第 150 轮：默认 = 最小可拖宽度 280（原 320） */
+  --rs-w: 280px;
+  /* 第 44 轮：稿面右栏同为 #F6F7F9 浅灰底 */
+  background: var(--cds-surface-subtle); overflow: hidden; visibility: hidden;
   transition: width .26s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .26s;
 }
 .rs-drawer.is-open {
@@ -2609,7 +2616,7 @@ body.is-focus .ws-drawer {
               visibility 0s linear .16s;
 }
 body.is-focus .ws-drawer.is-peek {
-  width: var(--ws-w, 320px); visibility: visible;
+  width: var(--ws-w, 300px); visibility: visible;
   box-shadow: 2px 0 16px rgba(0, 0, 0, .12), 1px 0 0 0 #EBECED;
   transition: width .16s cubic-bezier(.2, .8, .2, 1), box-shadow .16s var(--cds-motion-ease),
               visibility 0s;
@@ -2727,7 +2734,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 .tp-step {
   flex: 1 1 0; min-width: 0; height: 56px; padding: 0 20px;
   display: flex; align-items: center; gap: 8px; text-align: left;
-  border-radius: 4px; background: #F7F7F7; box-shadow: inset 0 0 0 1px #EEEEEE;
+  border-radius: 4px; background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #EEEEEE;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease),
               box-shadow var(--cds-motion-duration) var(--cds-motion-ease);
 }
@@ -2772,7 +2779,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   margin: 20px 0 40px; display: flex; flex-direction: column;
   border: 1px solid #EEEEEE; border-radius: 4px; background: #FFFFFF; overflow: hidden;
 }
-.tp-body-head { flex: 0 0 36px; background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #EEEEEE; }
+.tp-body-head { flex: 0 0 36px; background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #EEEEEE; }
 .tp-body-in { padding: 20px 30px 20px; }
 .tp-body.is-closed .tp-body-in { display: none; }
 
@@ -2810,7 +2817,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   outline: none; border-color: transparent; box-shadow: var(--cds-focus-ring);
 }
 
-/* 可折叠容器的标题栏（稿：36 高 #F7F7F7 + 下沿 #EEEEEE，箭头在 12、文字在 18） */
+/* 可折叠容器的标题栏（稿：36 高 #F6F7F9 + 下沿 #EEEEEE，箭头在 12、文字在 18） */
 .tp-sect {
   display: flex; align-items: center; gap: 4px; width: 100%; height: 36px;
   padding: 0 12px; text-align: left; background: transparent; border-radius: 0;
@@ -2838,7 +2845,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   transition: grid-template-rows .26s cubic-bezier(.22, .85, .2, 1);
 }
 .tp-files.is-closed { grid-template-rows: 36px 0fr; }
-.tp-files-head { background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #EEEEEE; }
+.tp-files-head { background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #EEEEEE; }
 /* 折叠时头栏是整块卡片的收口，下沿分隔线没有下文可隔，去掉（与「参考代码源」同规则） */
 .tp-files.is-closed .tp-files-head { box-shadow: none; }
 .tp-files-in {
@@ -2871,7 +2878,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 }
 /* 第 64 轮：色系归位 —— 「建议补充」下的行才是暖黄（提醒待补），
    「已就绪」下的 is-ai 行回中性灰（已就绪的资产不再抢注意力） */
-.tp-file-row.is-ai { background: #F7F7F7; border-color: #EEEEEE; }
+.tp-file-row.is-ai { background: var(--cds-surface-subtle); border-color: #EEEEEE; }
 .tp-file-name { min-width: 0; font-size: 14px; line-height: 22px; color: var(--cds-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tp-file-tag {
   flex: 0 0 auto; margin-left: 8px; padding: 2px 4px; border-radius: 3px;
@@ -2900,7 +2907,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   transition: grid-template-rows .26s cubic-bezier(.22, .85, .2, 1);
 }
 .tp-ref.is-closed { grid-template-rows: 36px 0fr; }
-.tp-ref-head { background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #EEEEEE; }
+.tp-ref-head { background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #EEEEEE; }
 .tp-ref.is-closed .tp-ref-head { box-shadow: none; }
 .tp-ref-sub {
   margin-left: auto; padding-left: 12px;
@@ -2920,10 +2927,10 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 }
 .tp-ref-tip { margin: 20px 0 12px; font-size: 14px; line-height: 22px; color: #868686; }
 
-/* 选择条：994×80（#F7F7F7 / #E5E5E5，内距 12） */
+/* 选择条：994×80（#F6F7F9 / #E5E5E5，内距 12） */
 .tp-pick {
   padding: 12px; margin-bottom: 16px;
-  border: 1px solid #E5E5E5; border-radius: 4px; background: #F7F7F7;
+  border: 1px solid #E5E5E5; border-radius: 4px; background: var(--cds-surface-subtle);
 }
 .tp-pick-row { display: flex; align-items: center; gap: 12px; height: 32px; }
 .tp-sel {
@@ -2987,7 +2994,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   margin-bottom: 12px; border: 1px solid #EEEEEE; border-radius: 4px;
   background: #FFFFFF; overflow: hidden;
 }
-.tp-repo-head { display: flex; align-items: center; height: 36px; background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #EEEEEE; }
+.tp-repo-head { display: flex; align-items: center; height: 36px; background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #EEEEEE; }
 /* 服务端代码源折叠时同理：头栏下沿不再画分隔线 */
 .tp-repo.is-closed .tp-repo-head { box-shadow: none; }
 .tp-repo-head .tp-sect { flex: 1 1 auto; width: auto; height: 36px; padding-right: 0; }
@@ -3037,7 +3044,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 .tp-src { display: flex; flex-direction: column; gap: 12px; }
 .tp-src-row {
   display: flex; align-items: center; height: 36px;
-  border: 1px solid #EEEEEE; border-radius: 4px; background: #F7F7F7;
+  border: 1px solid #EEEEEE; border-radius: 4px; background: var(--cds-surface-subtle);
 }
 .tp-src-row.is-on { background: #F5F8FF; border-color: #DAE4FE; }
 .tp-src-t { flex: 1 1 auto; width: auto; height: 34px; padding-right: 0; }
@@ -3271,9 +3278,9 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
    - 作为 .panel 的第三个 flex 子项，展开时挤压 .panel-main（与左抽屉同一套「挤压不浮层」）
    - 收起 = flex-basis/width 归零 + 内容淡出；入口按钮 .tt-ai 长在工具条 tt-now 右侧
    ============================================================ */
-/* 宽度变量挂在 .cds-frame 上：右栏和右下悬浮球都要读它（球要往左让位） */
-.cds-frame { --ai-w: 450px; }
-@media (max-width: 1360px) { .cds-frame { --ai-w: 400px; } }
+/* 宽度变量挂在 .cds-frame 上：右栏和右下悬浮球都要读它（球要往左让位）
+   第 150 轮：默认 = 最小可拖宽度 400（原 450），窄屏同样收在 400 */
+.cds-frame { --ai-w: 400px; }
 
 .ai-side {
   position: relative;
@@ -3342,7 +3349,8 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 /* 用户消息：右对齐气泡，右下角收成 2 */
 .ai-msg.is-user { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-end; }
 .ai-bubble {
-  max-width: 320px; margin: 0; padding: 9px 12px;
+  /* 第 150 轮：右栏默认收窄到 400，气泡上限跟着栏宽收，避免顶到边 */
+  max-width: min(320px, 92%); margin: 0; padding: 9px 12px;
   background: var(--cds-blue-2); border-radius: 6px 6px 2px 6px;
   font-size: 14px; line-height: 22px; color: var(--cds-text-primary);
 }
@@ -3393,7 +3401,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 .ai-shot:focus-visible { outline: none; border-color: var(--cds-color-primary); }
 .ai-shot.is-more { cursor: pointer; }
 
-/* 第 69 轮：稿里是 56 高的卡片（1px #EEEEEE 边框 + #F7F7F7 底 + 4 圆角），
+/* 第 69 轮：稿里是 56 高的卡片（1px #EEEEEE 边框 + #F6F7F9 底 + 4 圆角），
    图标与文字之间还有一条 1×24 的 #C9C9C9 竖分割线；整卡可点，打开文档详情 */
 .ai-file {
   width: 100%; border: 0; text-align: left; cursor: pointer;
@@ -3428,7 +3436,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   transition: border-color var(--cds-motion-duration) var(--cds-motion-ease);
 }
 .ai-input:focus-within { border-color: var(--cds-color-primary); }
-/* 第 69 轮：附件从一张贴图改成两个独立 56×56 框（1px #E5E5E5 + #F7F7F7 底），
+/* 第 69 轮：附件从一张贴图改成两个独立 56×56 框（1px #E5E5E5 + #F6F7F9 底），
    图按 contain 居中（稿里 1 张横向 88×50、1 张方形 88×88），各带一个 × 可单删 */
 .ai-atts { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
 .ai-atts[hidden] { display: none; }
@@ -3474,7 +3482,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 }
 .ai-ta:empty::before { content: attr(data-ph); color: #868686; }
 .ai-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-.ai-row-l, .ai-row-r { display: flex; align-items: center; gap: 6px; }
+.ai-row-l, .ai-row-r { display: flex; align-items: center; gap: 4px; }
 .ai-row-r { gap: 8px; }
 .ai-round {
   width: 32px; height: 32px; border-radius: 50%;
@@ -3487,6 +3495,8 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 .ai-round:hover { background: var(--cds-surface-subtle); color: var(--cds-text-primary); }
 .ai-pill {
   display: inline-flex; align-items: center; gap: 4px;
+  /* 第 150 轮：右栏默认 400，底部一行必须不折行 */
+  flex: 0 0 auto; white-space: nowrap;
   height: 32px; padding: 0 12px; border-radius: 32px;
   font-size: 14px; line-height: 19px; color: #6B6B6B; background: #FFFFFF;
   box-shadow: inset 0 0 0 1px var(--cds-line-strong);
@@ -3496,6 +3506,7 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
 .ai-pill:hover { background: var(--cds-surface-subtle); color: var(--cds-text-primary); }
 .ai-model {
   display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 4px;
+  flex: 0 0 auto; white-space: nowrap;
   font-size: 14px; line-height: 22px; color: var(--cds-text-primary); background: transparent;
   transition: color var(--cds-motion-duration) var(--cds-motion-ease);
 }
@@ -3508,6 +3519,22 @@ body.is-focus[data-page="task"] .tp-wrap { top: 40px; }
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
 .ai-send:hover { background: #0A57D0; }
+
+
+/* 第 151 轮：「完成工序 → 发送给 AI 进行一致性校验」就地跑在右栏对话里 —— 状态行 + 呼吸点 + 报告入口 */
+.ai-ck-run { display: flex; align-items: center; gap: 6px; color: #868686; font-variant-numeric: tabular-nums; }
+.ai-ck-dot {
+  flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cds-color-primary);
+  animation: aiCkPulse 1s ease-in-out infinite;
+}
+@keyframes aiCkPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+.ai-cklink {
+  margin-top: 8px; padding: 0; background: none;
+  font-size: 14px; line-height: 22px; color: var(--cds-color-primary);
+}
+.ai-cklink:hover { text-decoration: underline; }
+.ai-cklink[hidden] { display: none; }
 
 /* ---- 工具条入口：AI 协作（收起后才出现，外观同「任务证据链」） ---- */
 .tt-ai {
@@ -3725,11 +3752,11 @@ body[data-page="summary"] .panel-main.is-steps-off .sum-wrap { top: 44px; }
 .sum-h-line { flex: 1 1 0; height: 1px; background: #E5E5E5; }
 .sum-h-txt { font-size: 20px; line-height: 28px; font-weight: 500; color: #1F1F1F; white-space: nowrap; }
 
-/* 派发卡：稿 3337:53274 —— 1024×96 · #F7F7F7 + 1px #EEEEEE · r4 · 卡身无投影 */
+/* 派发卡：稿 3337:53274 —— 1024×96 · #F6F7F9 + 1px #EEEEEE · r4 · 卡身无投影 */
 .sum-dp {
   margin-top: 24px; height: 96px; padding: 16px 20px 16px 16px; border-radius: 4px;
   display: flex; align-items: flex-start; gap: 12px;
-  background: #F7F7F7;
+  background: var(--cds-surface-subtle);
   box-shadow: inset 0 0 0 1px #EEEEEE;
 }
 /* 图标底：40×40 白底 r4 + 0 1 2 0 rgba(0,0,0,.08)（稿 3337:53245 容器 2012） */
@@ -3804,14 +3831,14 @@ body[data-page="summary"] .panel-main.is-steps-off .sum-wrap { top: 44px; }
 .sa-state.is-warn { color: #FF7D00; }
 .sa-state.is-quiet { color: #30953B; }
 
-/* 展开态：卡身白底 + 1px #EEEEEE + 0 8 8 rgba(0,0,0,.06)，行头换 #F7F7F7 + #E5E5E5（上圆角） */
+/* 展开态：卡身白底 + 1px #EEEEEE + 0 8 8 rgba(0,0,0,.06)，行头换 #F6F7F9 + #E5E5E5（上圆角） */
 .sa-row.is-open { background: #FFFFFF; box-shadow: 0 8px 8px rgba(0, 0, 0, .06), inset 0 0 0 1px #EEEEEE; }
 .sa-row.is-open .sa-row-h {
-  background: #F7F7F7; box-shadow: inset 0 0 0 1px #E5E5E5; border-radius: 4px 4px 0 0;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #E5E5E5; border-radius: 4px 4px 0 0;
 }
 .sa-row.is-open .sa-caret svg { transform: rotate(0deg); }
 .sa-row.is-open .sa-cnt { color: #1F1F1F; }
-.sa-row:not(.is-open) .sa-row-h:hover { background: #F7F7F7; box-shadow: inset 0 0 0 1px #E5E5E5; }
+.sa-row:not(.is-open) .sa-row-h:hover { background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #E5E5E5; }
 .sa-row-h:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
 
 .sa-body { display: none; padding: 0 16px 16px; }
@@ -3885,8 +3912,8 @@ body[data-page="summary"] .panel-main.is-steps-off .sum-wrap { top: 44px; }
 .dp-left {
   flex: 0 0 400px; min-height: 0;
   display: flex; flex-direction: column;
-  /* 第 80 轮：左列画布 #F7F7F7（稿 3395:57747），右缘 1px #EBECED */
-  background: #F7F7F7;
+  /* 第 80 轮：左列画布 #F6F7F9（稿 3395:57747），右缘 1px #EBECED */
+  background: var(--cds-surface-subtle);
   box-shadow: inset -1px 0 0 0 #EBECED;
 }
 .dp-left-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px; scrollbar-width: thin; }
@@ -4024,7 +4051,7 @@ body[data-page="summary"] .panel-main.is-steps-off .sum-wrap { top: 44px; }
   background: transparent; text-align: left;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
-.dp-sel-opt:hover, .dp-sel-opt:focus-visible { background: #F7F7F7; outline: none; }
+.dp-sel-opt:hover, .dp-sel-opt:focus-visible { background: var(--cds-surface-subtle); outline: none; }
 .dp-sel-opt.is-on { background: #F5F8FF; color: var(--cds-color-primary); }
 .dp-card-btns { margin-left: auto; flex: 0 0 auto; display: flex; gap: 8px; }
 .dp-btn {
@@ -4041,7 +4068,7 @@ body[data-page="summary"] .panel-main.is-steps-off .sum-wrap { top: 44px; }
 /* 展开详情 */
 .dp-detail {
   margin-top: 20px; padding: 16px; border-radius: 4px;
-  background: #F7F7F7;
+  background: var(--cds-surface-subtle);
 }
 .dp-detail p { margin: 0; font-size: 12px; line-height: 18px; color: var(--cds-text-secondary); }
 .dp-detail p + p { margin-top: 4px; }
@@ -4110,12 +4137,12 @@ body[data-page="codegen"] .stage.is-chat { display: none; }
 .cg-step {
   position: relative; flex: 0 1 474px; min-width: 0; width: 474px; height: 56px; padding: 0 20px;
   display: flex; align-items: center; gap: 8px; border-radius: 4px; text-decoration: none;
-  background: #F7F7F7; box-shadow: inset 0 0 0 1px #EEEEEE;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #EEEEEE;
 }
 a.cg-step { transition: background var(--cds-motion-duration) var(--cds-motion-ease); }
 /* 第 84 轮：已确认的「变更分析」卡 hover 只把底色换成白（稿面卡片自身灰壳保留描边） */
 a.cg-step:hover { background: #FFFFFF; }
-/* 稿：已完成卡仍是灰壳（3154:50594 #F7F7F7/#EEEEEE），当前卡才是浅蓝壳（3154:50576 #F5F8FF/#DAE4FE） */
+/* 稿：已完成卡仍是灰壳（3154:50594 #F6F7F9/#EEEEEE），当前卡才是浅蓝壳（3154:50576 #F5F8FF/#DAE4FE） */
 .cg-step.is-on { background: #F5F8FF; box-shadow: inset 0 0 0 1px #DAE4FE; }
 .cg-step-no {
   flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
@@ -4153,7 +4180,7 @@ a.cg-step:hover { background: #FFFFFF; }
 }
 .cg-set-head {
   width: 100%; height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 4px;
-  background: #F7F7F7; box-shadow: inset 0 -1px 0 0 #E5E5E5;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 -1px 0 0 #E5E5E5;
   font-size: 14px; line-height: 22px; color: var(--cds-text-primary); text-align: left;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
@@ -4203,7 +4230,7 @@ a.cg-step:hover { background: #FFFFFF; }
 .cg-repo {
   height: auto; min-height: 44px; padding: 7px 8px 7px 16px; border-radius: 4px;
   display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; column-gap: 4px;
-  background: #F7F7F7; box-shadow: inset 0 0 0 1px #EEEEEE;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #EEEEEE;
 }
 .cg-repo-k { flex: 0 0 auto; font-size: 14px; line-height: 22px; color: #6B6B6B; white-space: nowrap; }
 .cg-repo-v { flex: 0 0 auto; font-size: 14px; line-height: 22px; font-weight: 500; color: var(--cds-text-primary); white-space: nowrap; }
@@ -4305,7 +4332,7 @@ a.cg-step:hover { background: #FFFFFF; }
 .cg-st {
   flex: 0 0 auto; height: 22px; padding: 0 8px; border-radius: 3px;
   display: inline-flex; align-items: center;
-  font-size: 12px; line-height: 22px; color: #6B6B6B; background: #F7F7F7;
+  font-size: 12px; line-height: 22px; color: #6B6B6B; background: var(--cds-surface-subtle);
   box-shadow: inset 0 0 0 1px #EEEEEE;
 }
 .cg-st.is-run { color: var(--cds-color-primary); background: #FFFFFF; box-shadow: inset 0 0 0 1px #DAE4FE; }
@@ -4335,7 +4362,7 @@ a.cg-step:hover { background: #FFFFFF; }
   font-size: 12px; line-height: 22px; color: #6B6B6B;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
-.cg-act:hover { background: #F7F7F7; }
+.cg-act:hover { background: var(--cds-surface-subtle); }
 .cg-act.is-line {
   background: #FFFFFF; box-shadow: inset 0 0 0 1px #EEEEEE;
 }
@@ -4417,13 +4444,17 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 
 /* 顶部 32：标题 20/500 + 「退出引导，返回一页式」172×32（白底 1px #E5E5E5）
    稿里这行 640 宽靠右（x=384 起），标题与按钮两端对齐 */
+/* 第 151 轮：标题改为与 .ug-card 容器居中对齐（原来整行 640 靠右、标题跟着左对齐）；
+   退出键仍贴卡片右缘，用绝对定位脱出居中计算，不影响标题真正的几何居中 */
 .ug-top {
-  width: min(640px, 100%); height: 32px; margin-left: auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative;
+  width: 100%; height: 32px; margin-left: 0;
+  display: flex; align-items: center; justify-content: center;
 }
-.ug-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: #1F1F1F; white-space: nowrap; }
+.ug-title { margin: 0; text-align: center; font-size: 20px; line-height: 28px; font-weight: 500; color: #1F1F1F; white-space: nowrap; }
 .ug-exit {
-  flex: 0 0 auto; height: 32px; padding: 0 16px; border-radius: 4px;
+  position: absolute; right: 0; top: 0;
+  height: 32px; padding: 0 16px; border-radius: 4px;
   background: #FFFFFF; box-shadow: inset 0 0 0 1px #E5E5E5;
   font-size: 14px; line-height: 22px; color: #1F1F1F; white-space: nowrap;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
@@ -4438,8 +4469,8 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 .ug-ch {
   height: 78px; box-sizing: border-box; padding: 16px 20px; border-radius: 4px 4px 0 0;
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-  background: #F7F7F7;
-  /* 稿 4068:70536 卡头矩形自带左右上三边 1px #E5E5E5（#F7F7F7 底色会盖掉父级 inset 描边），底边是与卡体的分隔线 */
+  background: var(--cds-surface-subtle);
+  /* 稿 4068:70536 卡头矩形自带左右上三边 1px #E5E5E5（#F6F7F9 底色会盖掉父级 inset 描边），底边是与卡体的分隔线 */
   box-shadow: inset 1px 0 0 0 #E5E5E5, inset -1px 0 0 0 #E5E5E5,
               inset 0 1px 0 0 #E5E5E5, inset 0 -1px 0 0 #E5E5E5;
 }
@@ -4457,11 +4488,12 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 }
 .ug-cb { padding: 20px; }
 
-/* 设计系统卡：稿里 234×112、间距 16；列数交给容器宽度（够宽自然 4 列，窄了 2 / 1 列居中） */
-/* 稿里 4 列 234 + 3×16 正好铺满 984，左对齐（居中会让首列缩进） */
-.ug-sys { display: grid; grid-template-columns: repeat(auto-fill, 234px); gap: 16px; justify-content: start; }
+/* 设计系统卡：稿里 234×112、间距 16；列数交给容器宽度（够宽自然 4 列，窄了 2 / 1 列） */
+/* 第 152 轮：卡片不再写死 234 宽 —— 按容器宽度自适应列数，列内用 1fr 铺满，
+   最小 234（稿里 4×234 + 3×16 = 984 正好铺满，宽了/窄了自动增减列数） */
+.ug-sys { display: grid; grid-template-columns: repeat(auto-fill, minmax(234px, 1fr)); gap: 16px; }
 .ug-scard {
-  position: relative; width: 234px; height: 112px; border-radius: 4px;
+  position: relative; width: auto; height: 112px; border-radius: 4px;
   background: #FFFFFF; box-shadow: inset 0 0 0 1px #EEEEEE;
   /* 第 109 轮：整卡可点选中，给手型 */
   cursor: pointer;
@@ -4547,7 +4579,7 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 /* ============================================================
    第 133 轮：UI 设计 · 第二步「确认输入资产」
    稿：空状态 4241:14309（1024×616）/ 有内容 4241:14362（1024×996）
-   与第一步同宽 1024，卡头复用 .ug-ch；区块容器 #F7F7F7、内距 16、圆角 4
+   与第一步同宽 1024，卡头复用 .ug-ch；区块容器 #F6F7F9、内距 16、圆角 4
    ============================================================ */
 .ua-cb { padding: 0 20px 20px; }
 
@@ -4590,7 +4622,7 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 .ua-req { font-size: 12px; line-height: 16px; color: #F53F3F; }
 /* 竖向用 flex + gap：隐藏的子元素（空列表 / 未展开的文本域）不参与排版，间距自然只在可见项之间 */
 .ua-box {
-  margin-top: 12px; padding: 16px; border-radius: 4px; background: #F7F7F7;
+  margin-top: 12px; padding: 16px; border-radius: 4px; background: var(--cds-surface-subtle);
   display: flex; flex-direction: column; gap: 16px;
 }
 
@@ -4693,8 +4725,9 @@ body[data-page="ui"] .ui-blank > .tp-foot::before {
 
 /* 中栏被左右栏挤压时（1152 / 1280 下带 AI 栏约 380~510）：标题不再硬撑一行 */
 @container (max-width: 620px) {
-  .ug-top { width: 100%; height: auto; flex-wrap: wrap; row-gap: 8px; }
-  .ug-title { white-space: normal; font-size: 18px; line-height: 26px; }
+  .ug-top { height: auto; min-height: 32px; flex-wrap: wrap; row-gap: 8px; justify-content: space-between; }
+  .ug-title { white-space: normal; text-align: left; font-size: 18px; line-height: 26px; }
+  .ug-exit { position: static; }
 }
 
 /* ============================================================
@@ -4827,7 +4860,7 @@ body[data-page="ui"] .ui-blank.is-gen {
   white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer;
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
-/* 第 98 轮：点缩放值直接回到 100%；第 99 轮：hover 深一级（#F7F7F7 → #F2F2F2） */
+/* 第 98 轮：点缩放值直接回到 100%；第 99 轮：hover 深一级（#F6F7F9 → #F2F2F2） */
 .ud-zval:hover { background: var(--cds-surface-inset); }
 .ud-zval:active { background: var(--cds-gray-hover); }
 
@@ -4839,7 +4872,7 @@ body[data-page="ui"] .ui-blank.is-gen {
   transition: background var(--cds-motion-duration) var(--cds-motion-ease);
 }
 .ud-tool svg { width: 14px; height: 14px; }
-/* 第 99 轮：hover / 按下各深一级（原来 #F7F7F7 太浅，看不出按过） */
+/* 第 99 轮：hover / 按下各深一级（原来 #F6F7F9 太浅，看不出按过） */
 .ud-tool:hover { background: var(--cds-surface-inset); }
 .ud-tool:active { background: var(--cds-gray-hover); }
 .ud-tool.is-open { background: var(--cds-surface-inset); }
@@ -4855,12 +4888,25 @@ body[data-page="ui"] .ui-blank.is-gen {
 .ud-link:hover { background: var(--cds-surface-inset); }
 
 /* 画布区（第 97 轮）：灰底 + 16px 田字网格（线 alpha .04），占满工具条以下
-   display:flex —— 左列「页面层级和状态」240 定宽、上下拉通、与画布贴边；
-   .ud-scroll 是右侧滚动区（网格画在 .ud-canvas 上，不跟着内容滚） */
+   .ud-scroll 是滚动区（网格画在 .ud-canvas 上，不跟着内容滚）；
+   第 149 轮：左列「页面层级和状态」改成绝对定位的浮层（不再在 flex 流里占宽），
+   .ud-scroll 始终吃满整幅画布 → 左列开合不会引起任何重排。 */
+/* 第 149 轮：左列宽度抽成一个可过渡的自定义属性 ——
+   左列自己的 width 与舞台的左侧让位（.ud-stage 的 padding-left）都从它算，
+   于是「面板变窄」和「画板跟着右移」是同一条曲线、同一个时钟，不会互相错位。
+   （自定义属性要能插值必须先 @property 注册，否则只会瞬间跳变） */
+@property --ud-panel-w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 240px;
+}
 .ud-canvas {
   position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  --ud-panel-w: 240px;
+  /* 第 150 轮：收展提速一倍（.28 → .14），曲线不变 */
+  transition: --ud-panel-w .14s cubic-bezier(.4, 0, .2, 1);
   display: flex; align-items: stretch;
-  background-color: #F5F5F5;
+  background-color: var(--cds-surface-canvas);
   background-image:
     linear-gradient(to right, rgba(31, 31, 31, .04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(31, 31, 31, .04) 1px, transparent 1px);
@@ -4869,11 +4915,15 @@ body[data-page="ui"] .ui-blank.is-gen {
 }
 .ud-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ud-scroll { position: relative; flex: 1 1 auto; min-width: 0; overflow: auto; }
-/* 画板在滚动区里居中；拖动靠 translate，不改布局 */
+/* 画板在滚动区里居中；拖动靠 translate，不改布局
+   第 149 轮：左列改成浮层后，画板不再被它挤压 —— 但也不能钻到它下面去。
+   所以在舞台左侧永久留出「左列 240 + 24 间距」的让位（--ud-pad-l），
+   这个让位与左列是否展开无关：收起 / 展开画板一像素都不动，缩放也不变（见 udFitPct）。 */
 .ud-stage {
   box-sizing: border-box; min-width: 100%; min-height: 100%;
   display: flex; align-items: center; justify-content: center;
-  padding: 24px;
+  /* 左侧让位 = 左列宽 + 24，跟着 --ud-panel-w 一起动（收起 → 24 + 24） */
+  padding: 24px 24px 24px calc(var(--ud-panel-w) + 24px);
 }
 
 /* ---------- 画板（稿 4068:64885 / 选中态 4138:57012） ---------- */
@@ -5135,10 +5185,14 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 
 /* ---------- 左列「页面层级和状态」（稿 4068:65598）：240 定宽、上下拉通、与画布贴边 ---------- */
 .ud-pages {
-  order: -1; position: relative; flex: 0 0 240px;
-  width: 240px; height: 100%; box-sizing: border-box;
+  /* 第 149 轮：从「flex 列」改成「浮层」—— 绝对定位脱离文档流，
+     画布（.ud-scroll / 画板）始终是整幅宽度，展开或收起都不再挤压画板。
+     这也是折叠闪动的根因：原来宽 240 一收，.ud-scroll 变宽 → udApplyZoom 重算
+     → 画板当场跳一个缩放级别，同时舞台重新居中，看着就是「闪一下」。 */
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: var(--ud-panel-w); height: 100%; box-sizing: border-box;
   display: flex; flex-direction: column; overflow: hidden;
-  /* 第 99 轮：实底 #F7F7F7 换成毛玻璃 —— 画布那层淡田字网格从底下透上来，左列才像浮在画布之上 */
+  /* 第 99 轮：实底 #F6F7F9 换成毛玻璃 —— 画布那层淡田字网格从底下透上来，左列才像浮在画布之上 */
   background: rgba(255, 255, 255, .58);
   -webkit-backdrop-filter: blur(6px) saturate(150%);
   backdrop-filter: blur(6px) saturate(150%);
@@ -5150,17 +5204,18 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
   /* 第 128 轮：三条曲线都换成「两头慢」的 cubic-bezier(.4,0,.2,1) 并拉长到 .28/.32s ——
      原来的 .2/.8 前段极快，240→32 的宽度第一帧就能走掉 22%，581→32 的高度更是第一帧掉 140px，
      看着就是整块面板「塌下去再缩」。will-change 提前把这一层提出来，避免每帧重排掉帧。 */
+  /* 第 149 轮：只动 width / height / padding（全都在自身盒内，不影响任何兄弟节点），
+     去掉 flex-basis 与 margin 两条 —— 那两条一改就会重排整个画布 */
   will-change: width, height;
-  transition: width .28s cubic-bezier(.4, 0, .2, 1),
-              flex-basis .28s cubic-bezier(.4, 0, .2, 1),
-              height .32s cubic-bezier(.4, 0, .2, 1),
-              margin .32s cubic-bezier(.4, 0, .2, 1),
+  /* 宽度由 --ud-panel-w 驱动（过渡写在 .ud-canvas 上），这里只管高度/内距/底色 */
+  transition: height .16s cubic-bezier(.4, 0, .2, 1),
+              padding .14s cubic-bezier(.4, 0, .2, 1),
               background-color .22s var(--cds-motion-ease),
               box-shadow .22s var(--cds-motion-ease);
 }
 .ud-pages-head {
   flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
-  transition: padding .26s cubic-bezier(.2, .8, .2, 1), opacity .16s var(--cds-motion-ease);
+  transition: padding .13s cubic-bezier(.2, .8, .2, 1), opacity .16s var(--cds-motion-ease);
   /* 稿 4068:65598：标题距左 19、距上 16；折叠图标 14 右边距 12 → 28×28 热区，右内距 5 让图标落在 221
      第 99 轮：底部内距 8 → 0（卡片自带的 9px 顶距已够，头上不再叠两层留白） */
   padding: 13px 5px 0 19px;
@@ -5199,10 +5254,11 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
    整个动作就成了「闪一下再缩」。改成仍在流内收窄：宽/高/外边距一起过渡，
    位置靠 margin 贴到左上（配合 align-self: flex-start 松开高度拉伸）。
    flex-basis 必须写成 32px：auto 不可插值，展开时会直接跳回 240。 */
+.ud-canvas.is-folded { --ud-panel-w: 56px; }
 .ud-canvas.is-folded .ud-pages {
-  position: relative; left: auto; top: auto; z-index: 3;
-  width: 32px; height: 32px; flex: 0 0 32px; overflow: visible;
-  align-self: flex-start; margin: 12px 0 0 12px;
+  /* 折叠态仍是同一个浮层，只把自己收成 56×56（12 内距 + 32 键）——
+     宽度跟着 --ud-panel-w 走，高度/内距在自身过渡，左上角原地不动 */
+  height: 56px; padding: 12px; overflow: hidden;
   background: none; box-shadow: none;
 }
 .ud-canvas.is-folded .ud-pages-head { padding: 0; gap: 0; }
@@ -5291,7 +5347,8 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 .ud-tree-row.is-fold .ud-chev-r { transform: scale(.86); }
 .ud-tree-row[aria-expanded="true"] .ud-chev-r { transform: rotate(90deg) scale(1); }
 
-/* 左列折叠后 .ud-scroll 自动吃满整幅宽度（左列已脱离文档流），无需再让内距 */
+/* 第 149 轮：左列是浮层，.ud-scroll 本来就吃满整幅宽度；画板的让位改由 .ud-stage 的
+   padding-left（= --ud-panel-w + 24）负责，开合时与左列同一条曲线一起动 */
 
 /* 页签（稿 4068:64861）：未选中 正文色 + 中粗 500（font_73:3621 Medium）；内距 8 / 选中 12
    选中态：白底 + 1px #B4C9FC + 主色图标与文字 */
@@ -5516,7 +5573,7 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 .ud-ep-obj {
   flex: 0 0 auto; height: 44px; margin-bottom: 16px; padding: 0 12px;
   display: flex; align-items: center; gap: 8px;
-  background: #F7F7F7; box-shadow: inset 0 0 0 1px #E5E5E5;
+  background: var(--cds-surface-subtle); box-shadow: inset 0 0 0 1px #E5E5E5;
 }
 .ud-ep-obj-t { flex: 0 0 auto; font-size: 14px; line-height: 22px; color: #1F1F1F; }
 .ud-ep-tag {
@@ -5543,7 +5600,7 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 .ud-ep-col { flex: 1 1 0; min-width: 0; }
 .ud-ep-color {
   height: 28px; padding: 0 7px; display: flex; align-items: center; gap: 8px;
-  background: #F7F7F7; border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
+  background: var(--cds-surface-subtle); border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
 }
 .ud-ep-sw { position: relative; flex: 0 0 auto; display: block; width: 14px; height: 14px; cursor: pointer; }
 .ud-ep-sw input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
@@ -5554,7 +5611,7 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 }
 .ud-ep-num {
   height: 28px; padding: 0 8px; display: flex; align-items: center;
-  background: #F7F7F7; border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
+  background: var(--cds-surface-subtle); border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
 }
 .ud-ep-num input {
   flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; outline: none;
@@ -5622,7 +5679,7 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
 .ud-pop-meta {
   height: 40px; padding: 10px 12px; box-sizing: border-box; margin-bottom: 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: #F7F7F7; border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
+  background: var(--cds-surface-subtle); border-radius: 4px; box-shadow: inset 0 0 0 1px #E5E5E5;
   font-size: 12px; line-height: 20px; color: #1F1F1F;
 }
 .ud-pop-lb { display: block; margin-bottom: 8px; font-size: 12px; line-height: 20px; color: #6B6B6B; }
@@ -5641,7 +5698,7 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
   border: 1px solid #E5E5E5; border-radius: 4px; background: #FFFFFF;
   font-family: inherit; font-size: 14px; line-height: 22px; color: #1F1F1F; cursor: pointer;
 }
-.ud-pop-btn:hover { background: #F7F7F7; }
+.ud-pop-btn:hover { background: var(--cds-surface-subtle); }
 .ud-pop-btn.is-pri { border-color: var(--cds-color-primary); background: var(--cds-color-primary); color: #FFF; font-weight: 500; }
 .ud-pop-btn.is-pri:hover { border-color: #2B5FE0; background: #2B5FE0; }
 
@@ -5701,30 +5758,54 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
   fill: none; stroke: #B7C6E4; stroke-width: 1.5; stroke-linecap: round;
   transition: stroke var(--cds-motion-duration) var(--cds-motion-ease), opacity var(--cds-motion-duration) var(--cds-motion-ease);
 }
-.ud-rel-line.is-hot { stroke: var(--cds-color-primary); stroke-width: 1.6; }
+/* 第 139 轮：选中卡的**相连线** = 高亮 + 顺时针流动虚线（marching ants）。
+   路径方向就是 edge 的 a→b（源卡 → 目标卡）：上排向右、竖线向下，整体顺时针；
+   dashoffset 走负向 = 沿 a→b 前进，所以流动方向天然是顺时针。周期 7+5=12 与 -12 对齐，无缝循环。 */
+.ud-rel-line.is-hot {
+  stroke: var(--cds-color-primary); stroke-width: 1.6;
+  stroke-dasharray: 7 5;
+  animation: udRelFlow .8s linear infinite;
+}
+@keyframes udRelFlow { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) {
+  .ud-rel-line.is-hot { animation: none; stroke-dasharray: none; }
+}
 .ud-rel-line.is-dim { opacity: .22; }
 /* 第 109 轮：连线末端由 3px 圆点换成三角箭头（多边形，JS 按末段方向算三个点） */
 .ud-rel-arrow { fill: #B7C6E4; transition: fill var(--cds-motion-duration) var(--cds-motion-ease), opacity var(--cds-motion-duration) var(--cds-motion-ease); }
 .ud-rel-arrow.is-hot { fill: var(--cds-color-primary); }
 .ud-rel-arrow.is-dim { opacity: .22; }
 
-/* 页面卡：白底 1px #E5E5E5、内距 20（标题 14/500/22 + 路由 12/400/16，间隔 4 → 82 高） */
+/* 页面卡：白底 1px #E5E5E5、内距 20、圆角 8（稿 4288:15425：无标签 82 高 / 带状态标签 106 高） */
 .ud-rel-card {
-  position: absolute; top: 0; box-sizing: border-box; height: 82px; padding: 20px;
+  position: absolute; top: 0; box-sizing: border-box; min-height: 82px; padding: 20px;
   display: flex; flex-direction: column; gap: 4px;
-  background: #FFFFFF; border-radius: 4px;
-  box-shadow: 0 0 0 1px #E5E5E5;
+  background: #FFFFFF; border-radius: 8px;
+  box-shadow: 0 0 0 1px #E5E5E5, 0 4px 12px 0 rgba(0, 0, 0, .04);
   cursor: pointer; -webkit-user-select: none; user-select: none;
   /* 第 109 轮：卡片可拖动（pointer 事件接管，禁掉触摸滚动抢手势） */
   touch-action: none;
   transition: box-shadow var(--cds-motion-duration) var(--cds-motion-ease),
     opacity var(--cds-motion-duration) var(--cds-motion-ease);
 }
-.ud-rel-card:hover { box-shadow: 0 0 0 1px #B4C9FC, 0 2px 8px 0 rgba(0, 0, 0, .04); }
-.ud-rel-card.is-on { box-shadow: 0 0 0 1.6px var(--cds-color-primary), 0 0 12px 0 rgba(55, 112, 247, .2); }
+.ud-rel-card:hover { box-shadow: 0 0 0 1px #B4C9FC, 0 4px 12px 0 rgba(0, 0, 0, .04); }
+.ud-rel-card.is-on { box-shadow: 0 0 0 1.6px var(--cds-color-primary), 0 4px 12px 0 rgba(55, 112, 247, .2); }
 .ud-rel-card.is-dim { opacity: .38; }
 /* 拖动中：抬起来，压在连线之上 */
 .ud-rel-card.is-drag { cursor: grabbing; z-index: 3; box-shadow: 0 6px 16px 0 rgba(0, 0, 0, .14), 0 0 0 1px #B4C9FC; }
+/* 第 139 轮：卡片标题下方的「页面状态」标签（稿 4288:15425）——
+   无变化 / 新增 / 更新 / 删除；12/18 + 左右内距 4 + 1px 描边 + r4 = 20 高（border-box），靠自己那行不拉伸。
+   卡片因此收成 20+22(标题)+4+20(标签)+4+16(路由)+40(内距) = 106，与稿面高度一致 */
+.ud-rel-badge {
+  box-sizing: border-box;
+  align-self: flex-start; display: inline-flex; align-items: center;
+  height: 20px; padding: 0 4px; border-radius: 4px; border: 1px solid transparent;
+  font-size: 12px; line-height: 18px; font-weight: 400; white-space: nowrap;
+}
+.ud-rel-badge.is-same { background: var(--cds-surface-subtle); border-color: var(--cds-line-strong); color: var(--cds-text-secondary); }
+.ud-rel-badge.is-new { background: var(--cds-success-1); border-color: var(--cds-success-2); color: var(--cds-success-6); }
+.ud-rel-badge.is-upd { background: var(--cds-blue-1); border-color: var(--cds-blue-2); color: var(--cds-color-primary); }
+.ud-rel-badge.is-del { background: var(--cds-danger-1); border-color: var(--cds-danger-2); color: var(--cds-danger-6); }
 .ud-rel-t { font-size: 14px; line-height: 22px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ud-rel-p { font-size: 12px; line-height: 16px; color: #868686; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ud-rel-card.is-dim .ud-rel-t { color: #1F1F1F; }
@@ -5733,6 +5814,9 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
    第 108 轮：页面预览要保留左列（方便切换页面 / 状态），所以只对 is-rel 收 */
 .ud-canvas.is-rel .ud-pages { display: none; }
 .ud-canvas.is-rel .ud-scroll { display: none; }
+/* 第 140 轮：页面关系视图整条工具条（版本 / 分辨率 / 缩放 / 标注键）对关系图无意义，
+   连 44px 的白底一起收掉，把高度让给画布；切回「设计稿 / 页面预览」自动恢复 */
+.ud-blank.is-rel .ud-bar { display: none; }
 /* 页面预览：左列（页面层级和状态）照常留着，方便切换页面 / 状态 —— 只收四角手柄 */
 /* 页面预览：网格 + 只有画布，工具条上的标注类键与「批注 (n)」全收（纯预览，不支持任何标注） */
 .ud-blank.is-prev .ud-tools,
@@ -5989,3 +6073,152 @@ body[data-page="home"] .scene[data-state="idle"]:focus-within {
   .op-title { position: static; transform: none; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .op-top { justify-content: space-between; gap: 16px; }
 }
+
+/* ============================================================
+   第 141 轮：一致性校验页（白底三态）
+   稿：空态 4273:76887（304×180）/ 校验中 4273:77059（332×166）/ 报告 4288:16348（1024×748）
+   三段垂直节奏严格按稿：空态 64+12+26+2+20+24+32=180；校验中 72+32+28+12+22=166
+   ============================================================ */
+.ck-state {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px; overflow: auto;
+}
+.ck-state[hidden] { display: none; }
+
+/* 图标：64 刻度虚线环 + 47 浅灰圆 + 24 文档勾（稿 4273:22318~22321）
+   校验中的环与「UI 界面生成中」同一个：复用 .ug-gen-arc + ug-gen-spin（1.4s 一圈） */
+.ck-badge { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.ck-halo { position: absolute; inset: 0; }
+.ck-disc {
+  width: 47px; height: 47px; border-radius: 50%;
+  background: var(--cds-surface-inset); color: #868686;
+  display: flex; align-items: center; justify-content: center;
+}
+.ck-badge--loading { width: 72px; height: 72px; }
+.ck-ring { position: absolute; inset: 0; }
+.ck-disc--load { width: 48px; height: 48px; background: var(--cds-color-primary); color: #FFFFFF; }
+
+/* 文案：空态是一条 14/24 #6B6B6B 的两行（稿 4273:22323，标题与说明同字号同色）；
+   校验中是 20/28/500 #1F1F1F + 14/22 #6B6B6B（稿 4273:24055 / 4273:24049） */
+.ck-idle-t {
+  margin: 12px 0 0; max-width: 304px;
+  font-size: 14px; line-height: 24px; color: var(--cds-text-secondary); text-align: center;
+}
+/* 第 146 轮（稿 4288:16387 改版，332×142）：环 72 → 16 → 标题 16/28/500 #1F1F1F（原 20/28）
+   → 4 → 副文 14/22 #6B6B6B；整块 72+16+28+4+22 = 142（原 166） */
+/* 第 147 轮：校验中整块上移到「中偏上」（比几何居中高 44px）—— 只动这一态，空态仍居中 */
+#ckLoading { padding-bottom: 112px; }
+.ck-t { margin: 16px 0 0; font-size: 16px; line-height: 28px; font-weight: 500; color: var(--cds-text-primary); }
+.ck-d { margin: 4px 0 0; font-size: 14px; line-height: 22px; color: var(--cds-text-secondary); }
+/* 第 151 轮：校验中 5 秒倒计时 —— 12/20 三级灰，等宽数字，免得宽度每秒跳 */
+.ck-cd { margin: 8px 0 0; font-size: 12px; line-height: 20px; color: var(--cds-text-tertiary);
+  font-variant-numeric: tabular-nums; }
+
+/* 主键「开始校验」88×32：主色实底、14/500 白字、r4 */
+.ck-btn {
+  height: 32px; min-width: 88px; margin-top: 24px; padding: 0 16px;
+  border-radius: 4px; background: var(--cds-color-primary); color: #FFFFFF;
+  font-size: 14px; line-height: 22px; font-weight: 500;
+  box-shadow: none;
+}
+.ck-btn:hover { background: #2E63DB; }
+.ck-btn:active { background: #2A5ACA; }
+
+/* 报告：灰画布 + 居中的 1024 白纸（稿 4288:16348 里正文白板从 y=44 起，顶部 44 条是透明的） */
+/* 第 144 轮：滚动条交回中栏容器 .ck-blank（原来是 .ck-rep-body 自己滚），
+   报告只是「灰画布 + 居中白纸」的一整页，跟着中栏一起滚 */
+.ck-blank { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.ck-blank::-webkit-scrollbar { width: 8px; }
+.ck-blank::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .16); border-radius: 4px; }
+
+.ck-report {
+  flex: 1 0 auto; display: flex; flex-direction: column;
+  /* 左右 32 外距、顶部 20；底部不留隙 —— 白纸自适应撑到浏览器/中栏底边 */
+  box-sizing: border-box; padding: 20px 32px 0;
+  background: var(--cds-surface-canvas);
+  /* .ui-blank 的左缘 1px #EBECED 是画在自身背景上的内阴影，报告一铺满就盖住 →
+     与 .tp-foot 一样自己补回这条共有边框 */
+  box-shadow: inset 1px 0 0 0 var(--cds-line-soft);
+}
+.ck-report[hidden] { display: none; }
+/* 顶部条与正文列等宽（1024、低分辨率按 100% 收），无底色、无边框、无内距、不写死高度 ——
+   高度随内容（32 按钮）自然撑开，落在灰画布上，「时间靠左、重新校验靠右」贴着白纸左右边缘 */
+.ck-rep-top {
+  flex: 0 0 auto; box-sizing: border-box;
+  width: 1024px; max-width: 100%; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0; background: none; border: 0;
+}
+.ck-rep-time { font-size: 12px; line-height: 20px; color: var(--cds-text-tertiary); }
+.ck-again { height: 32px; padding: 0 16px; flex: 0 0 auto; }
+.ck-rep-body {
+  flex: 1 1 auto;
+  /* 正文是一张 1024 定宽白纸（稿 4288:16348）：左右留 32 外距（.ck-report 的内距），
+     窄栏下纸宽按 100% 收，左右内距跟着栏宽缩（1024 时正好 56，最窄 20）；
+     白纸自己带 1px #E5E5E5 边框 + 上圆角 8，滚动交给中栏，自己不滚 */
+  box-sizing: border-box; width: 1024px; max-width: 100%; margin: 0 auto;
+  padding: 20px clamp(20px, 5.47cqw, 56px) 40px;
+  background: #FFFFFF;
+  border: 1px solid var(--cds-line-strong);
+  border-radius: 4px 4px 0 0;
+}
+.ck-h1 { margin: 0 0 28px; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--cds-text-primary); }
+.ck-meta p { margin: 0; font-size: 14px; line-height: 24px; color: var(--cds-text-primary); }
+.ck-hr { border: 0; border-top: 1px solid var(--cds-line-strong); margin: 20px 0; }
+.ck-h2 { margin: 0 0 16px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--cds-text-primary); }
+.ck-p { margin: 0; font-size: 14px; line-height: 24px; color: var(--cds-text-primary); }
+.ck-p strong { font-weight: 600; }
+.ck-k { color: var(--cds-text-secondary); }
+.ck-issue + .ck-issue { margin-top: 16px; }
+.ck-h3 { margin: 0; font-size: 14px; line-height: 24px; font-weight: 500; color: var(--cds-text-primary); }
+
+/* ============================================================
+   第 147 轮：「完成工序」失败弹窗（稿 4270:13456，560×320）
+   32 上内距 → 标题 16/24/500 居中 → 8 → 说明 14/22 → 24 → 两行文件 512×56（间 8）
+   → 底部按钮 32 高居中（返回继续编辑 116 + 12 + 重新检查 88 = 216，距底 24）
+   ============================================================ */
+.dm-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.dm-dlg {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  box-sizing: border-box; width: 560px; max-width: calc(100% - 32px); height: 320px;
+  padding: 32px 24px 24px; display: flex; flex-direction: column;
+  background: #FFFFFF; border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .12);
+  animation: dm-pop 180ms cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes dm-pop {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(.98); }
+}
+.dm-head { text-align: center; }
+.dm-t { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--cds-text-primary); }
+.dm-d { margin: 8px 0 0; font-size: 14px; line-height: 22px; color: var(--cds-text-secondary); }
+.dm-num { color: #F53F3F; }
+
+.dm-rows { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.dm-row {
+  box-sizing: border-box; height: 56px; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  background: #FFFFFF; border: 1px solid #EEEEEE; border-radius: 4px;
+}
+.dm-link { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.dm-fi { flex: 0 0 auto; width: 14px; height: 14px; }
+.dm-name {
+  font-size: 14px; line-height: 22px; font-weight: 500; color: var(--cds-text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dm-name--bad { color: #F53F3F; font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.dm-tag { flex: 0 0 auto; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 20px; }
+.dm-tag--ok { background: #ECF7EC; color: #30953B; }
+.dm-tag--bad { background: #FFECE8; color: #F53F3F; }
+/* 线框按钮（下载 / 发送给 AI）：1px 主色描边、主色文字、32 高、r4 */
+.dm-wire {
+  flex: 0 0 auto; margin-left: auto; height: 32px; padding: 0 16px; border-radius: 4px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--cds-color-primary);
+  font-size: 14px; line-height: 22px; color: var(--cds-color-primary); white-space: nowrap;
+}
+.dm-wire:hover { background: var(--cds-blue-1); }
+
+.dm-foot { margin-top: auto; display: flex; justify-content: center; gap: 12px; }
+.dm-primary { background: var(--cds-color-primary); color: #FFFFFF; box-shadow: none; }
+.dm-primary:hover { background: #2E63DB; }

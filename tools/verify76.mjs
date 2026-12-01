@@ -100,8 +100,8 @@ async function mk(url, w = 1920, h = 1200) {
   ok('B1 内容列 1024×762；标题 28 高、20/500、两侧 456 横线',
     c.col.w === 1024 && c.col.h === 762 && c.h.h === 28 && c.hTxt === '20px/500' && c.lines.join('/') === '456/456',
     JSON.stringify([c.col, c.h, c.lines]));
-  ok('B2 派发卡 1024×96 @52、底 #F7F7F7、r4、内描边且卡身无投影',
-    c.dp.y === 52 && c.dp.w === 1024 && c.dp.h === 96 && c.dpBg === 'rgb(247, 247, 247)' &&
+  ok('B2 派发卡 1024×96 @52、底 #F6F7F9、r4、内描边且卡身无投影',
+    c.dp.y === 52 && c.dp.w === 1024 && c.dp.h === 96 && c.dpBg === 'rgb(246, 247, 249)' &&
     c.dpShadow === 'rgb(238, 238, 238) 0px 0px 0px 1px inset' && c.dpRadius === '4px',
     JSON.stringify([c.dp, c.dpBg, c.dpShadow]));
   ok('B3 卡内：图标 40×40 @16,16（白底 + 0 1 2 阴影）/ 标题 14/22/500 / 描述 700×40、12/20、#6B6B6B',

@@ -62,10 +62,10 @@ ok('B1 收起键默认底色透明', rb.bg === 'rgba(0, 0, 0, 0)', rb.bg);
   const c = await center(p, '.wd-collapse');
   await p.mouse.move(c.x, c.y); await wait(260);
   const hb = await p.evaluate(() => getComputedStyle(document.querySelector('.wd-collapse')).backgroundColor);
-  /* rgba(0,0,0,.05) 压在 #F7F7F7 上 → 每通道 247*0.95 ≈ 235；取它比栏底更暗来判定「深一级」 */
+  /* rgba(0,0,0,.05) 压在 #F6F7F9 上 → 每通道 247*0.95 ≈ 235；取它比栏底更暗来判定「深一级」 */
   const nums = (s => (s.match(/[\d.]+/g) || []).slice(0, 4).map(Number))(hb);
   const comp = nums[3] !== undefined && nums[3] < 1 ? Math.round(247 * (1 - nums[3])) : NaN;
-  ok('B2 hover 底色非透明且比栏底 #F7F7F7 深一级', hb !== 'rgba(0, 0, 0, 0)' && comp < 247 && comp > 220, hb + ' → ' + comp);
+  ok('B2 hover 底色非透明且比栏底 #F6F7F9 深一级', hb !== 'rgba(0, 0, 0, 0)' && comp < 247.5 && comp > 220, hb + ' → ' + comp);
   await p.mouse.move(1200, 860); await wait(200);
   const back = await p.evaluate(() => getComputedStyle(document.querySelector('.wd-collapse')).backgroundColor);
   ok('B3 移开鼠标回到透明', back === 'rgba(0, 0, 0, 0)', back);

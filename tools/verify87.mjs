@@ -1,5 +1,5 @@
 /* 第 87 轮验收：UI设计工序页 —— 左栏右侧 1px 分隔线补齐（白底遮住外阴影的问题）
-   + 工序条下方复用 task-tabs（UI设计 / 校验差异与记录 / ＋ / 专注模式，稿 4068:69848） */
+   + 工序条下方复用 task-tabs（UI设计 / 一致性校验 / ＋ / 专注模式，稿 4068:69848） */
 const BASE = (process.env.CECODER_ROOT || process.cwd()).replace(/\\/g, '/');
 import puppeteer from 'puppeteer-core';
 
@@ -64,7 +64,7 @@ const bb = await p.evaluate(() => {
 ok('B1 工序条下方有一条 40 高的页签条，紧贴工序条底', bb.h === 40 && Math.abs(bb.top - bb.stepsBottom) < 1, bb.top + '/' + bb.stepsBottom);
 ok('B2 页签条左内距 19、底边 1px #E5E5E5 分隔线', bb.padL === '19px' && bb.bottomLine, bb.padL);
 ok('B3 第 1 颗页签「UI设计」66×28 选中：白底 + 1px #EEEEEE 描边 + 500', bb.tabsAll[0] && bb.tabsAll[0].txt === 'UI设计' && bb.tabsAll[0].w === 66 && bb.tabsAll[0].h === 28 && bb.tabsAll[0].on && bb.tabsAll[0].bg === 'rgb(255, 255, 255)' && /rgb\(238, 238, 238\)/.test(bb.tabsAll[0].sh) && bb.tabsAll[0].fw === '500', JSON.stringify(bb.tabsAll[0]));
-ok('B4 第 2 颗页签「校验差异与记录」122×28 非选中（透明底无描边，正文色 #1F1F1F + 中粗 500）', bb.tabsAll[1] && bb.tabsAll[1].txt === '校验差异与记录' && bb.tabsAll[1].w === 122 && bb.tabsAll[1].h === 28 && !bb.tabsAll[1].on && bb.tabsAll[1].bg === 'rgba(0, 0, 0, 0)' && bb.tabsAll[1].sh === 'none' && bb.tabsAll[1].col === 'rgb(31, 31, 31)' && bb.tabsAll[1].fw === '500', JSON.stringify(bb.tabsAll[1]));
+ok('B4 第 2 颗页签「一致性校验」94×28 非选中（透明底无描边，正文色 #1F1F1F + 中粗 500）', bb.tabsAll[1] && bb.tabsAll[1].txt === '一致性校验' && bb.tabsAll[1].w === 94 && bb.tabsAll[1].h === 28 && !bb.tabsAll[1].on && bb.tabsAll[1].bg === 'rgba(0, 0, 0, 0)' && bb.tabsAll[1].sh === 'none' && bb.tabsAll[1].col === 'rgb(31, 31, 31)' && bb.tabsAll[1].fw === '500', JSON.stringify(bb.tabsAll[1]));
 ok('B5 两颗页签之后是 1×16 竖线，再是 28×28 的「＋」', bb.vs[0] === 1 && bb.vs[1] === 16 && bb.plus[0] === 28 && bb.plus[1] === 28 && bb.plus[2] - bb.vs[2] > 1 && bb.vs[2] > bb.tabsAll[1].x + bb.tabsAll[1].w - 1, JSON.stringify(bb.vs) + ' plus=' + JSON.stringify(bb.plus));
 ok('B6 右端「专注模式」80×28、主色 #3770F7、右内距 20', bb.focus[0] === 80 && bb.focus[1] === 28 && bb.focus[3] === 'rgb(55, 112, 247)' && Math.abs(bb.tabsRight - (bb.focus[2] + 80) - 20) < 1, JSON.stringify(bb.focus));
 ok('B7 中栏正文从页签条下沿起（171 = 131 + 40，无缝隙）', bb.blankTop === 171 && bb.blankGap === 0, bb.blankTop + '/' + bb.blankGap);
@@ -97,10 +97,13 @@ const c3 = await p.evaluate(() => {
 ok('C3 退出专注：页签条回 131、正文 171、左栏恢复', !c3.on && c3.tabsTop === 131 && c3.blankTop === 171 && c3.ws, JSON.stringify(c3));
 
 /* ---------- D 页签交互 ---------- */
-await p.evaluate(() => document.querySelectorAll('.task-tabs .tk-tab')[1].click());
-await wait(150);
-const d1 = await p.evaluate(() => [...document.querySelectorAll('.task-tabs .tk-tab')].map(t => t.textContent.trim() + ':' + t.classList.contains('is-on')));
-ok('D1 点「校验差异与记录」→ 选中态迁移过去', d1[1].endsWith(':true') && d1[0].endsWith(':false'), JSON.stringify(d1));
+/* 第 141 轮：第 2 颗页签改成跨页入口（data-go 到独立的一致性校验页），不再做同页选中态迁移，
+   所以这里只校验入口属性，不点击（点了会整页跳走，后面的断言都会失去上下文） */
+const d1 = await p.evaluate(() => {
+  const t = document.querySelectorAll('.task-tabs .tk-tab')[1];
+  return { txt: t.textContent.trim(), go: t.getAttribute('data-go'), on: t.classList.contains('is-on') };
+});
+ok('D1 第 2 颗页签是跨页入口，data-go 指向 cecoder-consistency.html', d1.txt === '一致性校验' && d1.go === 'cecoder-consistency.html' && !d1.on, JSON.stringify(d1));
 await p.evaluate(() => document.querySelectorAll('.task-tabs .tk-tab')[0].click());
 await wait(150);
 const d2 = await p.evaluate(() => [...document.querySelectorAll('.task-tabs .tk-tab')].map(t => t.textContent.trim() + ':' + t.classList.contains('is-on')));

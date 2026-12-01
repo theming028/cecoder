@@ -35,8 +35,9 @@ await wait(90);
 const mid = await h.evaluate(() => Math.round(document.getElementById('wsDrawer').getBoundingClientRect().width));
 ok('A3 90ms 时已滑出大半（> 150px）', mid > 150, String(mid));
 await wait(300);
-ok('A4 260ms 内完全展开到 320',
-  (await h.evaluate(() => Math.round(document.getElementById('wsDrawer').getBoundingClientRect().width))) === 320);
+/* 第 150 轮：左栏默认宽度改成最小可拖宽度 300 */
+ok('A4 260ms 内完全展开到 300',
+  (await h.evaluate(() => Math.round(document.getElementById('wsDrawer').getBoundingClientRect().width))) === 300);
 await h.mouse.move(900, 760);
 await wait(420);
 ok('A5 离开后 420ms 内收回（延迟 160 + 滑动 160）',

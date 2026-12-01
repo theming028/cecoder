@@ -127,13 +127,13 @@ async function mk(url, seed) {
     };
   });
   ok('D1 头部 56 高，两张步骤卡等宽、各 439（1024 内容列）', d.head.h === 56 && d.head.w === 1024 && d.s1.h === 56 && Math.abs(d.s1.w - d.s2.w) <= 1 && d.s1.w === 439 && d.s2.x > d.s1.x + d.s1.w && d.diff.w === 96 && d.diff.h === 56, JSON.stringify([d.head, d.s1, d.s2, d.diff]));
-  ok('D2 当前步骤浅蓝底 #F5F8FF + 浅蓝描边，下一步 #F7F7F7；数字圈主色', d.s1Bg === 'rgb(245, 248, 255)' && /218, 228, 254/.test(d.s1Shadow) && d.s2Bg === 'rgb(247, 247, 247)' && d.no1 === 'rgb(55, 112, 247)', [d.s1Bg, d.s1Shadow, d.s2Bg, d.no1].join(' / '));
+  ok('D2 当前步骤浅蓝底 #F5F8FF + 浅蓝描边，下一步 #F6F7F9；数字圈主色', d.s1Bg === 'rgb(245, 248, 255)' && /218, 228, 254/.test(d.s1Shadow) && d.s2Bg === 'rgb(246, 247, 249)' && d.no1 === 'rgb(55, 112, 247)', [d.s1Bg, d.s1Shadow, d.s2Bg, d.no1].join(' / '));
   ok('D3 主体白卡：描边 #EEEEEE、内容内距 20/30/20/30', d.bodyBorder === 'rgb(238, 238, 238)' && d.bodyPad === '20px 30px 20px 30px' && d.body.w === 1024, JSON.stringify([d.bodyBorder, d.bodyPad, d.body.w]));
   ok('D4 目标文本域 962×128（= 1024 列 − 描边 − 左右内距）', d.ta.h === 128 && d.ta.w === 962, JSON.stringify(d.ta));
   ok('D5 文件输入块：头 36 + 两颗 32 高按钮（126 / 140）', d.sect.h === 36 && d.btns.length === 2 && d.btns[0].h === 32 && d.btns[0].w === 126 && d.btns[1].w === 140, JSON.stringify([d.sect, d.btns]));
-  ok('D6 三行文件：40 高、默认 #F7F7F7、AI 那行暖色 #FFF7E8', d.rows.length === 3 && d.rows.every(r => r.h === 40) && d.rowBg === 'rgb(247, 247, 247)' && d.aiBg === 'rgb(255, 247, 232)', JSON.stringify(d.rows) + ' ' + d.rowBg + ' / ' + d.aiBg);
+  ok('D6 三行文件：40 高、默认 #F6F7F9、AI 那行暖色 #FFF7E8', d.rows.length === 3 && d.rows.every(r => r.h === 40) && d.rowBg === 'rgb(246, 247, 249)' && d.aiBg === 'rgb(255, 247, 232)', JSON.stringify(d.rows) + ' ' + d.rowBg + ' / ' + d.aiBg);
   ok('D7 行内动作键 28 高', d.mini.h === 28, JSON.stringify(d.mini));
-  ok('D8 参考代码源头 36 高、底 #F7F7F7', d.ref.h === 36 && d.refBg === 'rgb(247, 247, 247)', JSON.stringify([d.ref, d.refBg]));
+  ok('D8 参考代码源头 36 高、底 #F6F7F9', d.ref.h === 36 && d.refBg === 'rgb(246, 247, 249)', JSON.stringify([d.ref, d.refBg]));
   ok('D9 底部 56 高、主键 212×36 居中、主色底', d.foot.h === 56 && d.pri.w === 212 && d.pri.h === 36 && Math.abs((d.pri.x + d.pri.w / 2) - (d.foot.x + d.foot.w / 2)) <= 1 && d.priBg === 'rgb(55, 112, 247)', JSON.stringify([d.foot, d.pri, d.priBg]));
   ok('D10 主体不出横向滚动', d.over <= 0, String(d.over));
   ok('D11 全程无 JS 报错', p.__e.length === 0, p.__e.join(' | '));

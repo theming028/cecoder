@@ -70,7 +70,7 @@ async function mk(url, w = 1440, h = 900) {
       aria: document.querySelector('.tp-body [data-tp-toggle]').getAttribute('aria-expanded'),
     };
   });
-  ok('C1 主体有 36 高的可折叠标题栏（#F7F7F7 + 下沿 #EEEEEE）', c.head.h === 36 && c.headBg === 'rgb(247, 247, 247)' && /-1px/.test(c.headLine) && c.sectH === 36, JSON.stringify(c.head) + ' ' + c.headBg + ' ' + c.headLine);
+  ok('C1 主体有 36 高的可折叠标题栏（#F6F7F9 + 下沿 #EEEEEE）', c.head.h === 36 && c.headBg === 'rgb(246, 247, 249)' && /-1px/.test(c.headLine) && c.sectH === 36, JSON.stringify(c.head) + ' ' + c.headBg + ' ' + c.headLine);
   ok('C2 标题栏下方内容内距 20 / 30 / 20 / 30', c.bodyPad === '20px 30px 20px 30px', c.bodyPad);
   ok('C3 主体高度跟内容（内容层不自滚，超高由 .tp-wrap 滚）', c.innScrolls === false && c.body.h > 200 && (c.wrapScrolls === false || c.wrapScrolls === true), JSON.stringify([c.body, c.innScrolls, c.wrapScrolls]));
   ok('C4 底部贴齐容器底，与主体至少 40 间距', c.footInWrap === 0 && c.gap >= 40, JSON.stringify([c.gap, c.footInWrap]));
@@ -129,8 +129,8 @@ async function mk(url, w = 1440, h = 900) {
       filesIn: cs('.tp-files-in').display, refIn: cs('.tp-ref-in').display,
     };
   });
-  ok('E1 两处都是 36 高标题栏（#F7F7F7），且默认折叠（38 / 内容 display:none / aria=false）',
-    e0.filesHead === 36 && e0.filesBg === 'rgb(247, 247, 247)' && e0.refHead === 36 && e0.refBg === 'rgb(247, 247, 247)' &&
+  ok('E1 两处都是 36 高标题栏（#F6F7F9），且默认折叠（38 / 内容 display:none / aria=false）',
+    e0.filesHead === 36 && e0.filesBg === 'rgb(246, 247, 249)' && e0.refHead === 36 && e0.refBg === 'rgb(246, 247, 249)' &&
     e0.filesH === 38 && e0.refH === 38 && e0.filesIn === 'none' && e0.refIn === 'none' && e0.filesAria === 'false' && e0.refAria === 'false', JSON.stringify(e0));
 
   await p.tap('.tp-files [data-tp-toggle]'); await wait(250);

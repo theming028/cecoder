@@ -445,7 +445,7 @@ M24,20C21.799999,20,20,21.7999992,20,24C20,26.200000799999998,21.799999,28,24,28
     try { st = JSON.parse(localStorage.getItem('cecoder.wsDrawer') || '{}') || {}; } catch (e) {}
     /* 第 41 轮：宽度上限跟着 JS 的 wsMax() 放宽到 720（原先解析期死钳 480，
        存了更宽的宽度重载时会被打回去、闪一下再恢复） */
-    var w = Math.min(720, Math.max(300, st.w || 320));
+    var w = Math.min(720, Math.max(300, st.w || 300));
     var d = document.getElementById('wsDrawer');
     if (st.w) d.style.setProperty('--ws-w', w + 'px');
     /* 第 39 轮：**只有落地首页**默认展开（用户原话「我说的是 index.html」）；

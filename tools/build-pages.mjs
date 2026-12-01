@@ -37,6 +37,10 @@ const P = {
   uidoneview: R('src/uidone.html'),
   /* 第 82 轮：代码生成与确认页（稿 3561:55208） */
   codegenview: R('src/codegenview.html'),
+  /* 第 141 轮：一致性校验页（原「校验差异与记录」页签改名后独立成页） */
+  checkview: R('src/checkview.html'),
+  /* 第 147 轮：「完成工序」失败弹窗（稿 4270:13456） */
+  donefail: R('src/donefail.html'),
 };
 
 /* 会话页 / 任务页沿用 is-chat 那套「单卡输入区」样式，但不需要 hero 等首页块 */
@@ -130,7 +134,16 @@ const uigen = wrap({
 const uidone = wrap({
   title: 'Cecoder · UI生成完成',
   page: 'ui',
-  body: chrome(pmChat, P.tasktop + P.uidoneview, stageChat, '', P.aiside, ''),
+  body: chrome(pmChat, P.tasktop + P.uidoneview, stageChat, '', P.aiside + P.donefail, ''),
+});
+
+/* ---------- 3.8 一致性校验页：第 141 轮，与 UI设计页同壳（同 data-page=ui）----------
+   中栏白底三态：空态（开始校验）→ 校验中 5s → 校验报告；页签「UI设计」可跳回 UI设计页 */
+const consistency = wrap({
+  title: 'Cecoder · 一致性校验',
+  page: 'ui',
+  /* 第 142 轮：三态都要 AI 协作右栏（与 UI设计页同壳）；报告内容列 1024 在窄中栏里按 100% 收 */
+  body: chrome(pmChat, P.tasktop + P.checkview, stageChat, '', P.aiside, ''),
 });
 
 /* ---------- 4 任务总结工序页：工序条 6 步 + 内容 1024 列 + 派发弹窗 ---------- */
@@ -158,6 +171,7 @@ for (const [name, html] of [
   ['cecoder-ui.html', ui],
   ['cecoder-uigen.html', uigen],
   ['cecoder-uidone.html', uidone],
+  ['cecoder-consistency.html', consistency],
   ['cecoder-summary.html', summary],
   ['cecoder-codegen.html', codegen],
 ]) {

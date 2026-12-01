@@ -40,7 +40,7 @@ ok('A1 第 2 步「代码生成与确认」为当前（浅蓝壳 #F5F8FF + #DAE4
   a.onName === '代码生成与确认' && a.onNo === '2' && a.onBg === 'rgb(245, 248, 255)' &&
   /rgb\(218, 228, 254\)/.test(a.onShadow) && a.onNoBg === 'rgb(55, 112, 247)' && a.onNoColor === 'rgb(255, 255, 255)',
   JSON.stringify([a.onName, a.onNo, a.onBg, a.onShadow, a.onNoBg]));
-ok('A2 第 1 步「变更分析」不再吃浅蓝（灰壳 #F7F7F7）', a.doneName === '变更分析' && a.doneBg === 'rgb(247, 247, 247)', a.doneBg);
+ok('A2 第 1 步「变更分析」不再吃浅蓝（灰壳 #F6F7F9）', a.doneName === '变更分析' && a.doneBg === 'rgb(246, 247, 249)', a.doneBg);
 ok('A3 右侧补「差异对比 / Diff」96×56，贴右端',
   a.diff && a.diff[2] === 96 && a.diff[3] === 56 && a.diff[0] + a.diff[2] === a.head[2] &&
   a.diffTxt.join('/') === '差异对比/Diff', JSON.stringify([a.diff, a.head, a.diffTxt]));

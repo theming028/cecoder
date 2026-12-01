@@ -1,5 +1,5 @@
 /* 第 126 轮验收：「页面层级和状态」整栏的收齐 / 展开
-   参照左侧任务栏（.ws-drawer：width 0 ↔ 320、.26s cubic-bezier(.2,.8,.2,1)）——
+   参照左侧任务栏（.ws-drawer：width 0 ↔ 300、.26s cubic-bezier(.2,.8,.2,1)）——
    原来这里是「一步跳到 absolute 的 32×32 浮键」，中间没有任何过渡。
    现在：宽度 240 ↔ 32 走 .26s 同一条曲线，标题/内容 .16s 淡出，底色与阴影 .22s 同步；
          展开方向额外补一段 width/flex-basis 关键帧（absolute→relative 时 transition 抓不到）。

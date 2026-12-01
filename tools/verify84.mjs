@@ -201,8 +201,8 @@ const e1 = await p.evaluate(() => {
 await p.mouse.move(e1.cx, e1.cy);
 await wait(320);
 const e2 = await p.evaluate(() => getComputedStyle(document.querySelector('a.cg-step')).backgroundColor);
-ok('E1 已确认变更分析卡 默认灰壳 #F7F7F7、hover 变白 #FFFFFF',
-  e1.bg === 'rgb(247, 247, 247)' && e2 === 'rgb(255, 255, 255)', JSON.stringify([e1.bg, e2]));
+ok('E1 已确认变更分析卡 默认灰壳 #F6F7F9、hover 变白 #FFFFFF',
+  e1.bg === 'rgb(246, 247, 249)' && e2 === 'rgb(255, 255, 255)', JSON.stringify([e1.bg, e2]));
 
 /* ---------- F 无溢出 / 无脚本报错 ---------- */
 const f = await p.evaluate(() => {
