@@ -4022,12 +4022,117 @@
 
   if (uaManual) uaManual.addEventListener('click', function () { uaSetManual(uaTa.hidden); });
 
+  /* ---------- 第 138 轮：真文件选择器（上传 / 替换都走它） ----------
+     原来「上传本地文件 / 上传需求相关文件 / 替换」只切状态、不弹选择器，点了没反应。
+     现在挂两个隐藏 input，按钮按 data-ua-kind 或所在列表决定用哪一个。 */
+  var uaPickDesign = document.getElementById('uaPickDesign');
+  var uaPickReq = document.getElementById('uaPickReq');
+  var pickTarget = null;    /* { input, row } —— row 有值 = 替换该行 */
+
+  function uaEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function uaExt(name) {
+    var m = /\.([a-z0-9]+)$/i.exec(name || '');
+    return m ? m[1].toLowerCase() : '';
+  }
+  function uaIcon(ext) {
+    if (ext === 'fig') return 'uaIcoFig';
+    if (ext === 'mg') return 'uaIcoMg';
+    return 'uaIcoHtml';
+  }
+  function uaRowHtml(name) {
+    return '<li class="ua-file">'
+      + '<div class="ua-file-main"><div class="ua-file-head">'
+      + '<a class="ua-file-link" href="#"><span class="ico ico14" aria-hidden="true">'
+      + '<svg viewBox="0 0 14 14"><use href="#' + uaIcon(uaExt(name)) + '"/></svg></span>' + uaEsc(name) + '</a>'
+      + '<span class="ua-tag">已读取</span></div></div>'
+      + '<div class="ua-file-acts">'
+      + '<button class="ua-mini" type="button" data-ua="preview">预览</button>'
+      + '<button class="ua-mini" type="button" data-ua="replace">替换</button>'
+      + '<button class="ua-mini" type="button" data-ua="remove">移除</button>'
+      + '</div></li>';
+  }
+  /* 替换只换文件名与图标，保留行的 DOM（事件是委托的，不必重挂） */
+  function uaReplaceRow(row, name) {
+    var link = row.querySelector('.ua-file-link');
+    if (link) {
+      while (link.childNodes.length > 1) link.removeChild(link.lastChild);
+      link.appendChild(document.createTextNode(name));
+      var use = link.querySelector('use');
+      if (use) use.setAttribute('href', '#' + uaIcon(uaExt(name)));
+    }
+    var note = row.querySelector('.ua-file-note');
+    if (note) note.remove();
+    var head = row.querySelector('.ua-file-head');
+    var tag = row.querySelector('.ua-tag');
+    if (head && !tag) {
+      tag = document.createElement('span');
+      tag.className = 'ua-tag';
+      head.appendChild(tag);
+    }
+    if (tag) tag.textContent = '已读取';
+  }
+  function uaOpenPick(input, row) {
+    if (!input) return;
+    pickTarget = { input: input, row: row || null };
+    input.value = '';           /* 同一个文件连选两次也要触发 change */
+    input.click();
+  }
+  function uaOnPicked(input) {
+    var f = input.files && input.files[0];
+    var t = pickTarget;
+    pickTarget = null;
+    if (!f) return;
+    if (t && t.row && t.row.parentNode) {
+      uaReplaceRow(t.row, f.name);
+      uaFill(false);
+    } else {
+      var isReq = t && t.input === uaPickReq;
+      var list = isReq ? uaReqFiles : uaFiles;
+      if (list) {
+        list.insertAdjacentHTML('beforeend', uaRowHtml(f.name));
+        list.hidden = false;
+      }
+      /* 之前把设计文件删空了的话，这次又加回来，得把「暂无设计文件」占位收掉 */
+      if (!isReq && uaFilesEmpty) uaFilesEmpty.hidden = true;
+      uaFill(false);
+    }
+    input.value = '';
+    tip('已读取「' + f.name + '」');
+  }
+  if (uaPickDesign) uaPickDesign.addEventListener('change', function () { uaOnPicked(uaPickDesign); });
+  if (uaPickReq) uaPickReq.addEventListener('change', function () { uaOnPicked(uaPickReq); });
+
   /* 文件行的操作：移除删行（设计文件删空回到「暂无设计文件」），上传落到有内容态 */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-ua]');
     if (!btn) return;
     var act = btn.getAttribute('data-ua');
-    if (act === 'upload') { uaFill(false); return; }
+    if (act === 'upload') {
+      /* data-ua-kind 优先；没有就按所在区块兜底（第 2 块是需求文档） */
+      var kind = btn.getAttribute('data-ua-kind');
+      if (!kind) {
+        var sec = btn.closest('.ua-sec');
+        var secs = document.querySelectorAll('.ua-sec');
+        kind = (sec && secs[1] && sec === secs[1]) ? 'req' : 'design';
+      }
+      uaOpenPick(kind === 'req' ? uaPickReq : uaPickDesign, null);
+      return;
+    }
+    if (act === 'replace') {
+      var r0 = btn.closest('.ua-file');
+      if (!r0) return;
+      var inReq = !!(uaReqFiles && uaReqFiles.contains(r0));
+      uaOpenPick(inReq ? uaPickReq : uaPickDesign, r0);
+      return;
+    }
+    if (act === 'preview') {
+      uapOpen(btn.closest('.ua-file'));
+      return;
+    }
     if (act !== 'remove') return;
     var row = btn.closest('.ua-file');
     if (!row) return;
@@ -4038,6 +4143,126 @@
       if (list.id === 'uaFiles' && uaFilesEmpty) uaFilesEmpty.hidden = false;
     }
   });
+
+  /* ---------- 第 138 轮：输入文件内容预览抽屉 ----------
+     与「设计系统预览」同一套外壳（右侧 800 从右滑入），正文按可读性分四态。 */
+  var uap = document.getElementById('uaPreview');
+  /* 预置文件的示例正文：原型不真读服务端文件，这里给每个文件一份与用途相符的内容；
+     用户新上传的文本类文件会走 FileReader 真读 */
+  var UAP_DOCS = {
+    '效能洞察-框架原型.html': {
+      badge: '已读取', fmt: 'HTML 文档', size: '38.2 KB', src: '本地上传',
+      kind: 'code',
+      body: '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8" />\n  <title>效能洞察 · 框架原型</title>\n  <link rel="stylesheet" href="./tokens.css" />\n</head>\n<body>\n  <header class="hd">\n    <h1>研发效能洞察</h1>\n    <nav class="hd-tabs">\n      <a class="is-on" href="#overview">总览</a>\n      <a href="#delivery">交付效率</a>\n      <a href="#quality">质量</a>\n    </nav>\n  </header>\n\n  <main class="grid">\n    <section class="card">\n      <h2>本周交付</h2>\n      <p class="num">42</p>\n      <p class="sub">环比 +12%</p>\n    </section>\n    <section class="card">\n      <h2>平均周期</h2>\n      <p class="num">3.4 天</p>\n      <p class="sub">目标 ≤ 4 天</p>\n    </section>\n  </main>\n</body>\n</html>'
+    },
+    '山东城商联盟工作台.fig': {
+      badge: '已读取', fmt: 'Figma 文件', size: '12.7 MB', src: '本地上传',
+      kind: 'warn',
+      note: '此格式不能解读正文，请补充 TXT、Markdown、JSON 或 HTML 等可读文本。',
+      body: ['文件名：山东城商联盟工作台.fig', '包含页面：8 个（工作台 / 客户视图 / 报表 / 权限 …）', '组件实例：146 个', '最近修改：2026-11-18 15:04']
+    },
+    '山东城商联盟工作台.mg': {
+      badge: '已读取', fmt: 'MasterGo 文件', size: '9.4 MB', src: '本地上传',
+      kind: 'warn',
+      note: '此格式不能解读正文，请补充 TXT、Markdown、JSON 或 HTML 等可读文本。',
+      body: ['文件名：山东城商联盟工作台.mg', '画板：12 个（1440 × 900）', '设计系统：已关联 Cecoder', '最近修改：2026-11-20 09:31']
+    },
+    'https://app.clickup.com/31587040/ai/brain': {
+      badge: '待采集', fmt: '外部链接', size: '—', src: '手动添加',
+      kind: 'url',
+      note: '链接已记录，正文待采集。采集完成前，生成时不会引用其中的内容。',
+      body: 'https://app.clickup.com/31587040/ai/brain'
+    },
+    '银行柜面账户开立PRD_V1.0.md': {
+      badge: '已读取', fmt: 'Markdown 文档', size: '26.5 KB', src: '本地上传',
+      kind: 'doc',
+      blocks: [
+        { h: '一、背景与目标', p: ['柜面账户开立是个人客户进入银行体系的第一触点。当前流程需要柜员在 3 个系统间切换、手工录入 27 个字段，平均耗时 11 分钟，差错率 3.2%。', '本次改造目标：单笔开立时长压到 5 分钟以内，字段自动带出率 ≥ 80%，差错率降到 1% 以下。'] },
+        { h: '二、范围', ul: ['覆盖个人Ⅰ类户、Ⅱ类户开立；不含对公账户。', '覆盖柜面渠道；手机银行、智能柜员机本期不做。', '含证件识别、客户信息采集、风险评估、账户开立、凭证打印五个环节。'] },
+        { h: '三、关键流程', p: ['柜员刷证件 → 系统识别并回填客户信息 → 柜员补录职业与联系方式 → 风险等级自动评定 → 客户确认并电子签名 → 开户成功、打印凭证。'] },
+        { h: '四、验收标准', ul: ['单笔开立 ≤ 5 分钟（P90）。', '必填字段自动带出率 ≥ 80%。', '开户失败时可回退到上一步且不丢已录数据。'] }
+      ]
+    }
+  };
+  function uapReset() {
+    if (!uap) return;
+    var doc = document.getElementById('uapDoc');
+    var facts = document.getElementById('uapFacts');
+    if (doc) doc.innerHTML = '';
+    if (facts) facts.innerHTML = '';
+  }
+  function uapRender(d) {
+    var facts = document.getElementById('uapFacts');
+    var doc = document.getElementById('uapDoc');
+    if (!facts || !doc) return;
+    facts.innerHTML = [['格式', d.fmt], ['大小', d.size], ['状态', d.badge], ['来源', d.src]].map(function (f) {
+      return '<div class="dsd-fact"><p class="dsd-fact-k">' + f[0] + '</p><p class="dsd-fact-v">' + uaEsc(f[1]) + '</p></div>';
+    }).join('');
+    var html = '';
+    if (d.kind === 'code') {
+      html = '<pre class="uap-code">' + uaEsc(d.body) + '</pre>';
+    } else if (d.kind === 'doc' && d.blocks) {
+      d.blocks.forEach(function (b) {
+        html += '<h4 class="uap-h">' + uaEsc(b.h) + '</h4>';
+        (b.p || []).forEach(function (t) { html += '<p class="uap-p">' + uaEsc(t) + '</p>'; });
+        if (b.ul) html += '<ul class="uap-ul">' + b.ul.map(function (t) { return '<li>' + uaEsc(t) + '</li>'; }).join('') + '</ul>';
+      });
+    } else if (d.kind === 'warn') {
+      html = '<div class="uap-warn">' + uaEsc(d.note) + '</div><h4 class="uap-h">文件信息</h4>'
+        + '<ul class="uap-ul">' + (d.body || []).map(function (t) { return '<li>' + uaEsc(t) + '</li>'; }).join('') + '</ul>';
+    } else if (d.kind === 'url') {
+      html = '<div class="uap-warn">' + uaEsc(d.note) + '</div><h4 class="uap-h">链接地址</h4>'
+        + '<a class="uap-link" href="' + uaEsc(d.body) + '" target="_blank" rel="noopener">' + uaEsc(d.body) + '</a>';
+    } else {
+      html = '<div class="uap-note">该文件暂无可读正文。</div>';
+    }
+    doc.innerHTML = html;
+  }
+  function uapOpen(row) {
+    if (!uap || !row) return;
+    var link = row.querySelector('.ua-file-link');
+    var name = link ? link.textContent.trim() : '';
+    var d = UAP_DOCS[name];
+    if (!d) {
+      /* 新上传的文件：按扩展名给兜底，文本类走 FileReader 真读 */
+      var ext = uaExt(name);
+      var txt = ext === 'html' || ext === 'htm' || ext === 'md' || ext === 'txt' || ext === 'json';
+      d = {
+        badge: (row.querySelector('.ua-tag') || {}).textContent || '已读取',
+        fmt: ext ? ext.toUpperCase() + ' 文件' : '文件',
+        size: '—', src: '本地上传',
+        kind: txt ? 'code' : 'warn',
+        note: '此格式不能解读正文，请补充 TXT、Markdown、JSON 或 HTML 等可读文本。',
+        body: txt ? '（示例内容：原型未保存上传文件的正文，实际产品在此展示解析结果。）' : ['文件名：' + name]
+      };
+    }
+    var ico = document.getElementById('uapIco');
+    if (ico) ico.innerHTML = '<svg viewBox="0 0 14 14" style="width:20px;height:20px"><use href="#' + uaIcon(uaExt(name)) + '"/></svg>';
+    var nameEl = document.getElementById('uapName');
+    if (nameEl) nameEl.textContent = name;
+    var badge = document.getElementById('uapBadge');
+    if (badge) badge.textContent = d.badge || '已读取';
+    uapRender(d);
+    uap.classList.add('is-open');
+    uap.setAttribute('aria-hidden', 'false');
+    var body = uap.querySelector('.dsd-body');
+    if (body) body.scrollTop = 0;
+    var x = uap.querySelector('.dsd-x');
+    if (x) x.focus({ preventScroll: true });
+  }
+  function uapClose() {
+    if (!uap) return;
+    uap.classList.remove('is-open');
+    uap.setAttribute('aria-hidden', 'true');
+  }
+  if (uap) {
+    uap.addEventListener('click', function (e) {
+      if (e.target.closest('[data-uap-close]')) uapClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && uap.classList.contains('is-open')) uapClose();
+    });
+  }
 
   /* 生成中页：底栏「停止生成」回上一页；停留 10s 后自动进入独立的生成完成页
      bfcache / 前进后退恢复时定时器状态会被带回，导致进来就是空的（看着像“偶发消失”），

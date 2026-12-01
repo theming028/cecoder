@@ -4165,6 +4165,8 @@ a.cg-step:hover { background: #FFFFFF; }
 .cg-method { height: 24px; display: flex; align-items: center; gap: 12px; }
 .cg-k { font-size: 14px; line-height: 22px; color: var(--cds-text-primary); }
 .cg-radio {
+  /* 第 138 轮：input 是 position:absolute，必须是定位祖先，否则零尺寸的 input 会贴到更外层去 */
+  position: relative;
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
   font-size: 14px; line-height: 22px; color: var(--cds-text-primary); user-select: none;
 }
@@ -4177,10 +4179,22 @@ a.cg-step:hover { background: #FFFFFF; }
   transition: box-shadow var(--cds-motion-duration) var(--cds-motion-ease);
 }
 .cg-radio:hover .cg-dot { box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
+/* 第 138 轮：选中态改由原生 :checked 驱动 —— 原先只认手挂的 .is-on，
+   而分辨率那两行没有任何代码去同步这个类，导致点得动但看不出选中（用户反馈「点不了」）。
+   .is-on 仍保留，兼容 codegen 页静态写死的写法。 */
 .cg-radio.is-on .cg-dot { box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
 .cg-radio.is-on .cg-dot::after {
   content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cds-color-primary);
 }
+.cg-radio input:checked ~ .cg-dot { box-shadow: inset 0 0 0 1px var(--cds-color-primary); }
+.cg-radio input:checked ~ .cg-dot::after {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cds-color-primary);
+}
+/* 置灰行里的 checked 不显示蓝点（取消勾选后 1440 仍是 checked，不能漏出蓝圈） */
+.ug-res-row.is-off .cg-radio input:checked ~ .cg-dot {
+  box-shadow: inset 0 0 0 1px #F2F2F2; background: #FFFFFF;
+}
+.ug-res-row.is-off .cg-radio input:checked ~ .cg-dot::after { content: none; }
 .cg-radio.is-dis { color: #A9A9A9; cursor: not-allowed; }
 .cg-radio.is-dis .cg-dot { box-shadow: inset 0 0 0 1px #E5E5E5; background: #FAFAFA; }
 .cg-line { margin-top: 16px; height: 1px; background: #EEEEEE; }
@@ -5434,6 +5448,48 @@ body.ud-mq-drag, body.ud-mq-drag * { cursor: crosshair !important; -webkit-user-
   .dsd-comps { grid-template-columns: 1fr; }
   .dsd-facts { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ============================================================
+   第 138 轮：输入文件预览抽屉（复用 .dsd 外壳）
+   体：元信息 4 项 + 正文；正文四态 —— 段落(md) / 源码(html·txt·json) /
+   不可解析(fig·mg) / 链接(url)
+   ============================================================ */
+.uap-facts { margin-top: 0; }
+.uap-doc { margin-top: 24px; }
+.uap-h {
+  margin: 24px 0 10px; font-size: 14px; line-height: 22px; font-weight: 500;
+  color: var(--cds-text-primary);
+}
+.uap-h:first-child { margin-top: 0; }
+.uap-p { margin: 0; font-size: 14px; line-height: 24px; color: var(--cds-text-secondary); }
+.uap-p + .uap-p { margin-top: 10px; }
+.uap-ul { margin: 0; padding-left: 20px; }
+.uap-ul li { font-size: 14px; line-height: 24px; color: var(--cds-text-secondary); }
+.uap-ul li + li { margin-top: 4px; }
+.uap-code {
+  margin: 0; padding: 16px 18px; border-radius: 8px;
+  background: #FAFAFA; box-shadow: inset 0 0 0 1px #EEEEEE;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 20px; color: #1F1F1F;
+  overflow: auto; max-height: 520px; tab-size: 2; white-space: pre;
+}
+.uap-note {
+  padding: 12px 16px; border-radius: 8px;
+  background: #FAFAFA; font-size: 13px; line-height: 21px; color: var(--cds-text-secondary);
+}
+.uap-warn {
+  padding: 12px 16px; border-radius: 8px;
+  background: #FFF7E8; box-shadow: inset 0 0 0 1px #FFE4BA;
+  font-size: 13px; line-height: 21px; color: #E37318;
+}
+.uap-kv { display: flex; gap: 8px; font-size: 14px; line-height: 24px; color: var(--cds-text-secondary); }
+.uap-kv b { flex: 0 0 auto; font-weight: 500; color: var(--cds-text-primary); }
+.uap-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; line-height: 22px; color: var(--cds-color-primary); text-decoration: none;
+  word-break: break-all;
+}
+.uap-link:hover { text-decoration: underline; }
 
 /* ============================================================
    第 104 轮：编辑 UI 元素面板 / DOM 悬停选中框 / 批注浮窗

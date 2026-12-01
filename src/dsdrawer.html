@@ -76,3 +76,25 @@
       </div>
     </aside>
   </div>
+
+  <!-- ============================================================
+       第 138 轮：输入文件预览抽屉（与设计系统预览同一套外壳：右侧 800、从右滑入）
+       入口：UI设计页第 2 步「确认输入资产」文件行的「预览」
+       头：文件类型图标 20 + 文件名 16/500 + 格式标签；体：元信息 4 项 + 正文
+       正文按可读性分四态：文本段落（md）/ 源码（html·txt·json）/ 不可解析（fig·mg）/ 链接（url）
+       ============================================================ -->
+  <div class="cds-modal dsd" id="uaPreview" aria-hidden="true">
+    <div class="dsd-mask" data-uap-close></div>
+    <aside class="dsd-panel" role="dialog" aria-modal="true" aria-labelledby="uapName">
+      <header class="dsd-head">
+        <span class="dsd-ico" id="uapIco" aria-hidden="true"></span>
+        <h2 class="dsd-name" id="uapName">文件预览</h2>
+        <span class="dsd-badge" id="uapBadge">已读取</span>
+        <button class="dsd-x" type="button" data-uap-close aria-label="关闭预览"><span class="ico ico14"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.6 3.6l6.8 6.8M10.4 3.6l-6.8 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      </header>
+      <div class="dsd-body uap-body">
+        <div class="dsd-facts uap-facts" id="uapFacts"></div>
+        <div class="uap-doc" id="uapDoc"></div>
+      </div>
+    </aside>
+  </div>
